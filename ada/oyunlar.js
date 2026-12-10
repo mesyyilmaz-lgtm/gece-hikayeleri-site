@@ -7,6 +7,8 @@
     { kod: "futbol", ad: "Kafa Topu", ikon: "⚽", aile: "Futbolcu · Sporcu · Antrenör", acik: "Botla 60 saniyelik kafa topu maçı. Zıpla, kafa vur, gol at!" },
     { kod: "balik", ad: "Balık Tutma", ikon: "🎣", aile: "Balıkçı · Kaptan · Denizci", acik: "İbre yeşil alana gelince çek! Nadir balıklar çok puan." },
     { kod: "hasat", ad: "Büyük Hasat", ikon: "🌾", aile: "Çiftçi · Hayvancı · Bahçıvan", acik: "Olgunlaşan ürünleri topla, yabani otlara dokunma!" },
+    { kod: "gokdelen", ad: "Gökdelen", ikon: "🏗️", aile: "İnşaat ustası · Mimar · Mühendis", acik: "Kayan katı tam üstüne bırak! Mükemmel bırakışlar katı genişletir." },
+    { kod: "mutfak", ad: "Mutfak Telaşı", ikon: "🍳", aile: "Aşçı · Garson · Fırıncı", acik: "Müşteri sabrı bitmeden siparişi doğru sırayla hazırla!" },
     { kod: "bilgi", ad: "Ada Bilgi Yarışması", ikon: "🧠", aile: "Öğretmen · Doktor · Bilim insanı", acik: "Genel kültür ve ilk yardım bilgisi. Hızlı cevap = bonus." },
   ];
   const ZOR = ["", "Kolay", "Orta", "Zor", "Uzman"];
@@ -78,7 +80,7 @@
     const o = H() && H().oyuncu();
     const rek = {};
     await Promise.all(OYUNLAR.map(async g => { const { data } = await H().sb.rpc("liderlik", { p_oyun: g.kod, p_donem: "tum" }); rek[g.kod] = data && data[0]; }));
-    G.innerHTML = `<div class="sek" style="margin-top:0"><button id="m-mag">🛒 Mağaza</button><button id="m-lobi">🏠 Lobim</button><button id="m-gor">📋 Görevler</button><button id="m-ark">👥 Arkadaşlar</button><button id="m-soh">💬 Sohbet</button></div>` + (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
+    G.innerHTML = `<div class="sek" style="margin-top:0">${benMi() && (benMi().rol === "sahip" || benMi().rol === "yonetici") ? `<button id="m-yon" style="background:linear-gradient(90deg,#7b2ff7,#c32bac);border-color:#ffd65a">🛡️ Yönetim</button>` : ""}<button id="m-soh2" style="background:#1d8a4e">💬 Sohbet</button><button id="m-mag">🛒 Mağaza</button><button id="m-lobi">🏠 Lobim</button><button id="m-gor">📋 Görevler</button><button id="m-ark">👥 Arkadaşlar</button></div>` + (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
       `<div class="liste">` + OYUNLAR.map(g => `<div class="kart"><h3>${g.ikon} ${g.ad}</h3><p>${g.acik}</p><p style="color:#9fd3ff">Meslek oyunu: ${g.aile} — herkes oynayabilir</p>
         <div class="rek">${rek[g.kod] ? `🏆 Rekor: @${k(rek[g.kod].ig)} · ${rek[g.kod].skor}` : "🏆 Rekor henüz yok — ilk sen ol!"}</div>
         <div class="zor">${[1, 2, 3, 4].map(z => `<button data-o="${g.kod}" data-z="${z}">${ZOR[z]}</button>`).join("") + `</div>`}</div>
@@ -90,7 +92,8 @@
     G.querySelector("#m-lobi").onclick = () => { const o = H().oyuncu(); o && o.dogrulandi ? lobiGoster(o.ig) : hesapGerek(); };
     G.querySelector("#m-gor").onclick = () => gorevler();
     G.querySelector("#m-ark").onclick = () => arkadaslar();
-    G.querySelector("#m-soh").onclick = () => gruplar();
+    G.querySelector("#m-soh2").onclick = () => gruplar();
+    const my = G.querySelector("#m-yon"); if (my) my.onclick = () => yonetim();
   }
   const geri = () => { const b = G.querySelector("#oy-geri"); if (b) b.onclick = ac; };
   const benMi = () => { const o = H() && H().oyuncu(); return o && o.dogrulandi ? o : null; };
@@ -243,7 +246,6 @@
   function bildirimSay(n) { zil.textContent = `🔔 ${n} @adminhelp çağrısı`; zil.style.display = n > 0 ? "" : "none"; }
   async function bildirimKontrol() {
     const o = benMi(); if (!o || !(o.rol === "sahip" || o.rol === "yonetici")) return;
-    const u = document.getElementById("ust-dugmeler"); if (u && !u.contains(zil)) u.prepend(zil);
     const { data } = await H().sb.rpc("bildirimlerim"); if (!data) return;
     bildirimSay(data.okunmamis);
     const enYeni = data.liste.length ? data.liste[0].id : 0;
@@ -253,6 +255,19 @@
     sonBildirim = enYeni;
   }
   setTimeout(bildirimKontrol, 4000); setInterval(bildirimKontrol, 20000);
+  // üst çubukta İLK SIRA: 🛡️ Yönetim (yalnız yöneticiler) + 💬 Sohbet
+  const ubYon = document.createElement("button"), ubSoh = document.createElement("button");
+  ubYon.textContent = "🛡️ Yönetim"; ubYon.style.cssText = "background:linear-gradient(90deg,#7b2ff7,#c32bac) !important;border-color:#ffd65a !important;display:none";
+  ubSoh.textContent = "💬 Sohbet"; ubSoh.style.cssText = "background:#1d8a4e !important;border-color:#b9ffd9 !important";
+  ubYon.onclick = () => ac().then(yonetim);
+  ubSoh.onclick = () => ac().then(() => benMi() ? gruplar() : hesapGerek());
+  function ilkSira() {
+    const u = document.getElementById("ust-dugmeler"); if (!u) return;
+    const o = benMi(); ubYon.style.display = o && (o.rol === "sahip" || o.rol === "yonetici") ? "" : "none";
+    const sira = [ubYon, zil, ubSoh];
+    if (u.firstChild !== ubYon || u.children[2] !== ubSoh) { for (let i = sira.length - 1; i >= 0; i--) u.prepend(sira[i]); }
+  }
+  setTimeout(ilkSira, 800); setInterval(ilkSira, 2500);
   async function sohbet(grup) {
     kap.querySelector("#oy-bas").textContent = "💬 " + grup.toLocaleUpperCase("tr");
     const ben = benMi(); if (!ben) return hesapGerek();
@@ -359,7 +374,7 @@
       G.querySelector("#oy-sira").onclick = () => liderlik(kod);
       G.querySelector("#oy-geri").onclick = ac;
     };
-    ({ futbol, balik, hasat, bilgi })[kod](G.querySelector("#alan"), z, bitir);
+    ({ futbol, balik, hasat, bilgi, gokdelen, mutfak })[kod](G.querySelector("#alan"), z, bitir);
   }
 
   // ---------- ortak tuval
@@ -686,6 +701,90 @@
       x.textAlign = "center"; x.fillStyle = "#0b1220ee"; x.beginPath(); x.roundRect(W / 2 - 130, 8, 260, 40, 12); x.fill(); x.fillStyle = "#fff"; x.font = "900 20px system-ui";
       x.fillText(`🌾 ${skor}   ⏱ ${Math.ceil(Math.max(0, sure))}`, W / 2, 35);
       if (sure <= 0) { DUR(); bitir(skor, "🌾 Hasat bitti!"); }
+    });
+  }
+
+  // ---------- 5) GÖKDELEN (inşaat): kayan katı tam zamanında bırak
+  function gokdelen(alan, z, bitir) {
+    const W = 800, Hh = 400, { c, x } = tuval(alan, W, Hh), KH = 30;
+    const hiz0 = [0, 170, 220, 280, 340][z];
+    let katlar = [{ x: 300, w: 200 }], akt = { x: 0, w: 200, yon: 1 }, hiz = hiz0, skor = 0, sure = 60, bitti = false, kamera = 0, parca = [], mesaj = "Dokun / BOŞLUK: katı bırak!", mt = 2, seri = 0, ruzgar = 0;
+    const renkler = ["#e76f51", "#f4a261", "#e9c46a", "#2a9d8f", "#4cc9f0", "#9b5de5", "#f15bb5"];
+    const birak = () => {
+      if (bitti) return;
+      const alt = katlar[katlar.length - 1], sol = Math.max(akt.x, alt.x), sag = Math.min(akt.x + akt.w, alt.x + alt.w), w = sag - sol;
+      if (w <= 0) { parca.push({ x: akt.x, y: katlar.length, w: akt.w, vy: 0, d: 0 }); bitti = true; mesaj = "Kat düştü! 💥"; mt = 2; setTimeout(() => { DUR(); bitir(skor, `🏗️ ${katlar.length - 1} katlı gökdelen!`); }, 1300); return; }
+      const tam = Math.abs(akt.x - alt.x) < 6;
+      if (tam) { seri++; katlar.push({ x: alt.x, w: Math.min(220, alt.w + (seri >= 3 ? 8 : 0)) }); skor += 15; mesaj = seri >= 3 ? `MÜKEMMEL x${seri}! Kat genişledi` : "MÜKEMMEL! +15"; }
+      else { seri = 0; if (akt.x < alt.x) parca.push({ x: akt.x, y: katlar.length, w: alt.x - akt.x, vy: 0, d: -1 }); else parca.push({ x: sag, y: katlar.length, w: akt.x + akt.w - sag, vy: 0, d: 1 });
+        katlar.push({ x: sol, w }); skor += 10; mesaj = "+10"; }
+      mt = .9; const s = katlar[katlar.length - 1]; akt = { x: katlar.length % 2 ? -s.w : W, w: s.w, yon: katlar.length % 2 ? 1 : -1 }; hiz = Math.min(hiz0 * 1.9, hiz + 6);
+    };
+    c.onpointerdown = e => { e.preventDefault(); birak(); };
+    const kb = e => { if (e.key === " ") { e.preventDefault(); birak(); } }; addEventListener("keydown", kb);
+    DUR = dongu(dt => {
+      const t = performance.now() / 1000;
+      if (!bitti) { sure -= dt; akt.x += akt.yon * hiz * dt; if (akt.x > W - akt.w + 60) akt.yon = -1; if (akt.x < -60) akt.yon = 1; }
+      if (sure <= 0 && !bitti) { bitti = true; DUR(); return bitir(skor, `🏗️ ${katlar.length - 1} katlı gökdelen!`); }
+      mt -= dt; const hedefK = Math.max(0, (katlar.length - 7) * KH); kamera += (hedefK - kamera) * Math.min(1, dt * 4);
+      const yuk = Math.min(1, kamera / 1500), g = x.createLinearGradient(0, 0, 0, Hh);
+      g.addColorStop(0, `rgb(${20 + 80 * (1 - yuk)},${40 + 120 * (1 - yuk)},${90 + 140 * (1 - yuk)})`); g.addColorStop(1, `rgb(${120 + 100 * (1 - yuk)},${170 + 60 * (1 - yuk)},${230})`); x.fillStyle = g; x.fillRect(0, 0, W, Hh);
+      if (yuk > .4) for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(255,255,255,${(yuk - .4) * Math.abs(Math.sin(t + i))})`; x.fillRect((i * 97) % W, (i * 53) % 200, 2, 2); }
+      for (let i = 0; i < 4; i++) { const bx = ((i * 230 + t * 15) % (W + 200)) - 100, by = 60 + i * 40 + kamera * .3 % 300; x.fillStyle = "#ffffffaa"; x.beginPath(); x.arc(bx, by, 18, 0, 7); x.arc(bx + 20, by - 6, 22, 0, 7); x.arc(bx + 42, by, 18, 0, 7); x.fill(); }
+      const zemin = Hh - 30 + kamera;
+      x.fillStyle = "#3d5a40"; for (let i = 0; i < 12; i++) { const h = 60 + (i * 37) % 90; x.fillRect(i * 70, zemin - h * .6, 60, h); }
+      x.fillStyle = "#2b8a3e"; x.fillRect(0, zemin, W, 400);
+      const katCiz = (k2, i, y) => { x.fillStyle = renkler[i % renkler.length]; x.fillRect(k2.x, y, k2.w, KH - 2); x.fillStyle = "rgba(255,255,255,.85)";
+        for (let p = k2.x + 8; p < k2.x + k2.w - 12; p += 22) x.fillRect(p, y + 7, 12, 12); x.fillStyle = "rgba(0,0,0,.2)"; x.fillRect(k2.x, y + KH - 6, k2.w, 4); };
+      katlar.forEach((k2, i) => katCiz(k2, i, zemin - (i + 1) * KH));
+      if (!bitti) { const y = zemin - (katlar.length + 1) * KH; katCiz(akt, katlar.length, y);
+        x.strokeStyle = "#333"; x.lineWidth = 2; x.beginPath(); x.moveTo(akt.x + akt.w / 2, 0); x.lineTo(akt.x + akt.w / 2, y); x.stroke(); }
+      parca = parca.filter(p => p.vy < 2000); for (const p of parca) { p.vy += 900 * dt; p.yy = (p.yy || 0) + p.vy * dt; x.save(); x.translate(p.x + p.w / 2, zemin - (p.y + 1) * KH + p.yy); x.rotate(p.d * p.yy / 200); x.fillStyle = "#888"; x.fillRect(-p.w / 2, 0, p.w, KH - 2); x.restore(); }
+      x.fillStyle = "#0b1220ee"; x.beginPath(); x.roundRect(W / 2 - 170, 6, 340, 40, 12); x.fill(); x.fillStyle = "#fff"; x.font = "900 19px system-ui"; x.textAlign = "center";
+      x.fillText(`🏗️ ${katlar.length - 1} kat · ⭐ ${skor} · ⏱ ${Math.ceil(Math.max(0, sure))}`, W / 2, 33);
+      if (mt > 0) { x.font = "900 26px system-ui"; x.lineWidth = 5; x.strokeStyle = "#0b1220"; x.strokeText(mesaj, W / 2, 90); x.fillStyle = "#ffd65a"; x.fillText(mesaj, W / 2, 90); }
+    });
+    const eski = DUR; DUR = () => { eski(); removeEventListener("keydown", kb); };
+  }
+
+  // ---------- 6) MUTFAK TELAŞI (aşçı): siparişteki malzemeleri sırayla seç
+  function mutfak(alan, z, bitir) {
+    const W = 800, Hh = 400, { c, x, olc } = tuval(alan, W, Hh);
+    const MAL = [["🍞", "Ekmek"], ["🥩", "Köfte"], ["🥬", "Marul"], ["🍅", "Domates"], ["🧀", "Peynir"], ["🧅", "Soğan"], ["🥒", "Turşu"], ["🌶️", "Biber"]];
+    const uzun = [0, 3, 4, 5, 6][z], sabir = [0, 14, 11, 9, 7][z];
+    let sure = 60, skor = 0, siparis, adim = 0, kalan, efekt = [], musteri = 0, hata = 0, sallan = 0;
+    const yeni = () => { siparis = [0, ...Array.from({ length: uzun - 2 }, () => 1 + Math.floor(Math.random() * 7)), 0]; adim = 0; kalan = sabir; musteri++; };
+    yeni();
+    const KUT = MAL.map((m, i) => ({ x: 40 + (i % 4) * 92, y: 200 + Math.floor(i / 4) * 92, m, i }));
+    c.onpointerdown = e => {
+      e.preventDefault(); if (sure <= 0) return;
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / olc, py = (e.clientY - r.top) / olc;
+      const k2 = KUT.find(b => px > b.x && px < b.x + 84 && py > b.y && py < b.y + 84); if (!k2) return;
+      if (k2.i === siparis[adim]) { adim++; efekt.push([k2.x + 42, k2.y, "✔", "#3ddc97", .7]);
+        if (adim >= siparis.length) { const v = 10 + uzun * 2 + Math.round(kalan); skor += v; efekt.push([600, 150, "+" + v, "#ffd65a", 1.2]); yeni(); } }
+      else { hata++; sallan = .35; skor = Math.max(0, skor - 5); efekt.push([k2.x + 42, k2.y, "✖ -5", "#ff6b6b", .8]); }
+    };
+    DUR = dongu(dt => {
+      const t = performance.now() / 1000; sure -= dt; kalan -= dt; sallan = Math.max(0, sallan - dt);
+      if (kalan <= 0) { efekt.push([600, 150, "Müşteri gitti 😤", "#ff6b6b", 1.2]); yeni(); }
+      x.fillStyle = "#f6e7cf"; x.fillRect(0, 0, W, Hh); x.fillStyle = "#e9d5b5"; for (let i = 0; i < W; i += 40) for (let j = 0; j < 170; j += 40) if ((i + j) % 80 === 0) x.fillRect(i, j, 40, 40);
+      x.fillStyle = "#8b5a2b"; x.fillRect(0, 170, W, 16); x.fillStyle = "#a0522d"; x.fillRect(0, 186, 420, 214);
+      for (const b of KUT) { x.fillStyle = "#fff8ec"; x.beginPath(); x.roundRect(b.x, b.y, 84, 84, 14); x.fill(); x.strokeStyle = b.i === siparis[adim] && z === 1 ? "#3ddc97" : "#d9c3a0"; x.lineWidth = 3; x.stroke();
+        x.fillStyle = "#000"; x.font = "42px system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(b.m[0], b.x + 42, b.y + 38); x.font = "800 11px system-ui"; x.fillStyle = "#5a3a1a"; x.fillText(b.m[1], b.x + 42, b.y + 72); }
+      // müşteri + sipariş balonu
+      const mx = 600 + Math.sin(sallan * 40) * 8 * (sallan > 0);
+      x.fillStyle = "#1f6feb"; x.fillRect(mx - 30, 240, 60, 80); x.fillStyle = "#f1c7a3"; x.beginPath(); x.arc(mx, 215, 30, 0, 7); x.fill();
+      x.fillStyle = "#111"; x.beginPath(); x.arc(mx - 10, 210, 4, 0, 7); x.arc(mx + 10, 210, 4, 0, 7); x.fill();
+      x.strokeStyle = "#111"; x.lineWidth = 3; x.beginPath(); kalan / sabir > .4 ? x.arc(mx, 222, 10, .2, Math.PI - .2) : x.arc(mx, 236, 10, Math.PI + .2, -.2); x.stroke();
+      x.fillStyle = "#fff"; x.beginPath(); x.roundRect(450, 40, 330, 120, 16); x.fill(); x.beginPath(); x.moveTo(580, 160); x.lineTo(600, 185); x.lineTo(610, 160); x.fill();
+      x.fillStyle = "#333"; x.font = "800 14px system-ui"; x.textBaseline = "alphabetic"; x.fillText(`Sipariş #${musteri}`, 615, 62);
+      const bs = 300 / siparis.length; siparis.forEach((m, i) => { x.globalAlpha = i < adim ? .3 : 1; x.font = `${Math.min(40, bs * .8)}px system-ui`; x.textBaseline = "middle"; x.fillStyle = "#000"; x.fillText(MAL[m][0], 465 + bs * i + bs / 2, 105); if (i === adim) { x.strokeStyle = "#ffd65a"; x.lineWidth = 3; x.strokeRect(465 + bs * i + 4, 80, bs - 8, 50); } x.globalAlpha = 1; });
+      x.fillStyle = "#ddd"; x.fillRect(470, 140, 290, 8); x.fillStyle = kalan / sabir > .4 ? "#3ddc97" : "#ff6b6b"; x.fillRect(470, 140, 290 * Math.max(0, kalan / sabir), 8);
+      efekt = efekt.filter(e => (e[4] -= dt) > 0); for (const e of efekt) { x.font = "900 24px system-ui"; x.textBaseline = "alphabetic"; x.lineWidth = 4; x.strokeStyle = "#fff"; x.strokeText(e[2], e[0], e[1] - (1 - e[4]) * 40); x.fillStyle = e[3]; x.fillText(e[2], e[0], e[1] - (1 - e[4]) * 40); }
+      x.textBaseline = "alphabetic"; x.fillStyle = "#0b1220ee"; x.beginPath(); x.roundRect(40, 8, 330, 40, 12); x.fill(); x.fillStyle = "#fff"; x.font = "900 19px system-ui";
+      x.fillText(`🍳 ${skor} · 👥 ${musteri - 1} · ⏱ ${Math.ceil(Math.max(0, sure))}`, 205, 35);
+      x.fillStyle = "#5a3a1a"; x.font = "800 13px system-ui"; x.fillText("Siparişteki malzemeleri SOLDAN SAĞA sırayla seç", 205, 150);
+      if (sure <= 0) { DUR(); bitir(skor, `🍳 ${musteri - 1} müşteri doyurdun!`); }
     });
   }
 
