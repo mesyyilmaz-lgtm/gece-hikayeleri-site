@@ -1,0 +1,36 @@
+# Yayın bekçisi: canlı site depodaki son sürümle aynı değilse GitHub Pages yayınını yeniden başlatır.
+# (Arka arkaya gönderimlerde yayın iptal olur ya da zaman aşımına düşerse site eski kalmasın diye.)
+name: Yayın bekçisi
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Canlı ile depo aynı mı?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          fark=0
+          for f in ada/index.html ada/oyunlar.js ada/hesap.js; do
+            [ -f "$f" ] || continue
+            canli=$(curl -sfL "$URL/$f?x=$RANDOM" | sha256sum | cut -d' ' -f1 || true)
+            yerel=$(sha256sum "$f" | cut -d' ' -f1)
+            if [ "$canli" != "$yerel" ]; then echo "FARKLI: $f"; fark=1; fi
+          done
+          durum=$(gh api repos/${{ github.repository }}/pages/builds/latest -q .status || echo bilinmiyor)
+          echo "son yayın durumu: $durum"
+          if [ "$fark" = 1 ] && [ "$durum" != "building" ] && [ "$durum" != "queued" ]; then
+            echo "Site eski kalmış → yayın yeniden başlatılıyor"
+            gh api -X POST repos/${{ github.repository }}/pages/builds
+          else
+            echo "Site güncel ya da yayın zaten sürüyor."
+          fi
