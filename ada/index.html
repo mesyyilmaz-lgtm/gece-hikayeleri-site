@@ -56,6 +56,30 @@
   #yakin button { width:46px; height:46px; border-radius:14px; border:2px solid #ffffff50; background:#0b1220d0; color:#fff; font-size:24px; font-weight:900; }
   #ipucu { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:8; background:#0b1220d0; padding:8px 14px; border-radius:20px;
            font-size:13px; font-weight:700; white-space:nowrap; }
+  .et.yon { background:linear-gradient(90deg,#7b2ff7,#c32bac); border:2px solid #ffd65a; font-size:14px; z-index:4; }
+  .et.kh { background:rgba(255,200,40,.97); color:#3a2400; border-color:#fff; font-size:11px; }
+  .et.yeni { background:#19b36b; border-color:#b9ffd9; font-size:11px; }
+  .et.flt { background:#ff4d6d; border-color:#ffd0da; font-size:13px; z-index:3; }
+  .et.olay { pointer-events:auto; cursor:pointer; background:linear-gradient(90deg,#0f766e,#155e75); border:2px solid #7ff; font-size:15px; padding:6px 11px; animation:zipla 1.6s ease-in-out infinite; }
+  #ust-dugmeler { display:flex; gap:6px; margin-top:7px; overflow-x:auto; scrollbar-width:none; }
+  #ust-dugmeler::-webkit-scrollbar { display:none; }
+  #ust-dugmeler a, #ust-dugmeler button { flex:none; font:800 13px system-ui,sans-serif; color:#fff; background:#ffffff1c; border:1px solid #ffffff40; padding:7px 11px; border-radius:20px; text-decoration:none; white-space:nowrap; }
+  #ust-dugmeler .son { background:linear-gradient(90deg,#f58529,#dd2a7b); border:0; }
+  #ust-dugmeler .aktif { background:#ff4d6d; border-color:#fff; }
+  #panel { position:fixed; left:10px; right:10px; top:calc(130px + env(safe-area-inset-top)); bottom:calc(10px + env(safe-area-inset-bottom)); z-index:11; background:#0b1220f5;
+           border:2px solid #ffd65a; border-radius:20px; padding:14px 16px; overflow-y:auto; display:none; }
+  #panel h3 { margin:14px 0 6px; color:var(--altin); font-size:16px; }
+  #panel .bar { height:14px; background:#ffffff22; border-radius:8px; overflow:hidden; } #panel .bar i { display:block; height:100%; background:linear-gradient(90deg,#ffd65a,#ff8a3d); }
+  #panel .cip { display:inline-block; margin:3px 4px 3px 0; padding:6px 10px; border-radius:14px; background:#185cc8; font-weight:800; font-size:13px; cursor:pointer; }
+  #panel .cip.yon { background:linear-gradient(90deg,#7b2ff7,#c32bac); }
+  #panel .cip.yeni { background:#19b36b; } #panel .cip.kh { background:#c88a12; }
+  #panel .kpi { display:flex; gap:8px; } #panel .kpi div { flex:1; background:#ffffff12; border-radius:12px; padding:8px; text-align:center; font-size:12px; font-weight:700; }
+  #panel .kpi b { display:block; font-size:22px; color:var(--altin); }
+  #kart .komsu { display:inline-block; margin:3px 4px 0 0; padding:5px 9px; border-radius:12px; background:#ffffff1c; font-weight:800; font-size:13px; cursor:pointer; }
+  #kart .rozet.yon { background:linear-gradient(90deg,#7b2ff7,#c32bac); } #kart .rozet.kh { background:#c88a12; } #kart .rozet.yeni { background:#19b36b; }
+  #kart .ikili { display:flex; gap:8px; } #kart .ikili > * { flex:1; }
+  #kart button.dugme { display:block; width:100%; margin-top:10px; padding:12px; border-radius:14px; border:0; background:#ffd65a; color:#201200; font-weight:900; font-size:15px; }
+  #kart button.dugme.a { background:#2b7bff; color:#fff; } #kart button.dugme.b { background:#e23b3b; color:#fff; }
   #yukleniyor { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:20; background:#04263b; font-weight:900; font-size:18px; color:var(--altin); }
 </style>
 </head>
@@ -71,12 +95,14 @@
     <input id="ara" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Instagram kullanıcı adını yaz…">
     <button id="ara-btn" aria-label="Bul">🔍</button>
   </div>
+  <div id="ust-dugmeler"></div>
   <ul id="oneri"></ul>
 </div>
 
 <div id="yakin"><button id="arti" aria-label="Yakınlaştır">+</button><button id="eksi" aria-label="Uzaklaştır">−</button><button id="tum" aria-label="Tüm ada">⤢</button></div>
 <div id="ipucu">👆 Kaydır · iki parmakla yakınlaştır · herkes işinin başında!</div>
 <div id="kart"></div>
+<div id="panel"></div>
 <div id="yukleniyor">Ada yükleniyor… 🏝️</div>
 
 <script>
@@ -137,9 +163,18 @@ function etiketle() {
   let h = "";
   if (s >= .16) for (const o of V.ozel) h += et(o.x, o.y - 40, kacis(o.a), "oz");
   if (s >= .3) for (const i of V.isyerleri) h += et(i.x, i.y - 38, kacis(i.a), "is");
-  if (s >= .55) for (const e of V.evler) if (e !== secili) h += et(e.x, e.y - 26, kacis(e.a), "");
+  if (FILTRE) { for (const e of V.evler) if (e.m === FILTRE && e !== secili) h += et(e.x, e.y - 26, kacis(s >= .3 ? e.a : "●"), "flt"); }
+  else if (s >= .55) for (const e of V.evler) if (e !== secili && !e.y_) h += et(e.x, e.y - 26, kacis(e.a), "");
+  if (s >= .3 && !FILTRE) for (const e of V.evler) if (e !== secili) {
+    if (e.kh) h += et(e.x, e.y - (s >= .55 ? 50 : 26), "🏆 " + kacis(kucult(e.m)) + " kahramanı", "kh");
+    else if (e._yeni) h += et(e.x, e.y - (s >= .55 ? 50 : 26), "✨ YENİ", "yeni");
+  }
+  for (const y of YONLER) if (y !== secili && s >= .12) h += et(y.x, y.y - 30, "👑 " + kacis(y.a) + " · YÖNETİCİ", "yon");
+  if (V.iskele && s >= .12) { const [ix, iy] = V.iskele; const sb = V.bolumler[V.bolumler.length - 1];
+    h += et(ix + 190, iy + 40, "🚢 GİZEMLİ GEMİ · ▶ İZLE", "olay\" onclick=\"olayGemi()");
+    h += et(ix - 150, iy - 30, "🧭 KEŞİF Mİ, SAVAŞ MI? · OY VER", "olay\" onclick=\"olayOy()"); }
   if (s >= .9) for (const b of V.bos) h += et(b[0], b[1] - 24, "SAHİBİNİ BEKLİYOR", "bos");
-  if (secili) h += et(secili.x, secili.y - 30, "📍 " + kacis(secili.a), "ben");
+  if (secili) h += et(secili.x, secili.y - 30, (secili.yonetici ? "👑 " : "📍 ") + kacis(secili.a), "ben");
   katman.innerHTML = h;
   if (secili) { halka.style.display = "block"; halka.style.left = (tx + secili.x * s) + "px"; halka.style.top = (ty + secili.y * s) + "px"; }
   else halka.style.display = "none";
@@ -182,7 +217,7 @@ function oner() {
   const q = katla(ara.value);
   if (!q) { oneri.style.display = "none"; return; }
   const bas = [], ic = [];
-  for (const e of V.evler) { const k = e._k; if (k.startsWith(q)) bas.push(e); else if (k.includes(q)) ic.push(e); if (bas.length > 12) break; }
+  for (const e of YONLER.filter(y => !y.ev).concat(V.evler)) { const k = e._k; if (k.startsWith(q)) bas.push(e); else if (k.includes(q)) ic.push(e); if (bas.length > 12) break; }
   liste = bas.concat(ic).slice(0, 8); secim = -1;
   oneri.innerHTML = liste.length ? liste.map((e, i) => `<li data-i="${i}">${kacis(e.a)}<span>${kacis(kucult(e.m))}</span></li>`).join("")
     : `<li>Bulunamadı<span>Enter'a bas</span></li>`;
@@ -197,7 +232,7 @@ ara.addEventListener("keydown", e => {
 $("#ara-btn").onclick = aramaYap;
 function aramaYap() {
   const q = katla(ara.value); if (!q) return;
-  const tam = V.evler.find(e => e._k === q);
+  const tam = YONLER.find(e => e._k === q && !e.ev) || V.evler.find(e => e._k === q);
   if (tam) return bul(tam);
   if (secim >= 0 && liste[secim]) return bul(liste[secim]);
   if (liste.length === 1) return bul(liste[0]);
@@ -206,12 +241,16 @@ function aramaYap() {
 function isyeriBul(ad) { return V.isyerleri.find(i => i.u.includes(ad)); }
 function bul(e) {
   secili = e; oneri.style.display = "none"; ara.value = e.a; ara.blur(); $("#ipucu").style.display = "none";
-  const iy = isyeriBul(e.a);
+  $("#panel").style.display = "none";
+  const iy = e.h ? isyeriBul(e.a) : null;
+  const yon = e.y_ || e.yonetici;
+  const komsu = e.h ? V.evler.filter(k => k !== e && k.h === e.h).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y)).slice(0, 6) : [];
+  KOMSU = komsu;
   $("#kart").innerHTML = `<button class="kapat" onclick="kartKapat()">×</button>
-    <h2>📍 ${kacis(e.a)}</h2>
-    <p><span class="rozet">🏠 ${kacis(e.h)}</span>${e.m ? `<span class="rozet">💼 ${kacis(kucult(e.m))}</span>` : ""}${iy ? `<span class="rozet is">🏢 ${kacis(iy.a)}</span>` : ""}</p>
-    <p>Evin haritada parlıyor! Ekran görüntüsü alıp arkadaşlarına göster 😎</p>
-    <a class="dugme" href="${IG}" target="_blank" rel="noopener">Yeni bölümler için takip et</a>`;
+    <h2>${yon ? "👑" : "📍"} ${kacis(e.a)}</h2>
+    <p>${yon ? `<span class="rozet yon">👑 ADA YÖNETİCİSİ</span>` : ""}${e.h ? `<span class="rozet">🏠 ${kacis(e.h)}</span>` : `<span class="rozet">🏛️ Belediye binası</span>`}${e.m ? `<span class="rozet">💼 ${kacis(kucult(e.m))}</span>` : ""}${iy ? `<span class="rozet is">🏢 ${kacis(iy.a)}</span>` : ""}${e.kh ? `<span class="rozet kh">🏆 ${kacis(kucult(e.m))} kahramanı · ${e.kh} beğeni</span>` : ""}${e._yeni ? `<span class="rozet yeni">✨ Yeni vatandaş</span>` : ""}</p>
+    ${komsu.length ? `<p style="margin-top:8px">🏘️ Komşuların:<br>${komsu.map((k, i) => `<span class="komsu" onclick="bul(KOMSU[${i}])">${kacis(k.a)}</span>`).join("")}</p>` : ""}
+    <div class="ikili"><button class="dugme" onclick="kartIndir()">📸 Hikâye kartımı indir</button><a class="dugme" href="${IG}" target="_blank" rel="noopener">Takip et</a></div>`;
   $("#kart").style.display = "block";
   history.replaceState(null, "", "#" + encodeURIComponent(e.a));
   git(e.x, e.y, 1.25);
@@ -370,6 +409,8 @@ function aktorleriKur() {
     const h = ((k + 3) * 2654435761 >>> 0) / 4294967296;
     AKTOR.push({ x: e.x + 43, y: e.y + 6, tr: h < .55 ? "musteri" : "diger", faz: h * 30, ten: TEN[k % 4], yon: 1, gez: 60 + h * 80, hiz: .15 + h * .25, dik: k % 3 === 0, renk: h < .55 ? ["#e05a8a", "#3d8bfd", "#f39c12", "#27ae60"][k % 4] : null });
   }
+  if (V.iskele) { const [ix, iy] = V.iskele;
+    for (let k = 0; k < 8; k++) AKTOR.push({ x: ix - 120 + (k % 4) * 22, y: iy - 20 + Math.floor(k / 4) * 26, tr: k < 4 ? "asker" : "balik", faz: k * 1.3, ten: TEN[k % 4], yon: 1 }); }
   AKTOR.sort((a, b) => a.y - b.y);
   for (let k = 0; k < 7; k++) TEKNE.push({ a: k / 7 * 6.283, r: 1900 + (k % 3) * 70, hiz: .012 + (k % 4) * .004 });
 }
@@ -388,6 +429,7 @@ function cerceve(now) {
   if (V) {
     c.setTransform(DPR * s, 0, 0, DPR * s, DPR * tx, DPR * ty);
     for (const tk of TEKNE) tekneCiz(tk, t);
+    if (V.iskele) gizemliGemi(V.iskele[0] + 190, V.iskele[1] + 120, t);
     if (s >= .22) {
       const x0 = -tx / s - 40, x1 = (innerWidth - tx) / s + 40, y0 = -ty / s - 40, y1 = (innerHeight - ty) / s + 60;
       for (const a of AKTOR) {
@@ -400,14 +442,155 @@ function cerceve(now) {
         } else kisiCiz(a.x, a.y, t, a.tr, a.faz, a.ten, a.yon);
       }
     }
+    const gece = gunIsigi();
+    if (gece > 0) {
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.fillStyle = `rgba(8,14,48,${.55 * gece})`; c.fillRect(0, 0, tuval.width, tuval.height);
+      c.setTransform(DPR * s, 0, 0, DPR * s, DPR * tx, DPR * ty);
+      c.globalCompositeOperation = "lighter";
+      const x0 = -tx / s - 60, x1 = (innerWidth - tx) / s + 60, y0 = -ty / s - 60, y1 = (innerHeight - ty) / s + 60;
+      for (const e of V.evler) if (e.x > x0 && e.x < x1 && e.y > y0 && e.y < y1) {
+        const yan = Math.sin(e.x * 7.1 + e.y * 3.3) > -.6;
+        if (yan) { c.fillStyle = `rgba(255,190,90,${.55 * gece})`; c.fillRect(e.x - 16, e.y + 2, 9, 7); c.fillRect(e.x + 7, e.y + 2, 9, 7);
+          if (s < .5) { c.fillStyle = `rgba(255,180,80,${.25 * gece})`; c.beginPath(); c.arc(e.x, e.y + 5, 30, 0, 7); c.fill(); } }
+      }
+      for (const i of V.isyerleri) { const gr = c.createRadialGradient(i.x, i.y + 30, 5, i.x, i.y + 30, 90); gr.addColorStop(0, `rgba(255,210,120,${.5 * gece})`); gr.addColorStop(1, "rgba(255,210,120,0)"); c.fillStyle = gr; c.fillRect(i.x - 90, i.y - 60, 180, 180); }
+      if (V.iskele) { const [ix, iy] = V.iskele; const gr = c.createRadialGradient(ix + 190, iy + 100, 4, ix + 190, iy + 100, 70); gr.addColorStop(0, `rgba(80,255,140,${.7 * gece})`); gr.addColorStop(1, "rgba(80,255,140,0)"); c.fillStyle = gr; c.fillRect(ix + 120, iy + 30, 140, 140); }
+      c.globalCompositeOperation = "source-over";
+    }
   }
   requestAnimationFrame(cerceve);
 }
+function gizemliGemi(x, y, t) {            // iskelenin yanında yatan, yelkenleri yırtık 3 direkli gemi (kuşbakışı)
+  c.save(); c.translate(x, y + Math.sin(t * .8) * 2); c.rotate(-.25 + Math.sin(t * .5) * .02);
+  c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(6, 8, 40, 120, 0, 0, 7); c.fill();
+  c.fillStyle = "#3b2a1c"; c.beginPath(); c.moveTo(0, -125); c.quadraticCurveTo(38, -60, 34, 60); c.lineTo(26, 115); c.lineTo(-26, 115); c.lineTo(-34, 60); c.quadraticCurveTo(-38, -60, 0, -125); c.fill();
+  c.fillStyle = "#5a4330"; c.beginPath(); c.moveTo(0, -110); c.quadraticCurveTo(29, -55, 26, 55); c.lineTo(20, 105); c.lineTo(-20, 105); c.lineTo(-26, 55); c.quadraticCurveTo(-29, -55, 0, -110); c.fill();
+  c.strokeStyle = "#3b2a1c"; c.lineWidth = 1.5; for (let i = -90; i < 100; i += 14) { c.beginPath(); c.moveTo(-25, i); c.lineTo(25, i); c.stroke(); }
+  for (const [my, en] of [[-60, 70], [0, 86], [60, 70]]) {
+    c.fillStyle = "rgba(200,190,160,.85)"; c.beginPath(); c.moveTo(-en / 2, my - 8); c.lineTo(en / 2, my - 8); c.lineTo(en / 2 - 8, my + 10 + Math.sin(t * 2 + my) * 3); c.lineTo(en / 4, my + 4); c.lineTo(0, my + 14); c.lineTo(-en / 3, my + 6); c.lineTo(-en / 2 + 6, my + 10); c.closePath(); c.fill();
+    c.fillStyle = "#2a1d12"; c.beginPath(); c.arc(0, my, 4, 0, 7); c.fill();
+  }
+  const f = .6 + .4 * Math.sin(t * 3); c.fillStyle = `rgba(80,255,140,${f})`; c.beginPath(); c.arc(0, 100, 5, 0, 7); c.fill();
+  c.restore();
+}
 requestAnimationFrame(cerceve);
+
+// ================= YÖNETİCİLER · İSTATİSTİK · FİLTRE · OLAYLAR · KART =================
+let YONLER = [], FILTRE = null, KOMSU = [];
+function hazirla() {
+  const g = new Date((V.guncelleme || "").replace(/(\d+)\.(\d+)\.(\d+) (\S+)/, "$3-$2-$1T$4:00+03:00"));
+  for (const e of V.evler) e._yeni = e.k && (g - new Date(e.k + ":00+03:00")) < 36 * 3600e3;
+  const bel = V.ozel.find(o => o.t === "belediye") || { x: 2000, y: 2000 };
+  (V.yoneticiler || []).forEach((a, i) => {
+    const ev = V.evler.find(e => e.a.toLowerCase() === a.toLowerCase());
+    if (ev) { ev.yonetici = 1; ev.y_ = 1; YONLER.push(Object.assign(ev, { ev: 1 })); }
+    else YONLER.push({ a, x: bel.x - 60 + i * 120, y: bel.y + 70, m: "", h: "", yonetici: 1, _k: katla(a) });
+  });
+  const sb = V.bolumler[V.bolumler.length - 1];
+  $("#ust-dugmeler").innerHTML = (sb ? `<a class="son" href="${sb.url}" target="_blank" rel="noopener">▶ Son bölüm: ${kacis(sb.ad)}</a>` : "") +
+    `<button onclick="panelAc()">📊 Ada istatistikleri</button><button id="flt-btn" onclick="panelAc(1)">🔎 Mesleğe göre</button>` +
+    YONLER.map((y, i) => `<button onclick="bul(YONLER[${i}])">👑 ${kacis(y.a)}</button>`).join("");
+}
+function sayim() { const m = {}; for (const e of V.evler) if (e.m) m[e.m] = (m[e.m] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); }
+function panelAc(filtreye) {
+  const p = $("#panel");
+  if (p.style.display === "block") { p.style.display = "none"; return; }
+  $("#kart").style.display = "none";
+  const ms = sayim(), yeniler = V.evler.filter(e => e.k).sort((a, b) => b.k.localeCompare(a.k)).slice(0, 10);
+  const kh = V.evler.filter(e => e.kh).sort((a, b) => b.kh - a.kh).slice(0, 12);
+  const oran = V.takipci ? Math.min(100, V.takipci / V.hedef * 100) : 0;
+  p.innerHTML = `<button style="float:right;background:none;border:0;color:#fff;font-size:24px;font-weight:900" onclick="panelAc()">×</button>
+    <h3 style="margin-top:0">🏝️ ADA İSTATİSTİKLERİ</h3>
+    <div class="kpi"><div><b>${V.evler.length}</b>vatandaş</div><div><b>${ms.length}</b>meslek</div><div><b>${V.isyerleri.length}</b>iş yeri</div><div><b>${V.bos.length}</b>boş ev</div></div>
+    ${V.takipci ? `<h3>🎯 ${V.hedef.toLocaleString("tr")} hedefine: ${V.takipci.toLocaleString("tr")} takipçi · kalan ${(V.hedef - V.takipci).toLocaleString("tr")}</h3><div class="bar"><i style="width:${oran}%"></i></div>` : ""}
+    <h3>👑 Yöneticiler</h3>${YONLER.map((y, i) => `<span class="cip yon" onclick="bul(YONLER[${i}])">${kacis(y.a)}</span>`).join("")}
+    <h3 id="flt-bas">🔎 Mesleğe göre göster ${FILTRE ? `<span class="cip" style="background:#ff4d6d" onclick="filtre(null)">× ${kacis(kucult(FILTRE))} filtresini kaldır</span>` : ""}</h3>
+    ${ms.slice(0, 40).map(([m, n]) => `<span class="cip" onclick="filtre(this.dataset.m)" data-m="${kacis(m)}">${kacis(kucult(m))} (${n})</span>`).join("")}
+    <h3>🏆 Meslek kahramanları <small style="color:#aaa;font-weight:600">(kayıt yorumunun gerçek beğenisi)</small></h3>${kh.map(e => `<span class="cip kh" onclick="bul(V.evler[${V.evler.indexOf(e)}])">${kacis(e.a)} · ${kacis(kucult(e.m))} · ${e.kh}❤</span>`).join("")}
+    <h3>✨ En yeni vatandaşlar</h3>${yeniler.map(e => `<span class="cip yeni" onclick="bul(V.evler[${V.evler.indexOf(e)}])">${kacis(e.a)}</span>`).join("")}
+    <p style="color:#aaa;font-size:12px;margin-top:14px">Son güncelleme: ${kacis(V.guncelleme)}</p>`;
+  p.style.display = "block";
+  if (filtreye) setTimeout(() => $("#flt-bas").scrollIntoView({ behavior: "smooth" }), 50);
+}
+function filtre(m) {
+  FILTRE = m; $("#panel").style.display = "none"; secili = null; $("#kart").style.display = "none";
+  $("#flt-btn").textContent = m ? `🔎 ${kucult(m)} (${V.evler.filter(e => e.m === m).length}) ×` : "🔎 Mesleğe göre";
+  $("#flt-btn").classList.toggle("aktif", !!m);
+  $("#flt-btn").onclick = m ? () => filtre(null) : () => panelAc(1);
+  if (m) { const xs = V.evler.filter(e => e.m === m); const cx = xs.reduce((a, e) => a + e.x, 0) / xs.length, cy = xs.reduce((a, e) => a + e.y, 0) / xs.length;
+    const yay = Math.max(300, ...xs.map(e => Math.max(Math.abs(e.x - cx), Math.abs(e.y - cy)))); git(cx, cy, Math.min(.9, Math.min(innerWidth, innerHeight - 200) / (yay * 2.3))); }
+  else etiketle();
+}
+function olayGemi() {
+  const sb = V.bolumler.find(b => b.b === "b004") || V.bolumler[V.bolumler.length - 1];
+  secili = null; $("#panel").style.display = "none";
+  $("#kart").innerHTML = `<button class="kapat" onclick="kartKapat()">×</button><h2>🚢 GİZEMLİ GEMİ</h2>
+    <p>Balıkçılarımız denizde sahipsiz bir gemi buldu. İçinde eski bir harita, garip bir mektup ve kilitli bir sandık vardı…</p>
+    <p><b>"BU ADAYI BULDUYSANIZ, ARTIK YALNIZ DEĞİLSİNİZ."</b></p>
+    <a class="dugme" href="${sb.url}" target="_blank" rel="noopener">▶ Bölümü izle</a>`;
+  $("#kart").style.display = "block"; git(V.iskele[0] + 120, V.iskele[1], 1.1);
+}
+function olayOy() {
+  const sb = V.bolumler.find(b => b.b === "b004") || V.bolumler[V.bolumler.length - 1];
+  secili = null; $("#panel").style.display = "none";
+  $("#kart").innerHTML = `<button class="kapat" onclick="kartKapat()">×</button><h2>🧭 KARAR SİZİN!</h2>
+    <p><b>A:</b> Keşif için ekip gönderelim<br><b>B:</b> Askerî gücümüzü geliştirip savaşa hazırlanalım</p>
+    <p style="font-size:13px;color:#ccc">Oyunu bölümün yorumuna yazarak verirsin. Düğmeye bas, harf kopyalansın ve bölüm açılsın; yoruma yapıştırman yeterli.</p>
+    <div class="ikili"><button class="dugme a" onclick="oyVer('A')">A · KEŞİF</button><button class="dugme b" onclick="oyVer('B')">B · SAVAŞ</button></div>`;
+  $("#kart").style.display = "block"; git(V.iskele[0] - 60, V.iskele[1] - 40, 1.4);
+}
+function oyVer(h) {
+  const sb = V.bolumler.find(b => b.b === "b004") || V.bolumler[V.bolumler.length - 1];
+  try { navigator.clipboard.writeText(h); } catch (e) {}
+  window.open(sb.url, "_blank", "noopener");
+}
+
+// ---- paylaşılabilir hikâye kartı (1080x1920), tamamen telefonda/tarayıcıda çizilir
+async function kartIndir() {
+  const e = secili; if (!e) return;
+  const W = 1080, H = 1920, k = document.createElement("canvas"); k.width = W; k.height = H; const g = k.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#0b3a5c"); gr.addColorStop(1, "#04182a"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#ffd65a"; g.font = "900 64px system-ui,sans-serif"; g.textAlign = "center"; g.fillText("🏝️ ADA MEDENİYETİ", W / 2, 150);
+  g.fillStyle = "#fff"; g.font = "800 40px system-ui,sans-serif"; g.fillText(e.yonetici ? "ADANIN YÖNETİCİSİYİM!" : "BEN BU ADANIN VATANDAŞIYIM!", W / 2, 225);
+  const oran = resim.naturalWidth / V.boyut, alan = 520;
+  g.save(); rrK(g, 60, 290, 960, 960, 40); g.clip();
+  g.drawImage(resim, (e.x - alan / 2) * oran, (e.y - alan / 2) * oran, alan * oran, alan * oran, 60, 290, 960, 960);
+  g.restore();
+  g.lineWidth = 10; g.strokeStyle = "#ffd65a"; rrK(g, 60, 290, 960, 960, 40); g.stroke();
+  const cx = 540, cy = 290 + 480; g.lineWidth = 12; g.strokeStyle = "#ffd65a"; g.beginPath(); g.arc(cx, cy + 10, 85, 0, 7); g.stroke();
+  g.fillStyle = "#ffd65a"; rrK(g, cx - 280, cy - 190, 560, 90, 26); g.fill();
+  g.fillStyle = "#201200"; g.font = "900 44px system-ui,sans-serif"; g.fillText((e.yonetici ? "👑 " : "📍 ") + e.a, cx, cy - 128, 530);
+  let y = 1340;
+  const satir = (t, renk, boy) => { g.fillStyle = renk; g.font = `800 ${boy}px system-ui,sans-serif`; g.fillText(t, W / 2, y, 980); y += boy + 28; };
+  if (e.yonetici) satir("👑 ADA YÖNETİCİSİ", "#e9b8ff", 54);
+  if (e.m) satir("💼 " + kucult(e.m), "#fff", 54);
+  if (e.h) satir("🏠 " + e.h, "#9fd3ff", 42);
+  const iy = e.h && isyeriBul(e.a); if (iy) satir("🏢 " + iy.a, "#ffd88a", 40);
+  if (e.kh) satir(`🏆 ${kucult(e.m)} kahramanı`, "#ffd65a", 42);
+  g.fillStyle = "#ffffff22"; rrK(g, 90, 1680, 900, 150, 30); g.fill();
+  g.fillStyle = "#fff"; g.font = "800 38px system-ui,sans-serif"; g.fillText("Sen de katıl: @adamedeniyeti", W / 2, 1745);
+  g.font = "700 30px system-ui,sans-serif"; g.fillStyle = "#ffd65a"; g.fillText("Profildeki linkten haritada kendini bul!", W / 2, 1800);
+  const blob = await new Promise(r => k.toBlob(r, "image/png"));
+  const ad = `ada_${e.a.replace(/[^\w.]/g, "")}.png`;
+  const dosya = new File([blob], ad, { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [dosya] })) { try { await navigator.share({ files: [dosya], title: "Ada Medeniyeti" }); return; } catch (x) { if (x.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = ad; a.click();
+}
+function rrK(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+// ---- gece-gündüz (Türkiye saati)
+function gunIsigi() {
+  const d = new Date(), saat = (d.getUTCHours() + 3) % 24 + d.getUTCMinutes() / 60;
+  if (saat >= 7 && saat < 17.5) return 0;
+  if (saat >= 17.5 && saat < 19.5) return (saat - 17.5) / 2;
+  if (saat >= 5.5 && saat < 7) return (7 - saat) / 1.5;
+  return 1;
+}
 
 // ---- yükle
 fetch("veri.json?v=" + Date.now()).then(r => r.json()).then(d => {
-  V = d; for (const e of V.evler) e._k = katla(e.a); aktorleriKur();
+  V = d; for (const e of V.evler) e._k = katla(e.a); hazirla(); aktorleriKur();
   $("#sayac").textContent = `${V.evler.length} vatandaş · ${V.takipci ? V.takipci.toLocaleString("tr") + "/" + V.hedef.toLocaleString("tr") : ""}`;
   $("#sayac").title = "Güncelleme: " + V.guncelleme;
   resim.src = "harita_kucuk.webp";
@@ -417,7 +600,7 @@ fetch("veri.json?v=" + Date.now()).then(r => r.json()).then(d => {
   };
   tumAda(false);
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h) { ara.value = h; const e = V.evler.find(x => x._k === katla(h)); setTimeout(() => e ? bul(e) : bulunamadi(h), 400); }
+  if (h) { ara.value = h; const e = YONLER.find(x => x._k === katla(h) && !x.ev) || V.evler.find(x => x._k === katla(h)); setTimeout(() => e ? bul(e) : bulunamadi(h), 400); }
 }).catch(() => { $("#yukleniyor").textContent = "Harita yüklenemedi, sayfayı yenile."; });
 </script>
 </body>
