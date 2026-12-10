@@ -63,7 +63,7 @@
     const o = H() && H().oyuncu();
     const rek = {};
     await Promise.all(OYUNLAR.map(async g => { const { data } = await H().sb.rpc("liderlik", { p_oyun: g.kod, p_donem: "tum" }); rek[g.kod] = data && data[0]; }));
-    G.innerHTML = (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
+    G.innerHTML = `<div class="sek" style="margin-top:0"><button id="m-mag">🛒 Mağaza</button><button id="m-lobi">🏠 Lobim</button><button id="m-gor">📋 Görevler</button></div>` + (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
       OYUNLAR.map(g => `<div class="kart"><h3>${g.ikon} ${g.ad}</h3><p>${g.acik}</p><p style="color:#9fd3ff">Meslek oyunu: ${g.aile} — herkes oynayabilir</p>
         <div class="rek">${rek[g.kod] ? `🏆 Rekor: @${k(rek[g.kod].ig)} · ${rek[g.kod].skor}` : "🏆 Rekor henüz yok — ilk sen ol!"}</div>
         <div class="zor">${[1, 2, 3, 4].map(z => `<button data-o="${g.kod}" data-z="${z}">${ZOR[z]}</button>`).join("")}</div>
@@ -71,6 +71,70 @@
     const hb = G.querySelector("#oy-hesap"); if (hb) hb.onclick = () => { kap.style.display = "none"; H().ac(); };
     G.querySelectorAll("[data-o]").forEach(b => b.onclick = () => baslat(b.dataset.o, +b.dataset.z));
     G.querySelectorAll("[data-l]").forEach(b => b.onclick = () => liderlik(b.dataset.l));
+    G.querySelector("#m-mag").onclick = () => magaza();
+    G.querySelector("#m-lobi").onclick = () => { const o = H().oyuncu(); o && o.dogrulandi ? lobiGoster(o.ig) : hesapGerek(); };
+    G.querySelector("#m-gor").onclick = () => gorevler();
+  }
+  const geri = () => { const b = G.querySelector("#oy-geri"); if (b) b.onclick = ac; };
+  const benMi = () => { const o = H() && H().oyuncu(); return o && o.dogrulandi ? o : null; };
+  function hesapGerek() { G.innerHTML = `<div class="uyari">Bu bölüm için Ada hesabı açıp doğrulaman gerekiyor.<button class="ana" id="oy-h">👤 Hesap aç / Giriş yap</button></div><button class="ana" id="oy-geri">← Oyunlar</button>`;
+    G.querySelector("#oy-h").onclick = () => { kap.style.display = "none"; H().ac(); }; geri(); }
+
+  async function magaza(kat = "Karakter", mesaj = "") {
+    kap.querySelector("#oy-bas").textContent = "🛒 MAĞAZA";
+    const [{ data: urun }, ben] = await Promise.all([H().sb.from("urunler").select("*").eq("aktif", true).order("sira"), benim()]);
+    let sahip = new Set(); if (benMi()) { const { data } = await H().sb.rpc("envanterim"); sahip = new Set((data || []).map(e => e.urun)); }
+    const kats = [...new Set((urun || []).map(u => u.kategori))];
+    G.innerHTML = `${mesaj ? `<div class="uyari" style="background:#103a2a;border-color:#3ddc97">${mesaj}</div>` : ""}
+      <p style="font-weight:800">${ben ? `Cüzdanın: ⭐ ${ben.puan_cuzdan} puan` : "Satın almak için hesap aç ve oyunlarda puan kazan."}</p>
+      <div class="sek">${kats.map(c => `<button class="${c === kat ? "a" : ""}" data-k="${k(c)}">${k(c)}</button>`).join("")}</div>
+      ${(urun || []).filter(u => u.kategori === kat).map(u => `<div class="kart" style="display:flex;align-items:center;gap:12px"><div style="font-size:44px">${u.ikon}</div>
+        <div style="flex:1"><h3 style="font-size:17px">${k(u.ad)}</h3><p>${k(u.aciklama)}</p><p style="color:#ffd65a;font-weight:900">⭐ ${u.fiyat}</p></div>
+        ${sahip.has(u.kod) ? `<b style="color:#3ddc97">✔ Sende</b>` : `<button class="ana" style="width:auto;margin:0;padding:10px 14px" data-al="${u.kod}" ${!ben || ben.puan_cuzdan < u.fiyat ? "disabled style=\"width:auto;margin:0;padding:10px 14px;opacity:.5\"" : ""}>Satın al</button>`}</div>`).join("")}
+      <button class="ana" id="oy-geri">← Oyunlar</button>`;
+    G.querySelectorAll("[data-k]").forEach(b => b.onclick = () => magaza(b.dataset.k));
+    G.querySelectorAll("[data-al]").forEach(b => b.onclick = async () => {
+      b.disabled = true; const { data, error } = await H().sb.rpc("satin_al", { p_urun: b.dataset.al });
+      puanYaz(); magaza(kat, error ? "Satın alınamadı." : data.ok ? "🎉 Satın aldın! Eşya lobinde sergileniyor." : data.neden);
+    });
+    geri();
+  }
+
+  async function lobiGoster(ig) {
+    kap.querySelector("#oy-bas").textContent = "🏠 LOBİ";
+    const { data: l } = await H().sb.rpc("lobi", { p_ig: ig });
+    if (!l) { G.innerHTML = `<p>Bu oyuncunun lobisi yok (hesap açmamış ya da doğrulanmamış).</p><button class="ana" id="oy-geri">← Oyunlar</button>`; return geri(); }
+    const ben = benMi(), sahibi = ben && ben.ig === l.ig, sv = seviye(l.puan);
+    const kar = l.esyalar.filter(e => e.kategori === "Karakter").map(e => e.ikon).join(" ");
+    const ad = { futbol: "⚽ Kafa Topu", balik: "🎣 Balık", hasat: "🌾 Hasat", bilgi: "🧠 Bilgi" };
+    G.innerHTML = `<div class="kart" style="text-align:center;background:linear-gradient(#123a5e,#0b1220)">
+        <div style="font-size:80px;line-height:1">🧑</div><div style="font-size:30px;min-height:34px">${kar}</div>
+        <h2 style="margin:6px 0;color:#ffd65a">${l.rol !== "oyuncu" ? "👑 " : ""}@${k(l.ig)} ${l.cevrimici ? `<span style="font-size:13px;color:#3ddc97">● çevrim içi</span>` : ""}</h2>
+        <p>${l.meslek ? "💼 " + k(l.meslek) : ""} ${l.mahalle ? "· 🏠 " + k(l.mahalle) : ""}</p>
+        <p style="font-weight:900">Seviye ${sv} · ${UNVAN[Math.min(5, sv)]} · ⭐ ${l.puan} toplam puan · 🎮 ${l.oyun_sayisi} oyun</p></div>
+      ${l.rol === "sahip" ? `<div class="kart" style="background:linear-gradient(135deg,#3a2a00,#0b1220);border-color:#ffd65a"><h3>🏰 Kurucu Villası</h3><p>Altın kubbeler, sonsuzluk havuzu, altın çeşme, helikopter pisti ve kurucu heykeli. <b>Adada tek — satın alınamaz.</b></p><button class="ana" id="l-villa">🗺️ Villayı haritada gör</button></div>` : ""}
+      <div class="kart"><h3>🛋️ Lobi eşyaları</h3><div style="font-size:42px;display:flex;flex-wrap:wrap;gap:10px">${l.esyalar.filter(e => e.kategori !== "Karakter").map(e => `<span title="${k(e.ad)}">${e.ikon}</span>`).join("") || `<p style="font-size:14px">Henüz eşya yok${sahibi ? " — mağazadan al!" : "."}</p>`}</div></div>
+      <div class="kart"><h3>🏆 Rekorlar</h3>${l.rekorlar.length ? l.rekorlar.map(r => `<p>${ad[r.oyun] || k(r.oyun)}: <b>${r.skor}</b></p>`).join("") : "<p>Henüz oyun oynanmadı.</p>"}</div>
+      ${sahibi ? `<button class="ana" id="l-mag">🛒 Mağazaya git</button><button class="ana" style="background:#ffffff1c;color:#fff" id="l-pay">🔗 Lobi linkimi kopyala</button>` : ""}
+      <button class="ana" style="background:#ffffff1c;color:#fff" id="oy-geri">← Oyunlar</button>`;
+    const vb = G.querySelector("#l-villa"); if (vb) vb.onclick = () => { kap.style.display = "none"; olayVilla(); };
+    if (sahibi) { G.querySelector("#l-mag").onclick = () => magaza();
+      G.querySelector("#l-pay").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + "#lobi=" + l.ig); G.querySelector("#l-pay").textContent = "✔ Kopyalandı"; } catch (e) {} }; }
+    geri();
+  }
+
+  async function gorevler(mesaj = "") {
+    kap.querySelector("#oy-bas").textContent = "📋 GÖREVLER";
+    if (!benMi()) return hesapGerek();
+    const { data } = await H().sb.rpc("gorevlerim");
+    G.innerHTML = `${mesaj ? `<div class="uyari" style="background:#103a2a;border-color:#3ddc97">${mesaj}</div>` : ""}<p style="font-weight:800">Günlük görevler her gece 00:00'da yenilenir.</p>` +
+      (data || []).map(g => `<div class="kart"><h3 style="font-size:17px">${k(g.ad)}</h3>
+        <div style="height:12px;background:#ffffff22;border-radius:8px;overflow:hidden;margin:8px 0"><i style="display:block;height:100%;width:${g.ilerleme / g.hedef * 100}%;background:#ffd65a"></i></div>
+        <p>${g.ilerleme}/${g.hedef} · Ödül ⭐ ${g.odul}</p>
+        ${g.alindi ? `<b style="color:#3ddc97">✔ Ödül alındı</b>` : g.ilerleme >= g.hedef ? `<button class="ana" data-g="${g.kod}">🎁 Ödülü al</button>` : ""}</div>`).join("") +
+      `<button class="ana" style="background:#ffffff1c;color:#fff" id="oy-geri">← Oyunlar</button>`;
+    G.querySelectorAll("[data-g]").forEach(b => b.onclick = async () => { b.disabled = true; const { data } = await H().sb.rpc("gorev_odul", { p_kod: b.dataset.g }); puanYaz(); gorevler(data && data.ok ? `🎁 +${data.odul} puan!` : (data && data.neden) || "Alınamadı."); });
+    geri();
   }
 
   async function liderlik(kod, donem = "tum") {
@@ -78,17 +142,19 @@
     const { data } = await H().sb.rpc("liderlik", { p_oyun: kod, p_donem: donem });
     G.innerHTML = `<h2 style="color:#ffd65a">${g.ikon} ${g.ad} — Sıralama</h2>
       <div class="sek">${[["tum", "Tüm zamanlar"], ["hafta", "Haftalık"], ["gun", "Günlük"]].map(([d, a]) => `<button class="${d === donem ? "a" : ""}" data-d="${d}">${a}</button>`).join("")}</div>
-      ${data && data.length ? `<table>${data.map(r => `<tr><td>${r.sira === 1 ? "🥇" : r.sira === 2 ? "🥈" : r.sira === 3 ? "🥉" : r.sira}</td><td>@${k(r.ig)}</td><td style="text-align:right">${r.skor}</td><td style="text-align:right;color:#9aa4b2;font-size:12px">${new Date(r.zaman).toLocaleDateString("tr")}</td></tr>`).join("")}</table>` : `<p>Bu dönemde henüz skor yok.</p>`}
+      ${data && data.length ? `<table>${data.map(r => `<tr><td>${r.sira === 1 ? "🥇" : r.sira === 2 ? "🥈" : r.sira === 3 ? "🥉" : r.sira}</td><td><span class="bag" data-lb="${k(r.ig)}" style="text-decoration:underline;cursor:pointer">@${k(r.ig)}</span></td><td style="text-align:right">${r.skor}</td><td style="text-align:right;color:#9aa4b2;font-size:12px">${new Date(r.zaman).toLocaleDateString("tr")}</td></tr>`).join("")}</table>` : `<p>Bu dönemde henüz skor yok.</p>`}
       <button class="ana" id="oy-geri">← Oyunlar</button>`;
     G.querySelectorAll("[data-d]").forEach(b => b.onclick = () => liderlik(kod, b.dataset.d));
+    G.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => lobiGoster(b.dataset.lb));
     G.querySelector("#oy-geri").onclick = ac;
   }
   async function siralama() {
     const { data } = await H().sb.rpc("puan_siralama");
     G.innerHTML = `<h2 style="color:#ffd65a">🏆 Ada Puan Sıralaması</h2>
-      ${data && data.length ? `<table>${data.map(r => `<tr><td>${r.sira}</td><td>@${k(r.ig)}</td><td>Sv ${r.seviye}</td><td style="text-align:right">⭐ ${r.puan}</td></tr>`).join("")}</table>` : "<p>Henüz puan kazanan yok — ilk sen ol!</p>"}
+      ${data && data.length ? `<table>${data.map(r => `<tr><td>${r.sira}</td><td><span data-lb="${k(r.ig)}" style="text-decoration:underline;cursor:pointer">@${k(r.ig)}</span></td><td>Sv ${r.seviye}</td><td style="text-align:right">⭐ ${r.puan}</td></tr>`).join("")}</table>` : "<p>Henüz puan kazanan yok — ilk sen ol!</p>"}
       <button class="ana" id="oy-geri">← Oyunlar</button>`;
     G.querySelector("#oy-geri").onclick = ac;
+    G.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => lobiGoster(b.dataset.lb));
   }
 
   async function baslat(kod, z) {
@@ -322,5 +388,7 @@
     DUR = () => clearInterval(zam);
     goster();
   }
-  window.ADA_OYUN = { ac };
+  window.ADA_OYUN = { ac, lobi: ig => { ac().then(() => lobiGoster(ig)); } };
+  const lh = decodeURIComponent(location.hash).match(/^#lobi=@?([a-z0-9._]+)/i);
+  if (lh) setTimeout(() => window.ADA_OYUN.lobi(lh[1]), 1200);
 })();
