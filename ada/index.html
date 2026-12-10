@@ -184,7 +184,12 @@ function etiketle() {
 
 // ---- sürükle / kıstır / tekerlek
 const parmak = new Map(); let son = null;
-harita.addEventListener("pointerdown", e => { harita.setPointerCapture(e.pointerId); parmak.set(e.pointerId, [e.clientX, e.clientY]); harita.classList.add("surukle"); cancelAnimationFrame(anim); $("#oneri").style.display = "none"; $("#ara").blur(); });
+// 3 sn basılı tut → en yakın evin sahibine arkadaş isteği
+function enYakinEv(cx, cy) { if (!V) return null; const mx = (cx - tx) / s, my = (cy - ty) / s; let en = null, d = Math.max(45, 18 / s);
+  for (const e of V.evler) { const q = Math.hypot(e.x - mx, e.y - 10 - my); if (q < d) { d = q; en = e; } }
+  if (Math.hypot(VILLA.x - mx, VILLA.y - my) < 200) return "adamedeniyeti"; return en && en.a.replace(/^@/, ""); }
+harita.addEventListener("pointerdown", e => { if (window.ADA_OYUN && parmak.size === 0) ADA_OYUN.basBasla(e.clientX, e.clientY, enYakinEv(e.clientX, e.clientY)); }, true);
+harita.addEventListener("pointerdown", e => { if (parmak.size >= 1 && window.ADA_OYUN) ADA_OYUN.basBitir(); harita.setPointerCapture(e.pointerId); parmak.set(e.pointerId, [e.clientX, e.clientY]); harita.classList.add("surukle"); cancelAnimationFrame(anim); $("#oneri").style.display = "none"; $("#ara").blur(); });
 harita.addEventListener("pointermove", e => {
   if (!parmak.has(e.pointerId)) return;
   const once = [...parmak.values()];
@@ -676,6 +681,6 @@ fetch("veri.json?v=" + Date.now()).then(r => r.json()).then(d => {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="hesap.js?v=2"></script>
-<script src="oyunlar.js?v=3"></script>
+<script src="oyunlar.js?v=4"></script>
 </body>
 </html>

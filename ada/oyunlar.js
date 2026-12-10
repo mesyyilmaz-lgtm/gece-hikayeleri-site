@@ -63,7 +63,7 @@
     const o = H() && H().oyuncu();
     const rek = {};
     await Promise.all(OYUNLAR.map(async g => { const { data } = await H().sb.rpc("liderlik", { p_oyun: g.kod, p_donem: "tum" }); rek[g.kod] = data && data[0]; }));
-    G.innerHTML = `<div class="sek" style="margin-top:0"><button id="m-mag">🛒 Mağaza</button><button id="m-lobi">🏠 Lobim</button><button id="m-gor">📋 Görevler</button></div>` + (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
+    G.innerHTML = `<div class="sek" style="margin-top:0"><button id="m-mag">🛒 Mağaza</button><button id="m-lobi">🏠 Lobim</button><button id="m-gor">📋 Görevler</button><button id="m-ark">👥 Arkadaşlar</button></div>` + (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
       OYUNLAR.map(g => `<div class="kart"><h3>${g.ikon} ${g.ad}</h3><p>${g.acik}</p><p style="color:#9fd3ff">Meslek oyunu: ${g.aile} — herkes oynayabilir</p>
         <div class="rek">${rek[g.kod] ? `🏆 Rekor: @${k(rek[g.kod].ig)} · ${rek[g.kod].skor}` : "🏆 Rekor henüz yok — ilk sen ol!"}</div>
         <div class="zor">${[1, 2, 3, 4].map(z => `<button data-o="${g.kod}" data-z="${z}">${ZOR[z]}</button>`).join("")}</div>
@@ -74,6 +74,7 @@
     G.querySelector("#m-mag").onclick = () => magaza();
     G.querySelector("#m-lobi").onclick = () => { const o = H().oyuncu(); o && o.dogrulandi ? lobiGoster(o.ig) : hesapGerek(); };
     G.querySelector("#m-gor").onclick = () => gorevler();
+    G.querySelector("#m-ark").onclick = () => arkadaslar();
   }
   const geri = () => { const b = G.querySelector("#oy-geri"); if (b) b.onclick = ac; };
   const benMi = () => { const o = H() && H().oyuncu(); return o && o.dogrulandi ? o : null; };
@@ -122,6 +123,57 @@
       G.querySelector("#l-pay").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + "#lobi=" + l.ig); G.querySelector("#l-pay").textContent = "✔ Kopyalandı"; } catch (e) {} }; }
     geri();
   }
+
+  async function arkadaslar(mesaj = "") {
+    kap.querySelector("#oy-bas").textContent = "👥 ARKADAŞLAR";
+    if (!benMi()) return hesapGerek();
+    const { data: d } = await H().sb.rpc("arkadaslarim");
+    const bilgi = mesaj ? `<div class="uyari" style="background:#103a2a;border-color:#3ddc97">${k(mesaj)}</div>` : "";
+    G.innerHTML = bilgi + `<p style="font-weight:800">💡 Haritada ya da sıralamada birinin adına <b>3 saniye basılı tut</b> → arkadaş isteği gider.</p>
+      <div class="kart"><h3>📨 Gelen istekler (${d.gelen.length})</h3>${d.gelen.map(g => `<p style="display:flex;gap:8px;align-items:center"><span data-lb="${k(g.ig)}" style="flex:1;text-decoration:underline;cursor:pointer">@${k(g.ig)}</span>
+        <button class="ana" style="width:auto;margin:0;padding:8px 12px" data-ka="${k(g.ig)}">✔ Kabul</button><button class="ana" style="width:auto;margin:0;padding:8px 12px;background:#ffffff1c;color:#fff" data-kr="${k(g.ig)}">✖</button></p>`).join("") || "<p>Yeni istek yok.</p>"}</div>
+      <div class="kart"><h3>👥 Arkadaşların (${d.arkadaslar.length})</h3>${d.arkadaslar.map(a => `<p style="display:flex;gap:8px;align-items:center"><span>${a.cevrimici ? "🟢" : "⚪"}</span><span data-lb="${k(a.ig)}" style="flex:1;text-decoration:underline;cursor:pointer">@${k(a.ig)}</span><span>⭐ ${a.puan}</span>
+        <button style="background:none;border:0;color:#f88;font-size:18px;cursor:pointer" title="Arkadaşlıktan çıkar" data-ks="${k(a.ig)}">✖</button></p>`).join("") || "<p>Henüz arkadaşın yok.</p>"}</div>
+      ${d.giden.length ? `<div class="kart"><h3>⏳ Gönderdiğin istekler</h3><p>${d.giden.map(x => "@" + k(x)).join(", ")}</p></div>` : ""}
+      <div class="kart"><h3>➕ Kullanıcı adıyla ekle</h3><input id="ark-in" placeholder="@kullaniciadi" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff33;background:#0b1220;color:#fff;font-size:16px"><button class="ana" id="ark-ekle">İstek gönder</button></div>
+      <button class="ana" style="background:#ffffff1c;color:#fff" id="oy-geri">← Oyunlar</button>`;
+    G.querySelectorAll("[data-ka],[data-kr]").forEach(b => b.onclick = async () => { await H().sb.rpc("arkadas_yanit", { p_ig: b.dataset.ka || b.dataset.kr, p_kabul: !!b.dataset.ka }); arkadaslar(b.dataset.ka ? "🎉 Artık arkadaşsınız!" : "İstek reddedildi."); });
+    G.querySelectorAll("[data-ks]").forEach(b => b.onclick = async () => { if (b.dataset.onay) { await H().sb.rpc("arkadas_sil", { p_ig: b.dataset.ks }); arkadaslar("Arkadaşlıktan çıkarıldı."); } else { b.dataset.onay = 1; b.textContent = "Emin misin? ✖"; } });
+    G.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => lobiGoster(b.dataset.lb));
+    G.querySelector("#ark-ekle").onclick = async () => { const v = G.querySelector("#ark-in").value.trim(); if (v) arkadaslar((await arkadasIste(v)).m); };
+    geri();
+  }
+  async function arkadasIste(ig) {
+    ig = String(ig).replace(/^@/, "").toLowerCase();
+    if (!benMi()) return { ok: false, m: "Arkadaş eklemek için Ada hesabı açıp doğrulaman gerekiyor." };
+    const { data, error } = await H().sb.rpc("arkadas_iste", { p_ig: ig });
+    if (error || !data) return { ok: false, m: "İstek gönderilemedi, tekrar dene." };
+    return data.ok ? { ok: true, m: data.durum === "kabul" ? `🎉 @${ig} ile artık arkadaşsınız!` : `📨 @${ig} kişisine arkadaş isteği gönderildi.` } : { ok: false, m: data.neden };
+  }
+  // ---- 3 saniye basılı tut → arkadaş isteği (harita + listeler)
+  const tost = document.createElement("div");
+  tost.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:99999;background:#0b1220ee;color:#fff;border:2px solid #ffd65a;padding:12px 16px;border-radius:14px;font:800 15px system-ui;max-width:90vw;text-align:center;display:none";
+  const halka = document.createElement("div");
+  halka.style.cssText = "position:fixed;z-index:99999;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;display:none";
+  document.addEventListener("DOMContentLoaded", () => document.body.append(tost, halka)); if (document.body) document.body.append(tost, halka);
+  let tostZ; const tostGoster = m => { tost.textContent = m; tost.style.display = "block"; clearTimeout(tostZ); tostZ = setTimeout(() => tost.style.display = "none", 3500); };
+  let bas = null;
+  function basBasla(x, y, ig) {
+    basBitir(); if (!ig) return;
+    const t0 = performance.now();
+    bas = { x, y, ig, z: setTimeout(async () => { basBitir(); navigator.vibrate && navigator.vibrate(60); tostGoster(`@${ig} için istek gönderiliyor…`); tostGoster((await arkadasIste(ig)).m); }, 3000) };
+    halka.style.left = x + "px"; halka.style.top = y + "px";
+    const ciz = () => { if (!bas) return; const u = Math.min(1, (performance.now() - t0) / 3000); if (u > .15 && halka.style.display !== "block") { halka.style.display = "block"; tostGoster(`👥 @${ig} — arkadaş eklemek için basılı tut…`); }
+      halka.style.background = `conic-gradient(#ffd65a ${u * 360}deg, #ffffff33 0)`; halka.style.webkitMask = halka.style.mask = "radial-gradient(circle, transparent 22px, #000 23px)";
+      halka.innerHTML = ""; bas.r = requestAnimationFrame(ciz); };
+    ciz();
+  }
+  function basBitir() { if (!bas) return; clearTimeout(bas.z); cancelAnimationFrame(bas.r); bas = null; halka.style.display = "none"; }
+  function basHareket(x, y) { if (bas && Math.hypot(x - bas.x, y - bas.y) > 12) { basBitir(); tost.style.display = "none"; } }
+  document.addEventListener("pointerdown", e => { const el = e.target.closest && e.target.closest("[data-lb]"); if (el) basBasla(e.clientX, e.clientY, el.dataset.lb); }, true);
+  document.addEventListener("pointermove", e => basHareket(e.clientX, e.clientY), true);
+  ["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, basBitir, true));
+  document.addEventListener("contextmenu", e => { if (bas) e.preventDefault(); }, true);
 
   async function gorevler(mesaj = "") {
     kap.querySelector("#oy-bas").textContent = "📋 GÖREVLER";
@@ -388,7 +440,7 @@
     DUR = () => clearInterval(zam);
     goster();
   }
-  window.ADA_OYUN = { ac, lobi: ig => { ac().then(() => lobiGoster(ig)); } };
+  window.ADA_OYUN = { ac, lobi: ig => { ac().then(() => lobiGoster(ig)); }, basBasla, basBitir, basHareket };
   const lh = decodeURIComponent(location.hash).match(/^#lobi=@?([a-z0-9._]+)/i);
   if (lh) setTimeout(() => window.ADA_OYUN.lobi(lh[1]), 1200);
 })();
