@@ -56,6 +56,19 @@
   #yakin button { width:46px; height:46px; border-radius:14px; border:2px solid #ffffff50; background:#0b1220d0; color:#fff; font-size:24px; font-weight:900; }
   #ipucu { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:8; background:#0b1220d0; padding:8px 14px; border-radius:20px;
            font-size:13px; font-weight:700; white-space:nowrap; }
+  /* ---- telefon YAN (yatay) ---- */
+  @media (orientation:landscape) and (max-height:520px) {
+    #ust { padding:calc(4px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left)); display:grid; grid-template-columns:auto 1fr; column-gap:10px; align-items:center; }
+    #baslik { margin:0; } #baslik h1 { font-size:14px; } #sayac { font-size:10px; padding:2px 7px; }
+    #ara { font-size:14px; padding:7px 40px 7px 12px; border-width:2px; border-radius:12px; } #ara-btn { width:30px; height:30px; }
+    #ust-dugmeler { grid-column:1 / -1; margin-top:4px; } #ust-dugmeler a, #ust-dugmeler button { font-size:11px; padding:5px 9px; }
+    #kart { left:auto; right:calc(10px + env(safe-area-inset-right)); width:min(420px,48vw); max-height:calc(100vh - 110px); overflow-y:auto; padding:10px 12px; }
+    #kart h2 { font-size:17px; } #kart p { font-size:13px; }
+    #panel { top:calc(84px + env(safe-area-inset-top)); left:calc(10px + env(safe-area-inset-left)); right:calc(10px + env(safe-area-inset-right)); }
+    #yakin { bottom:calc(12px + env(safe-area-inset-bottom)); right:auto; left:calc(10px + env(safe-area-inset-left)); }
+    #yakin button { width:38px; height:38px; font-size:20px; }
+    #ipucu { display:none !important; }
+  }
   .et.yon { background:linear-gradient(90deg,#7b2ff7,#c32bac); border:2px solid #ffd65a; font-size:14px; z-index:4; }
   .et.kh { background:rgba(255,200,40,.97); color:#3a2400; border-color:#fff; font-size:11px; }
   .et.yeni { background:#19b36b; border-color:#b9ffd9; font-size:11px; }
@@ -135,8 +148,8 @@ function tumAda(an = false) {
   git(N / 2, N / 2 + 60 / hs * 0, hs, an);
 }
 function git(x, y, hs, an = true) {      // dünya noktası (x,y) ekranın ortasına (arama çubuğunun altı)
-  const w = innerWidth, h = innerHeight, cy = 150 + (h - 150 - (secili ? 230 : 0)) / 2;
-  const hx = w / 2 - x * hs, hy = cy - y * hs;
+  const w = innerWidth, h = innerHeight, yan = w > h && h < 520, ust = yan ? 90 : 150, cy = ust + (h - ust - (secili && !yan ? 230 : 0)) / 2;
+  const hx = (yan && secili ? w * .27 : w / 2) - x * hs, hy = cy - y * hs;
   if (!an) { s = hs; tx = hx; ty = hy; uygula(); return; }
   const s0 = s, x0 = tx, y0 = ty, t0 = performance.now(), D = 1100;
   cancelAnimationFrame(anim);
@@ -681,6 +694,6 @@ fetch("veri.json?v=" + Date.now()).then(r => r.json()).then(d => {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="hesap.js?v=2"></script>
-<script src="oyunlar.js?v=4"></script>
+<script src="oyunlar.js?v=5"></script>
 </body>
 </html>

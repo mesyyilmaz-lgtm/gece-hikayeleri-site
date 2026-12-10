@@ -20,6 +20,12 @@
   #oy .kart h3 { margin:0 0 4px; font-size:20px; } #oy .kart p { margin:4px 0; color:#cdd6e3; font-weight:600; font-size:14px; }
   #oy .zor { display:flex; gap:6px; margin-top:10px; } #oy .zor button { flex:1; padding:11px 4px; border-radius:12px; border:0; font-weight:900; font-size:14px; background:#185cc8; color:#fff; }
   #oy .zor button:nth-child(2){background:#1d8a4e} #oy .zor button:nth-child(3){background:#c8501e} #oy .zor button:nth-child(4){background:#8e2bb5}
+  @media (orientation:landscape) and (max-height:520px) {
+    #oy .ust { padding:calc(4px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 4px calc(12px + env(safe-area-inset-left)); } #oy .ust b { font-size:15px; }
+    #oy .govde { padding:8px calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left)); }
+
+    #oy canvas { max-height:calc(100vh - 185px); width:auto !important; height:auto !important; }
+  }
   #oy .rek { font-size:13px; color:#ffd65a; font-weight:800; margin-top:6px; }
   #oy canvas { display:block; margin:0 auto; background:#000; border-radius:12px; touch-action:none; max-width:100%; }
   #oy .tus { display:flex; gap:8px; justify-content:center; margin-top:10px; user-select:none; }
@@ -64,9 +70,9 @@
     const rek = {};
     await Promise.all(OYUNLAR.map(async g => { const { data } = await H().sb.rpc("liderlik", { p_oyun: g.kod, p_donem: "tum" }); rek[g.kod] = data && data[0]; }));
     G.innerHTML = `<div class="sek" style="margin-top:0"><button id="m-mag">🛒 Mağaza</button><button id="m-lobi">🏠 Lobim</button><button id="m-gor">📋 Görevler</button><button id="m-ark">👥 Arkadaşlar</button></div>` + (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
-      OYUNLAR.map(g => `<div class="kart"><h3>${g.ikon} ${g.ad}</h3><p>${g.acik}</p><p style="color:#9fd3ff">Meslek oyunu: ${g.aile} — herkes oynayabilir</p>
+      `<div class="liste">` + OYUNLAR.map(g => `<div class="kart"><h3>${g.ikon} ${g.ad}</h3><p>${g.acik}</p><p style="color:#9fd3ff">Meslek oyunu: ${g.aile} — herkes oynayabilir</p>
         <div class="rek">${rek[g.kod] ? `🏆 Rekor: @${k(rek[g.kod].ig)} · ${rek[g.kod].skor}` : "🏆 Rekor henüz yok — ilk sen ol!"}</div>
-        <div class="zor">${[1, 2, 3, 4].map(z => `<button data-o="${g.kod}" data-z="${z}">${ZOR[z]}</button>`).join("")}</div>
+        <div class="zor">${[1, 2, 3, 4].map(z => `<button data-o="${g.kod}" data-z="${z}">${ZOR[z]}</button>`).join("") + `</div>`}</div>
         <button class="ana" style="background:#ffffff1c;color:#fff;margin-top:8px" data-l="${g.kod}">🏆 ${g.ad} sıralaması</button></div>`).join("");
     const hb = G.querySelector("#oy-hesap"); if (hb) hb.onclick = () => { kap.style.display = "none"; H().ac(); };
     G.querySelectorAll("[data-o]").forEach(b => b.onclick = () => baslat(b.dataset.o, +b.dataset.z));
