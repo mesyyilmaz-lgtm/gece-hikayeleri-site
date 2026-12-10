@@ -162,7 +162,7 @@ const kacis = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": 
 function etiketle() {
   if (!V) return;
   let h = "";
-  if (s >= .16) for (const o of V.ozel) h += et(o.x, o.y - 40, kacis(o.a), "oz");
+  if (s >= .16) for (const o of V.ozel) if (o.t !== "kurucu_ev") h += et(o.x, o.y - 40, kacis(o.a), "oz");
   if (s >= .3) for (const i of V.isyerleri) h += et(i.x, i.y - 38, kacis(i.a), "is");
   if (FILTRE) { for (const e of V.evler) if (e.m === FILTRE && e !== secili) h += et(e.x, e.y - 26, kacis(s >= .3 ? e.a : "●"), "flt"); }
   else if (s >= .55) for (const e of V.evler) if (e !== secili && !e.y_) h += et(e.x, e.y - 26, kacis(e.a), "");
