@@ -78,7 +78,7 @@
     const o = H() && H().oyuncu();
     const rek = {};
     await Promise.all(OYUNLAR.map(async g => { const { data } = await H().sb.rpc("liderlik", { p_oyun: g.kod, p_donem: "tum" }); rek[g.kod] = data && data[0]; }));
-    G.innerHTML = `<div class="sek" style="margin-top:0"><button id="m-mag">🛒 Mağaza</button><button id="m-lobi">🏠 Lobim</button><button id="m-gor">📋 Görevler</button><button id="m-ark">👥 Arkadaşlar</button></div>` + (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
+    G.innerHTML = `<div class="sek" style="margin-top:0"><button id="m-mag">🛒 Mağaza</button><button id="m-lobi">🏠 Lobim</button><button id="m-gor">📋 Görevler</button><button id="m-ark">👥 Arkadaşlar</button><button id="m-soh">💬 Sohbet</button></div>` + (!o || !o.dogrulandi ? `<div class="uyari">Oyunları herkes oynayabilir. Puan kazanmak ve sıralamaya girmek için <b>Ada hesabı aç ve doğrula</b>. <button class="ana" id="oy-hesap">👤 Hesap aç / Giriş yap</button></div>` : "") +
       `<div class="liste">` + OYUNLAR.map(g => `<div class="kart"><h3>${g.ikon} ${g.ad}</h3><p>${g.acik}</p><p style="color:#9fd3ff">Meslek oyunu: ${g.aile} — herkes oynayabilir</p>
         <div class="rek">${rek[g.kod] ? `🏆 Rekor: @${k(rek[g.kod].ig)} · ${rek[g.kod].skor}` : "🏆 Rekor henüz yok — ilk sen ol!"}</div>
         <div class="zor">${[1, 2, 3, 4].map(z => `<button data-o="${g.kod}" data-z="${z}">${ZOR[z]}</button>`).join("") + `</div>`}</div>
@@ -90,6 +90,7 @@
     G.querySelector("#m-lobi").onclick = () => { const o = H().oyuncu(); o && o.dogrulandi ? lobiGoster(o.ig) : hesapGerek(); };
     G.querySelector("#m-gor").onclick = () => gorevler();
     G.querySelector("#m-ark").onclick = () => arkadaslar();
+    G.querySelector("#m-soh").onclick = () => gruplar();
   }
   const geri = () => { const b = G.querySelector("#oy-geri"); if (b) b.onclick = ac; };
   const benMi = () => { const o = H() && H().oyuncu(); return o && o.dogrulandi ? o : null; };
@@ -129,10 +130,14 @@
         <p>${l.meslek ? "💼 " + k(l.meslek) : ""} ${l.mahalle ? "· 🏠 " + k(l.mahalle) : ""}</p>
         <p style="font-weight:900">Seviye ${sv} · ${UNVAN[Math.min(5, sv)]} · ⭐ ${l.puan} toplam puan · 🎮 ${l.oyun_sayisi} oyun</p></div>
       ${l.rol === "sahip" ? `<div class="kart" style="background:linear-gradient(135deg,#3a2a00,#0b1220);border-color:#ffd65a"><h3>🏰 Kurucu Villası</h3><p>Altın kubbeler, sonsuzluk havuzu, altın çeşme, helikopter pisti ve kurucu heykeli. <b>Adada tek — satın alınamaz.</b></p><button class="ana" id="l-villa">🗺️ Villayı haritada gör</button></div>` : ""}
+      ${sahibi ? `<div class="kart" style="border-color:#3ddc97"><h3>💬 Sohbet grubun</h3><p>${l.meslek ? `<b>${k(l.meslek)}</b> mesleğindeki tüm vatandaşlarla konuş.` : "Haritada mesleğin görününce grubun açılır."}${ben && (ben.rol === "sahip" || ben.rol === "yonetici") ? " 👑 Yönetici olarak tüm gruplara girebilirsin." : ""}</p><button class="ana" id="l-soh">💬 Gruba gir</button></div>` : ""}
+      ${sahibi && (ben.rol === "sahip" || ben.rol === "yonetici") ? `<div class="kart" style="background:linear-gradient(135deg,#3a1a5e,#0b1220);border-color:#c32bac"><h3>🛡️ Yönetim Paneli</h3><p>Yalnız kurucu ve yöneticiler görür: tüm meslek sohbetleri, son mesajlar, silme yetkisi ve canlı istatistikler.</p><button class="ana" id="l-yon">🛡️ Kontrol ekranını aç</button></div>` : ""}
       <div class="kart"><h3>🛋️ Lobi eşyaları</h3><div style="font-size:42px;display:flex;flex-wrap:wrap;gap:10px">${l.esyalar.filter(e => e.kategori !== "Karakter").map(e => `<span title="${k(e.ad)}">${e.ikon}</span>`).join("") || `<p style="font-size:14px">Henüz eşya yok${sahibi ? " — mağazadan al!" : "."}</p>`}</div></div>
       <div class="kart"><h3>🏆 Rekorlar</h3>${l.rekorlar.length ? l.rekorlar.map(r => `<p>${ad[r.oyun] || k(r.oyun)}: <b>${r.skor}</b></p>`).join("") : "<p>Henüz oyun oynanmadı.</p>"}</div>
       ${sahibi ? `<button class="ana" id="l-mag">🛒 Mağazaya git</button><button class="ana" style="background:#ffffff1c;color:#fff" id="l-pay">🔗 Lobi linkimi kopyala</button>` : ""}
       <button class="ana" style="background:#ffffff1c;color:#fff" id="oy-geri">← Oyunlar</button>`;
+    const yb = G.querySelector("#l-yon"); if (yb) yb.onclick = () => yonetim();
+    const sb2 = G.querySelector("#l-soh"); if (sb2) sb2.onclick = () => gruplar();
     const vb = G.querySelector("#l-villa"); if (vb) vb.onclick = () => { kap.style.display = "none"; olayVilla(); };
     if (sahibi) { G.querySelector("#l-mag").onclick = () => magaza();
       G.querySelector("#l-pay").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + "#lobi=" + l.ig); G.querySelector("#l-pay").textContent = "✔ Kopyalandı"; } catch (e) {} }; }
@@ -190,6 +195,90 @@
   document.addEventListener("pointermove", e => basHareket(e.clientX, e.clientY), true);
   ["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, basBitir, true));
   document.addEventListener("contextmenu", e => { if (bas) e.preventDefault(); }, true);
+
+  // ---------- MESLEK SOHBET GRUPLARI (herkes kendi mesleği; kurucu/yöneticiler hepsi)
+  async function gruplar() {
+    kap.querySelector("#oy-bas").textContent = "💬 SOHBET GRUPLARI";
+    if (!benMi()) return hesapGerek();
+    const { data: d } = await H().sb.rpc("gruplarim");
+    if (!d || !d.gruplar.length) { G.innerHTML = `<div class="uyari">Sohbet grubun, haritadaki mesleğine göre açılır. Henüz haritada bir mesleğin görünmüyor — Instagram'da bizi takip edip yoruma kullanıcı adını yazarak vatandaş ol.</div><button class="ana" id="oy-geri">← Oyunlar</button>`; return geri(); }
+    G.innerHTML = `<p style="font-weight:800">${d.yetkili ? `👑 Yönetici olarak tüm gruplara girebilirsin (${d.gruplar.length} grup).` : "🏝️ Ada Meydanı herkese açık; meslek grubunda yalnız senin mesleğindekiler var."} Yöneticilere ulaşmak için mesajına <b>@admin</b> yaz.</p><input id="gr-ara" placeholder="Meslek ara…" style="width:100%;padding:11px;border-radius:10px;border:1px solid #ffffff33;background:#0b1220;color:#fff;font-size:16px;margin-bottom:8px"><div id="gr-l"></div><button class="ana" style="background:#ffffff1c;color:#fff" id="oy-geri">← Oyunlar</button>`;
+    const ciz = q => { G.querySelector("#gr-l").innerHTML = d.gruplar.filter(g => !q || g.grup.toLocaleLowerCase("tr").includes(q)).map(g => `<div class="kart" style="padding:10px 14px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between" data-gr="${k(g.grup)}"><b>${g.genel ? "🏝️" : "💬"} ${k(g.grup)}${g.genel ? " · ortak sohbet" : ""}</b><span style="color:#cdd6e3;font-size:13px">${g.uye} vatandaş${g.son ? " · 🟢 aktif" : ""}</span></div>`).join("");
+      G.querySelectorAll("[data-gr]").forEach(b => b.onclick = () => sohbet(b.dataset.gr)); };
+    ciz(""); G.querySelector("#gr-ara").oninput = e => ciz(e.target.value.trim().toLocaleLowerCase("tr")); geri();
+  }
+  async function yonetim() {
+    kap.querySelector("#oy-bas").textContent = "🛡️ YÖNETİM PANELİ";
+    const ben = benMi(); if (!ben || !(ben.rol === "sahip" || ben.rol === "yonetici")) return ac();
+    const { data: d, error } = await H().sb.rpc("yonetim_ozet");
+    if (error) { G.innerHTML = `<p>Yetkin yok.</p><button class="ana" id="oy-geri">← Oyunlar</button>`; return geri(); }
+    const zm = t => new Date(t).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    G.innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+        ${[["👤", d.oyuncu, "doğrulanmış hesap"], ["🟢", d.cevrimici, "şu an çevrim içi"], ["💬", d.mesaj24, "mesaj (24 saat)"]].map(([i, n, t]) => `<div class="kart" style="margin:0;text-align:center"><div style="font-size:26px;font-weight:900;color:#ffd65a">${i} ${n}</div><p style="font-size:12px">${t}</p></div>`).join("")}</div>
+      <button class="ana" id="y-tum">💬 Tüm meslek gruplarını aç (${"189"})</button>
+      <div class="kart"><h3>🔥 Aktif gruplar</h3>${d.aktif.length ? d.aktif.map(a => `<p style="display:flex;justify-content:space-between;cursor:pointer;text-decoration:underline" data-gr="${k(a.grup)}"><b>💬 ${k(a.grup)}</b><span>${a.sayi} mesaj/24s · ${zm(a.son)}</span></p>`).join("") : "<p>Henüz hiçbir grupta mesaj yok.</p>"}</div>
+      <div class="kart"><h3>🕵️ Tüm gruplardaki son mesajlar</h3>${d.son.length ? d.son.map(m => `<div style="border-bottom:1px solid #ffffff18;padding:6px 0" data-m="${m.id}"><div style="font-size:12px;font-weight:800;color:#9fd3ff"><span style="cursor:pointer;text-decoration:underline" data-gr="${k(m.grup)}">[${k(m.grup)}]</span> ${m.rol !== "oyuncu" ? "👑 " : ""}@${k(m.ig)} · ${zm(m.zaman)} <button data-sil="${m.id}" style="background:none;border:0;color:#ff8a8a;cursor:pointer;font-weight:800">🗑 sil</button></div><div style="font-weight:600">${k(m.metin)}</div></div>`).join("") : "<p>Mesaj yok.</p>"}</div>
+      <button class="ana" style="background:#ffffff1c;color:#fff" id="y-yen">🔄 Yenile</button><button class="ana" style="background:#ffffff1c;color:#fff" id="oy-geri">← Oyunlar</button>`;
+    const { data: bl } = await H().sb.rpc("bildirimlerim");
+    if (bl) { G.insertAdjacentHTML("afterbegin", `<div class="kart" style="border-color:#ff4d6d"><h3>🔔 @admin çağrıları ${bl.okunmamis ? `<span style="background:#ff4d6d;border-radius:10px;padding:0 8px">${bl.okunmamis} yeni</span>` : ""}</h3>
+        ${bl.liste.length ? bl.liste.map(b => `<div style="padding:6px 0;border-bottom:1px solid #ffffff18;${b.okundu ? "opacity:.6" : ""}"><div style="font-size:12px;font-weight:800;color:#ffd65a"><span style="cursor:pointer;text-decoration:underline" data-gr="${k(b.grup)}">[${k(b.grup)}]</span> @${k(b.kimden)} · ${zm(b.zaman)}</div><div style="font-weight:600">${k(b.metin)}</div></div>`).join("") : "<p>Henüz çağrı yok.</p>"}
+        ${"Notification" in window && Notification.permission !== "granted" ? `<button class="ana" id="y-izin">🔔 Telefon/tarayıcı bildirimlerini aç</button>` : ""}</div>`);
+      H().sb.rpc("bildirim_okundu"); bildirimSay(0); const iz = G.querySelector("#y-izin"); if (iz) iz.onclick = () => Notification.requestPermission().then(() => iz.remove()); }
+    G.querySelector("#y-tum").textContent = "💬 Tüm meslek gruplarına git";
+    G.querySelector("#y-tum").onclick = () => gruplar();
+    G.querySelector("#y-yen").onclick = () => yonetim();
+    G.querySelectorAll("[data-gr]").forEach(b => b.onclick = () => sohbet(b.dataset.gr));
+    G.querySelectorAll("[data-sil]").forEach(b => b.onclick = async () => { if (!b.dataset.onay) { b.dataset.onay = 1; b.textContent = "emin misin? 🗑"; return; } await H().sb.rpc("mesaj_sil", { p_id: +b.dataset.sil }); b.closest("[data-m]").remove(); });
+    geri();
+  }
+  // ---- @admin bildirimleri (yalnız kurucu/yöneticiler; site açıkken her 20 sn kontrol)
+  let sonBildirim = -1; const zil = document.createElement("button"); zil.style.cssText = "display:none;background:#ff4d6d !important;border-color:#fff !important";
+  zil.onclick = () => { ac().then(yonetim); };
+  function bildirimSay(n) { zil.textContent = `🔔 ${n} @admin çağrısı`; zil.style.display = n > 0 ? "" : "none"; }
+  async function bildirimKontrol() {
+    const o = benMi(); if (!o || !(o.rol === "sahip" || o.rol === "yonetici")) return;
+    const u = document.getElementById("ust-dugmeler"); if (u && !u.contains(zil)) u.prepend(zil);
+    const { data } = await H().sb.rpc("bildirimlerim"); if (!data) return;
+    bildirimSay(data.okunmamis);
+    const enYeni = data.liste.length ? data.liste[0].id : 0;
+    if (sonBildirim >= 0 && enYeni > sonBildirim && data.okunmamis) { const b = data.liste[0];
+      navigator.vibrate && navigator.vibrate([120, 80, 120]); tostGoster(`🔔 @${b.kimden} [${b.grup}]: ${b.metin.slice(0, 80)}`);
+      try { if ("Notification" in window && Notification.permission === "granted") new Notification("Ada Medeniyeti · @admin çağrısı", { body: `@${b.kimden} [${b.grup}]: ${b.metin.slice(0, 120)}` }); } catch (e) {} }
+    sonBildirim = enYeni;
+  }
+  setTimeout(bildirimKontrol, 4000); setInterval(bildirimKontrol, 20000);
+  async function sohbet(grup) {
+    kap.querySelector("#oy-bas").textContent = "💬 " + grup.toLocaleUpperCase("tr");
+    const ben = benMi(); if (!ben) return hesapGerek();
+    const yetkili = ben.rol === "sahip" || ben.rol === "yonetici";
+    G.innerHTML = `<div style="display:flex;flex-direction:column;height:calc(100vh - 90px)"><p style="margin:0 0 6px;font-weight:800;font-size:13px;color:#cdd6e3">${grup === "Ada Meydanı" ? "🏝️ Herkese açık ortak sohbet" : k(grup) + " meslek grubu"} · yöneticilere ulaşmak için <b>@admin</b> yaz · saygılı ol, kişisel bilgi paylaşma · mesajlar 30 gün saklanır</p>
+      <div id="sh-liste" style="flex:1;overflow-y:auto;background:#0b1220;border-radius:14px;padding:10px"></div>
+      <div style="display:flex;gap:6px;margin-top:8px"><input id="sh-in" maxlength="300" placeholder="Mesaj yaz…" style="flex:1;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0b1220;color:#fff;font-size:16px"><button class="ana" style="width:auto;margin:0;padding:0 16px" id="sh-gon">Gönder</button></div>
+      <div id="sh-not" style="font-size:12px;color:#ff8a8a;min-height:16px"></div>
+      <button class="ana" style="background:#ffffff1c;color:#fff;margin-top:2px" id="sh-geri">← Geri</button></div>`;
+    const L = G.querySelector("#sh-liste"), inp = G.querySelector("#sh-in"); let son = 0, z = null;
+    const saat = t => new Date(t).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    async function cek() {
+      if (!G.contains(L)) return clearInterval(z);
+      const { data, error } = await H().sb.rpc("mesajlar_getir", { p_grup: grup, p_son: son });
+      if (error) { L.innerHTML = `<p>Bu gruba erişimin yok.</p>`; return clearInterval(z); }
+      if (!data.length) { if (!son) L.innerHTML = `<p style="color:#cdd6e3">Henüz mesaj yok. İlk mesajı sen yaz! 👋</p>`; return; }
+      if (!son) L.innerHTML = "";
+      const alt = L.scrollHeight - L.scrollTop - L.clientHeight < 60;
+      for (const m of data) { son = Math.max(son, m.id); const benim = m.ig === ben.ig, y = m.rol === "sahip" || m.rol === "yonetici";
+        L.insertAdjacentHTML("beforeend", `<div style="margin:6px 0;display:flex;${benim ? "justify-content:flex-end" : ""}"><div style="max-width:80%;background:${benim ? "#185cc8" : y ? "#4a2a7a" : "#1c2a44"};padding:7px 11px;border-radius:14px">
+          <div style="font-size:12px;font-weight:900;color:${y ? "#ffd65a" : "#9fd3ff"}"><span data-lb="${k(m.ig)}" style="cursor:pointer">${y ? "👑 " : ""}@${k(m.ig)}</span> <span style="color:#cdd6e3;font-weight:600">${saat(m.zaman)}</span>${yetkili ? ` <button data-sil="${m.id}" style="background:none;border:0;color:#ff8a8a;cursor:pointer;font-size:11px">sil</button>` : ""}</div>
+          <div style="font-weight:600;word-wrap:break-word">${k(m.metin).replace(/@(admin|yönetici|yonetici)/gi, '<b style="background:#ff4d6d;padding:0 4px;border-radius:5px">$&</b>')}</div></div></div>`); }
+      L.querySelectorAll("[data-sil]").forEach(b => b.onclick = async () => { await H().sb.rpc("mesaj_sil", { p_id: +b.dataset.sil }); b.closest("div[style*='margin:6px']").remove(); });
+      L.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => { clearInterval(z); lobiGoster(b.dataset.lb); });
+      if (alt || data.length) L.scrollTop = L.scrollHeight;
+    }
+    const gonder = async () => { const t = inp.value.trim(); if (!t) return; inp.value = ""; const { data } = await H().sb.rpc("mesaj_yaz", { p_grup: grup, p_metin: t });
+      G.querySelector("#sh-not").textContent = data && data.ok ? "" : (data && data.neden) || "Gönderilemedi"; if (!(data && data.ok)) inp.value = t; cek(); };
+    G.querySelector("#sh-gon").onclick = gonder; inp.onkeydown = e => { if (e.key === "Enter") gonder(); };
+    G.querySelector("#sh-geri").onclick = () => { clearInterval(z); gruplar(); };
+    await cek(); z = setInterval(cek, 4000);
+  }
 
   async function gorevler(mesaj = "") {
     kap.querySelector("#oy-bas").textContent = "📋 GÖREVLER";
