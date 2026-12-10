@@ -480,7 +480,7 @@ requestAnimationFrame(cerceve);
 let YONLER = [], FILTRE = null, KOMSU = [];
 function hazirla() {
   const g = new Date((V.guncelleme || "").replace(/(\d+)\.(\d+)\.(\d+) (\S+)/, "$3-$2-$1T$4:00+03:00"));
-  for (const e of V.evler) e._yeni = e.k && (g - new Date(e.k + ":00+03:00")) < 36 * 3600e3;
+  for (const e of V.evler) e._yeni = e.k && (g - new Date(e.k + ":00+03:00")) < 24 * 3600e3;
   const bel = V.ozel.find(o => o.t === "belediye") || { x: 2000, y: 2000 };
   (V.yoneticiler || []).forEach((a, i) => {
     const ev = V.evler.find(e => e.a.toLowerCase() === a.toLowerCase());
@@ -603,5 +603,7 @@ fetch("veri.json?v=" + Date.now()).then(r => r.json()).then(d => {
   if (h) { ara.value = h; const e = YONLER.find(x => x._k === katla(h) && !x.ev) || V.evler.find(x => x._k === katla(h)); setTimeout(() => e ? bul(e) : bulunamadi(h), 400); }
 }).catch(() => { $("#yukleniyor").textContent = "Harita yüklenemedi, sayfayı yenile."; });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script src="hesap.js?v=1"></script>
 </body>
 </html>
