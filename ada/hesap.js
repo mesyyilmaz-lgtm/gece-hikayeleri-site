@@ -146,12 +146,12 @@
       <p>${rol}<span class="rozet">✅ Doğrulanmış oyuncu</span>${p && p.meslek ? `<span class="rozet">💼 ${k(p.meslek)}</span>` : ""}${p && p.mahalle ? `<span class="rozet">🏠 ${k(p.mahalle)}</span>` : ""}</p>
       ${ev ? "" : `<p class="not">Haritada henüz evin yok. Son bölüme "takip ettim + istediğin meslek" yorumu yaz; bir sonraki güncellemede evin burada olur.</p>`}
       <p class="not">Hesap: ${new Date(OYUNCU.olusturma).toLocaleDateString("tr")} · ${p && p.vatandas_kayit ? "Vatandaşlık: " + new Date(p.vatandas_kayit).toLocaleDateString("tr") : ""}</p>
-      ${ev ? `<button class="ana" id="h-ev">🏠 Haritada evime git</button>` : ""}
+      ${ev ? `<button class="ana" id="h-ev">${OYUNCU.rol === "sahip" ? "🏰 Villama git" : "🏠 Haritada evime git"}</button>` : ""}
       <div class="adim">🎮 Oyunlar, puanlar, mağaza ve lobi sıradaki aşamalarda bu hesaba eklenecek.</div>
       <button class="ikincil" id="h-cik">Çıkış yap</button>`);
     kutu.querySelector("#h-cik").onclick = cikis;
     const evb = kutu.querySelector("#h-ev");
-    if (evb) evb.onclick = () => { kapat(); const e = V.evler.find(x => x.a.toLowerCase() === "@" + OYUNCU.ig); if (e) bul(e); };
+    if (evb) evb.onclick = () => { kapat(); if (OYUNCU.rol === "sahip" && typeof olayVilla === "function") return olayVilla(); const e = V.evler.find(x => x.a.toLowerCase() === "@" + OYUNCU.ig); if (e) bul(e); };
   }
 
   function sifreUnut(onIg = "") {

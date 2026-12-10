@@ -234,6 +234,7 @@ ara.addEventListener("keydown", e => {
 $("#ara-btn").onclick = aramaYap;
 function aramaYap() {
   const q = katla(ara.value); if (!q) return;
+  if (q === "adamedeniyeti") { oneri.style.display = "none"; ara.blur(); return olayVilla(); }
   const tam = YONLER.find(e => e._k === q && !e.ev) || V.evler.find(e => e._k === q);
   if (tam) return bul(tam);
   if (secim >= 0 && liste[secim]) return bul(liste[secim]);
@@ -669,11 +670,12 @@ fetch("veri.json?v=" + Date.now()).then(r => r.json()).then(d => {
   };
   tumAda(false);
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h && !h.startsWith("lobi=")) { ara.value = h; const e = YONLER.find(x => x._k === katla(h) && !x.ev) || V.evler.find(x => x._k === katla(h)); setTimeout(() => e ? bul(e) : bulunamadi(h), 400); }
+  if (katla(h) === "adamedeniyeti") setTimeout(olayVilla, 400);
+  else if (h && !h.startsWith("lobi=")) { ara.value = h; const e = YONLER.find(x => x._k === katla(h) && !x.ev) || V.evler.find(x => x._k === katla(h)); setTimeout(() => e ? bul(e) : bulunamadi(h), 400); }
 }).catch(() => { $("#yukleniyor").textContent = "Harita yüklenemedi, sayfayı yenile."; });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
-<script src="hesap.js?v=1"></script>
+<script src="hesap.js?v=2"></script>
 <script src="oyunlar.js?v=3"></script>
 </body>
 </html>
