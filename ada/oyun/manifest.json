@@ -1,0 +1,2 @@
+{ "name": "Ada Medeniyeti", "short_name": "Ada", "start_url": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#13202c", "theme_color": "#13202c",
+  "icons": [{ "src": "ikon/kristal.webp", "sizes": "96x96", "type": "image/webp" }] }

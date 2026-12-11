@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,9 +16,9 @@
   .ust { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; pointer-events: none; }
   .rozet { pointer-events: auto; background: rgba(20, 30, 40, .72); border-radius: 14px; padding: 5px 10px 5px 6px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
   .ikon { width: 20px; height: 20px; border-radius: 50%; display: inline-block; flex: none; border: 2px solid rgba(255,255,255,.6); }
-  .i-altin, .i-elektrik, .i-petrol, .i-isci { width: 30px; height: 30px; margin: -6px -2px -6px -4px; border: 0; border-radius: 0; background: center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .i-altin, .i-elektrik, .i-petrol, .i-isci, .i-kristal { width: 30px; height: 30px; margin: -6px -2px -6px -4px; border: 0; border-radius: 0; background: center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
   .i-altin { background-image: url(ikon/altin.webp); } .i-elektrik { background-image: url(ikon/elektrik.webp); }
-  .i-petrol { background-image: url(ikon/petrol.webp); } .i-isci { background-image: url(ikon/isci.webp); }
+  .i-petrol { background-image: url(ikon/petrol.webp); } .i-isci { background-image: url(ikon/isci.webp); } .i-kristal { background-image: url(ikon/kristal.webp); } .m-kristal { color: #5ff59a; }
   .i-ev { background: #1fa59a; border-radius: 6px; }
   .bosluk { flex: 1; }
   button { font: inherit; color: inherit; border: 0; cursor: pointer; }
@@ -32,10 +33,10 @@
   .satir button { flex: 1; min-width: 90px; padding: 11px; border-radius: 12px; font-weight: 700; background: #33475c; }
   .satir .ana { background: #2e9d57; }
   .satir .tehlike { background: #b4443a; }
-  #insa-sekmeler { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; }
-  #insa-sekmeler button { padding: 8px 12px; border-radius: 10px; background: #33475c; font-weight: 700; white-space: nowrap; }
-  #insa-sekmeler button.aktif { background: #f08a1c; }
-  #insa-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; max-height: 42vh; overflow-y: auto; }
+  .sekmeler, #insa-sekmeler { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; }
+  .sekmeler button, #insa-sekmeler button { padding: 8px 12px; border-radius: 10px; background: #33475c; font-weight: 700; white-space: nowrap; }
+  .sekmeler button.aktif, #insa-sekmeler button.aktif { background: #f08a1c; }
+  #insa-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; max-height: calc(var(--eh, 1vh) * 42); overflow-y: auto; }
   .kart { text-align: left; background: #2b3d50; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 3px; }
   .kart.kapali { opacity: .45; }
   .kart .adet { font-size: 12px; opacity: .8; }
@@ -54,7 +55,7 @@
   #onay { background: #2e9d57; } #onay:disabled { background: #556; opacity: .6; }
   #iptal { background: #b4443a; }
   #bildirimler { position: fixed; top: calc(env(safe-area-inset-top) + 64px); left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
-  .bildirim { background: rgba(20,30,40,.85); padding: 9px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; animation: gir .25s ease-out; max-width: 90vw; text-align: center; }
+  .bildirim { background: rgba(20,30,40,.85); padding: 9px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; animation: gir .25s ease-out; max-width: calc(var(--ew, 1vw) * 90); text-align: center; }
   @keyframes gir { from { transform: translateY(-8px); opacity: 0; } }
   #ayar { top: calc(env(safe-area-inset-top) + 60px); bottom: auto; }
   #ayar input[type=range] { width: 100%; }
@@ -96,7 +97,7 @@
   .b-ordu { background: linear-gradient(#8aa04a, #5a7a2a); } .b-tehlike { background: linear-gradient(#e8564f, #a8262a); }
   @media (max-width: 420px) { .kutu-dg { width: 56px; height: 58px; font-size: 11px; } .kutu-dg span { font-size: 22px; } .b-saldir { width: 66px; height: 66px; } }
   /* ordu paneli */
-  #ordu { max-height: 70vh; overflow-y: auto; }
+  #ordu { max-height: calc(var(--eh, 1vh) * 70); overflow-y: auto; }
   .o-satir { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
   .o-cip { display: inline-flex; align-items: center; gap: 2px; background: rgba(255,255,255,.1); border-radius: 10px; padding: 2px 6px 2px 2px; font-weight: 700; font-size: 13px; }
   .o-cip img { width: 28px; height: 28px; } .o-cip.q i { font-style: normal; opacity: .7; margin-left: 4px; }
@@ -113,7 +114,7 @@
   .s-kucuk { font-size: 12px; font-weight: 600; margin-top: 2px; } .s-sag { margin-left: auto; text-align: right; }
   #s-yildiz i { font-style: normal; font-size: 24px; color: rgba(255,255,255,.25); margin-left: 2px; } #s-yildiz i.dolu { color: #ffd34d; text-shadow: 0 0 8px #ffb000; }
   #s-yuzde { font-size: 20px; }
-  #s-inceleme { position: absolute; top: calc(env(safe-area-inset-top) + 96px); left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.6); padding: 6px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center; width: max-content; max-width: 90vw; }
+  #s-inceleme { position: absolute; top: calc(env(safe-area-inset-top) + 96px); left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.6); padding: 6px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center; width: max-content; max-width: calc(var(--ew, 1vw) * 90); }
   .s-alt { position: absolute; left: 6px; right: 6px; bottom: calc(env(safe-area-inset-bottom) + 8px); display: flex; gap: 6px; align-items: flex-end; pointer-events: none; }
   .s-alt button { pointer-events: auto; } .s-alt small { display: block; font-size: 10px; }
   #s-askerler { flex: 1; display: flex; gap: 4px; overflow-x: auto; pointer-events: auto; padding-bottom: 2px; }
@@ -123,7 +124,7 @@
   .s-asker.sec { border-color: #ffd34d; background: linear-gradient(#5a7a96, #34506a); } .s-asker.bos { filter: grayscale(1); opacity: .5; }
   .s-tekrar-yazi { pointer-events: none; background: rgba(0,0,0,.6); border-radius: 12px; padding: 10px; font-weight: 800; }
   #s-sonuc { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 30; display: flex; align-items: center; justify-content: center; }
-  .s-sonuc-kart { background: rgba(22,32,44,.97); border-radius: 20px; padding: 18px 20px; text-align: center; width: min(92vw, 380px); box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .s-sonuc-kart { background: rgba(22,32,44,.97); border-radius: 20px; padding: 18px 20px; text-align: center; width: min(calc(var(--ew, 1vw) * 92), 380px); box-shadow: 0 10px 40px rgba(0,0,0,.5); }
   .s-sonuc-kart h2 { margin: 0 0 4px; font-size: 26px; }
   #s-sonuc-yildiz i { font-style: normal; font-size: 54px; color: rgba(255,255,255,.18); display: inline-block; }
   #s-sonuc-yildiz i.dolu { color: #ffd34d; text-shadow: 0 0 14px #ffb000; animation: yildiz-gel .5s both; }
@@ -132,6 +133,35 @@
   [hidden] { display: none !important; }
   small { opacity: .85; }
   .ipucu { font-size: 12px; opacity: .75; margin-top: 6px; }
+  .rozet-sayi { position: absolute; top: -4px; right: -4px; background: #e8364f; color: #fff; border-radius: 10px; font-size: 11px; min-width: 18px; height: 18px; line-height: 18px; text-align: center; }
+  #kayit-liste { display: flex; flex-direction: column; gap: 8px; max-height: calc(var(--eh, 1vh) * 55); overflow-y: auto; }
+  .k-satir { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; background: #2a3a4c; border-left: 5px solid #888; font-size: 13.5px; }
+  .k-satir > div { flex: 1; } .k-satir.kazanc { border-left-color: #3fbf5f; } .k-satir.kayip { border-left-color: #e8564f; }
+  .k-yildiz { color: #ffc93c; letter-spacing: 1px; } .k-mini { margin-top: 4px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 60; }
+  .modal[hidden] { display: none; }
+  #basarim-liste { display: flex; flex-direction: column; gap: 7px; max-height: calc(var(--eh, 1vh) * 50); overflow-y: auto; margin-top: 8px; }
+  .b-satir { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 12px; background: #2a3a4c; font-size: 13.5px; }
+  .b-satir.hazir { background: #2f4a3a; box-shadow: inset 0 0 0 2px #4fd27a; } .b-satir button { white-space: nowrap; }
+  .b-yildiz { color: #ffc93c; font-size: 15px; width: 46px; } .b-orta { flex: 1; }
+  .b-bar { height: 7px; background: #15202b; border-radius: 4px; margin: 4px 0 2px; overflow: hidden; } .b-bar i { display: block; height: 100%; background: linear-gradient(90deg, #4fd27a, #2ea85a); }
+  #gunluk { flex-wrap: wrap; } #gunluk > div:nth-child(2) { flex: 1; }
+  .g-gunler { display: flex; gap: 4px; width: 100%; } .g-gunler i { flex: 1; text-align: center; font-style: normal; border-radius: 6px; background: #15202b; padding: 3px 0; font-size: 12px; }
+  .g-gunler i.alindi { background: #2ea85a; } .g-gunler i.bugun { background: #f08a1c; }
+  /* ── yerleşim: sol üst oyuncu, orta işçi, sağ üst kaynaklar (dikey), sol yan düğmeler ── */
+  .ust { left: calc(env(safe-area-inset-left) + 8px); right: calc(env(safe-area-inset-right) + 8px); flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; }
+  .ust .grup { display: flex; gap: 5px; pointer-events: none; }
+  .ust .sol { flex-direction: column; align-items: flex-start; } .ust .orta { flex: 1; justify-content: center; }
+  .ust .sag { flex-direction: column; align-items: flex-end; } .ust .sag .rozet { min-width: 118px; justify-content: space-between; }
+  .yan { position: fixed; left: calc(env(safe-area-inset-left) + 8px); top: calc(env(safe-area-inset-top) + 128px); display: flex; flex-direction: column; gap: 8px; }
+  .yan .yuvarlak { width: 42px; height: 42px; font-size: 20px; }
+  .alt { left: calc(env(safe-area-inset-left) + 8px); right: calc(env(safe-area-inset-right) + 8px); }
+  body.alcak .yan { top: calc(env(safe-area-inset-top) + 112px); gap: 6px; } body.alcak .yan .yuvarlak { width: 38px; height: 38px; font-size: 18px; }
+  body.alcak .panel { max-height: calc(var(--eh, 1vh) * 100 - 24px); overflow-y: auto; } body.alcak #basarim-liste, body.alcak #kayit-liste { max-height: none; }
+  body.donuk { position: fixed; top: 0; left: 0; overflow: hidden; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); }
+  #cevir { display: none; position: fixed; inset: 0; z-index: 200; background: #13202c; color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+  #cevir div { font-size: 64px; animation: cevir 2s ease-in-out infinite; } #cevir small { opacity: .7; }
+  @keyframes cevir { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
 </style>
 </head>
 <body>
@@ -139,13 +169,24 @@
 <div id="yukleniyor">Ada yükleniyor…</div>
 
 <div class="ust">
-  <div class="rozet"><span class="ikon i-ev"></span>Ev <span id="ev-sv">1</span></div>
-  <div class="rozet"><span class="ikon i-altin"></span><span id="k-altin">0</span><b class="kap"><i id="c-altin"></i></b></div>
-  <div class="rozet"><span class="ikon i-elektrik"></span><span id="k-elektrik">0</span><b class="kap"><i id="c-elektrik"></i></b></div>
-  <div class="rozet"><span class="ikon i-petrol"></span><span id="k-petrol">0</span><b class="kap"><i id="c-petrol"></i></b></div>
-  <div class="rozet" id="kupa-rozet">🏆 <span id="kupa">0</span></div>
-  <div class="rozet" style="cursor:pointer" title="İşçi al (Mağaza)"><span class="ikon i-isci"></span><span id="isci">0/2</span></div>
-  <div class="bosluk"></div>
+  <div class="grup sol">
+    <div class="rozet"><span class="ikon i-ev"></span>Ev <span id="ev-sv">1</span></div>
+    <div class="rozet" id="kupa-rozet">🏆 <span id="kupa">0</span></div>
+    <div class="rozet" id="kalkan-rozet" title="Kalkan: saldırılamazsın" hidden>🛡️ <span id="kalkan"></span></div>
+  </div>
+  <div class="grup orta">
+    <div class="rozet" style="cursor:pointer" title="İşçi al (Mağaza)"><span class="ikon i-isci"></span><span id="isci">0/2</span></div>
+  </div>
+  <div class="grup sag">
+    <div class="rozet"><span class="ikon i-altin"></span><span id="k-altin">0</span><b class="kap"><i id="c-altin"></i></b></div>
+    <div class="rozet"><span class="ikon i-elektrik"></span><span id="k-elektrik">0</span><b class="kap"><i id="c-elektrik"></i></b></div>
+    <div class="rozet"><span class="ikon i-petrol"></span><span id="k-petrol">0</span><b class="kap"><i id="c-petrol"></i></b></div>
+    <div class="rozet" id="kristal-rozet" title="Kristal"><span class="ikon i-kristal"></span><span id="kristal">0</span></div>
+  </div>
+</div>
+<div class="yan">
+  <button class="yuvarlak" id="kayit-ac" title="Savaş kayıtları" style="position:relative">📜<b id="kayit-sayi" class="rozet-sayi" hidden>0</b></button>
+  <button class="yuvarlak" id="basarim-ac" title="Başarımlar ve günlük ödül" style="position:relative">🏅<b id="basarim-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
   <button class="yuvarlak" id="ayar-ac" title="Ayarlar">⚙️</button>
 </div>
@@ -166,6 +207,8 @@
   <div id="secim-bilgi"></div>
   <div class="satir">
     <button id="tasi">↔ Taşı</button>
+    <button class="ana" id="temizle" hidden>🪓 Temizle</button>
+    <button class="ana" id="hizlandir" hidden>Bitir</button>
     <button class="ana" id="yukselt">⬆ Yükselt</button>
     <button class="ana" id="topla" hidden>Topla</button>
     <button class="ana" id="egit" hidden>🪖 Asker Eğit</button>
@@ -200,11 +243,15 @@
 </div>
 
 <div class="panel" id="ordu" hidden>
-  <div style="display:flex;align-items:center"><h3 style="flex:1">🪖 Ordu — Elektro Fabrika</h3><button class="yuvarlak" id="ordu-kapat" style="width:36px;height:36px;font-size:16px">✕</button></div>
+  <div style="display:flex;align-items:center"><h3 style="flex:1">🪖 Ordu</h3><button class="yuvarlak" id="ordu-kapat" style="width:36px;height:36px;font-size:16px">✕</button></div>
+  <div class="sekmeler" id="ordu-sekme"><button data-s="egit" class="aktif">🪖 Eğit</button><button data-s="arge">🔬 Ar-Ge</button></div>
+  <div id="ordu-egit-bolum">
   <div id="ordu-durum"></div>
   <div class="o-satir"><b>Hazır:</b> <span id="ordu-hazir"></span></div>
   <div class="o-satir"><b>Eğitimde:</b> <span id="ordu-kuyruk"></span></div>
   <div id="ordu-liste"></div>
+  </div>
+  <div id="ordu-arge-bolum" hidden><div id="arge-durum"></div><div id="arge-liste"></div></div>
 </div>
 
 <div id="saldiri" hidden>
@@ -220,6 +267,18 @@
     <button class="kutu-dg b-kesfet" id="s-hiz" hidden>1×</button>
   </div>
 </div>
+<div class="panel" id="basarimlar" hidden>
+  <div style="display:flex;align-items:center"><h3 style="flex:1">🏅 Başarımlar</h3><button class="yuvarlak" id="basarim-kapat" style="width:36px;height:36px;font-size:16px">✕</button></div>
+  <div id="gunluk" class="b-satir hazir"></div>
+  <div id="basarim-liste"></div>
+</div>
+<div class="panel" id="kayitlar" hidden>
+  <div style="display:flex;align-items:center"><h3 style="flex:1">📜 Savaş Kayıtları</h3><button class="yuvarlak" id="kayit-kapat" style="width:36px;height:36px;font-size:16px">✕</button></div>
+  <div class="sekmeler" id="kayit-sekme"><button data-s="savunma" class="aktif">🛡️ Savunma</button><button data-s="saldiri">⚔️ Saldırı</button></div>
+  <div id="kayit-liste"></div>
+</div>
+<div id="yokken" class="modal" hidden><div class="s-sonuc-kart"><h2>Sen yokken…</h2><div id="yokken-bilgi"></div>
+  <div class="satir"><button id="yokken-izle">📜 Kayıtlar</button><button class="ana" id="yokken-kapat">Tamam</button></div></div></div>
 <div id="s-sonuc" hidden>
   <div class="s-sonuc-kart">
     <h2 id="s-sonuc-baslik"></h2>
