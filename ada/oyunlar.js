@@ -33,10 +33,6 @@
   #oy .tus2 button { pointer-events:auto; width:62px; height:62px; border-radius:50%; border:3px solid #ffffff90; background:#0b1220a0; color:#fff; font-size:26px; font-weight:900; touch-action:none; -webkit-tap-highlight-color:transparent; }
   #oy .tus2 button:active { background:#ffd65acc; color:#201200; }
   #oy-dondur { display:none; }
-  #oy.dondur { inset:auto; top:0; left:0; transform-origin:0 0; transform:translateX(100vw) rotate(90deg); }
-  #oy.dondur #oy-dondur { display:none !important; }
-  #oy.dondur .ust { padding:2px calc(12px + env(safe-area-inset-top)) 2px 12px; } #oy.dondur .ust b { font-size:13px; }
-  #oy.dondur .govde { padding:4px 12px 8px; } #oy.dondur .uyari { padding:3px 8px !important; margin-bottom:4px; font-size:11px !important; }
   @media (orientation:landscape) and (max-height:520px) { #oy.oyunda .ust { padding-top:2px; padding-bottom:2px; } #oy.oyunda .ust b { font-size:13px; } #oy.oyunda .govde { padding-top:4px; } #oy.oyunda .uyari { padding:3px 8px !important; margin-bottom:4px; font-size:11px !important; } }
   @media (orientation:portrait) { #oy.oyunda #oy-dondur { display:flex; position:absolute; inset:0; z-index:9; background:#06203af7; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; font-weight:900; font-size:22px; padding:24px; }
     #oy.oyunda #oy-dondur .tel { font-size:80px; animation:dondur 1.6s ease-in-out infinite; } }
@@ -345,11 +341,11 @@
   }
 
   function yatayYap() {
-    kap.classList.add("oyunda"); donukAyarla();
+    kap.classList.add("oyunda");
     try { if (DIK() && matchMedia("(pointer:coarse)").matches && document.documentElement.requestFullscreen && !document.fullscreenElement)
       document.documentElement.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {}); } catch (e) {}
   }
-  function yatayBirak() { kap.classList.remove("oyunda"); donukAyarla(); try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {} }
+  function yatayBirak() { kap.classList.remove("oyunda"); try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {} }
   async function baslat(kod, z) {
     yatayYap();
     const g = OYUNLAR.find(x => x.kod === kod);
@@ -385,17 +381,13 @@
   function tuval(alan, w = 360, h = 520) {
     const c = document.createElement("canvas"), dpr = Math.min(2, devicePixelRatio || 1);
     const ustY = (kap.querySelector(".ust") || {}).offsetHeight || 50, uy = (G.querySelector(".uyari") || {}).offsetHeight || 0;
-    const olc = Math.max(.3, Math.min(1.8, (EW() - 12) / w, (EH() - ustY - uy - 28) / h));
+    const olc = Math.max(.3, Math.min(1.8, (innerWidth - 12) / w, (innerHeight - ustY - uy - 28) / h));
     alan.style.cssText = `position:relative;width:${w * olc}px;margin:0 auto`;
     c.width = w * dpr; c.height = h * dpr; c.style.width = w * olc + "px"; c.style.height = h * olc + "px";
     alan.appendChild(c); const x = c.getContext("2d"); x.scale(dpr, dpr);
     return { c, x, olc };
   }
-  let NETOYUN = false; const DONUK = () => kap.classList.contains("dondur"); const EW = () => DONUK() ? innerHeight : innerWidth, EH = () => DONUK() ? innerWidth : innerHeight; const DIK = () => EH() > EW();
-  /* dönük mod: telefon dik (ya da döndürme kilidi açık) olsa da oyun yatay çizilir — telefonu yan çevirmek yeterli */
-  function donukAyarla() { const d = kap.classList.contains("oyunda") && matchMedia("(pointer:coarse)").matches && innerHeight > innerWidth; kap.classList.toggle("dondur", d); kap.style.width = d ? innerHeight + "px" : ""; kap.style.height = d ? innerWidth + "px" : ""; }
-  addEventListener("resize", donukAyarla); addEventListener("orientationchange", () => setTimeout(donukAyarla, 300));
-  function yerel(e, c) { const r = c.getBoundingClientRect(); return DONUK() ? { x: e.clientY - r.top, y: r.right - e.clientX } : { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  let NETOYUN = false; const DIK = () => innerHeight > innerWidth;
   function dongu(fn) { let son = performance.now(), on = true; const f = n => { if (!on) return; if (DIK() && !NETOYUN) { son = n; requestAnimationFrame(f); return; } const dt = Math.min(.05, (n - son) / 1000); son = n; fn(dt); requestAnimationFrame(f); }; requestAnimationFrame(f); return () => on = false; }
 
   // ---------- 1) KAFA TOPU — geniş stadyum (botla ya da arkadaşla canlı)
@@ -666,7 +658,7 @@
     let sure = 60, skor = 0, efekt = [], seri = 0;
     c.onpointerdown = e => {
       e.preventDefault(); if (sure <= 0) return;
-      const yk = yerel(e, c), px = yk.x / olc, py = yk.y / olc;
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / olc, py = (e.clientY - r.top) / olc;
       const i = Math.floor((px - OX) / HUC), j = Math.floor((py - OY) / HUC); if (i < 0 || j < 0 || i >= N || j >= N) return;
       const h = tar[j * N + i];
       if (h.ot) { skor = Math.max(0, skor - 15); seri = 0; h.ot = false; h.d = 0; h.t = 1; efekt.push([px, py, "-15", "#ff6b6b", 1]); }
@@ -766,7 +758,7 @@
     const KUT = MAL.map((m, i) => ({ x: 40 + (i % 4) * 92, y: 200 + Math.floor(i / 4) * 92, m, i }));
     c.onpointerdown = e => {
       e.preventDefault(); if (sure <= 0) return;
-      const yk = yerel(e, c), px = yk.x / olc, py = yk.y / olc;
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / olc, py = (e.clientY - r.top) / olc;
       const k2 = KUT.find(b => px > b.x && px < b.x + 84 && py > b.y && py < b.y + 84); if (!k2) return;
       if (k2.i === siparis[adim]) { adim++; efekt.push([k2.x + 42, k2.y, "✔", "#3ddc97", .7]);
         if (adim >= siparis.length) { const v = 10 + uzun * 2 + Math.round(kalan); skor += v; efekt.push([600, 150, "+" + v, "#ffd65a", 1.2]); yeni(); } }
