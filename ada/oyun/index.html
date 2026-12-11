@@ -69,6 +69,15 @@
   .ucan { position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; transition: transform .8s cubic-bezier(.5,-.3,.7,1), opacity .8s; pointer-events: none; }
   .artis { position: absolute; transform: translate(-50%, -100%); font-weight: 900; font-size: 18px; text-shadow: 0 2px 3px rgba(0,0,0,.6); animation: yuksel 1.2s ease-out forwards; }
   @keyframes yuksel { to { margin-top: -50px; opacity: 0; } }
+  #kesif { position: fixed; inset: 0; background: #1d4f6e; overflow: hidden; touch-action: none; z-index: 20; }
+  #kesif .k-sahne { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  #kesif img { display: block; image-rendering: auto; user-select: none; -webkit-user-drag: none; }
+  #kesif .k-ust { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; gap: 8px; align-items: center; }
+  #kesif .k-ust .buyuk { padding: 10px 14px; font-size: 15px; }
+  #kesif input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 14px; border: 0; background: rgba(255,255,255,.92); color: #123; }
+  #kesif .k-bilgi { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 10px); text-align: center; font-weight: 700; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,.7); pointer-events: none; }
+  #kesif .k-kart { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 36px); background: rgba(20,30,40,.92); padding: 10px 16px; border-radius: 14px; text-align: center; font-size: 14px; min-width: 200px; }
+  #kesif .k-isaret { position: absolute; left: 0; top: 0; width: 26px; height: 34px; pointer-events: none; background: radial-gradient(circle at 50% 36%, #fff 0 4px, #ff3b5c 5px 11px, transparent 12px), linear-gradient(transparent 60%, transparent); clip-path: polygon(50% 100%, 0 38%, 12% 10%, 50% 0, 88% 10%, 100% 38%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
   [hidden] { display: none !important; }
   small { opacity: .85; }
   .ipucu { font-size: 12px; opacity: .75; margin-top: 6px; }
