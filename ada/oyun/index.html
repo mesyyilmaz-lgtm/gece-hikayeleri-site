@@ -88,6 +88,47 @@
   .k-ad { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; font-weight: 700; color: #fff; background: rgba(15,25,35,.68); padding: 1px 6px; border-radius: 8px; }
   .k-ad-sec { background: #e8364f; font-size: 13px; }
   .k-ad-villa { background: linear-gradient(#ffe07a, #d49a12); color: #3a2500; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  /* alt düğmeler: kare, ikon üstte */
+  .alt { left: 6px; right: 6px; gap: 6px; }
+  .kutu-dg { pointer-events: auto; width: 64px; height: 64px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.6); box-shadow: 0 3px 0 rgba(0,0,0,.3), 0 4px 10px rgba(0,0,0,.3); }
+  .kutu-dg span { font-size: 26px; line-height: 1.1; }
+  .b-saldir { background: linear-gradient(#ff6a4a, #c42a1a); width: 76px; height: 76px; font-size: 14px; } .b-saldir span { font-size: 32px; }
+  .b-ordu { background: linear-gradient(#8aa04a, #5a7a2a); } .b-tehlike { background: linear-gradient(#e8564f, #a8262a); }
+  @media (max-width: 420px) { .kutu-dg { width: 56px; height: 58px; font-size: 11px; } .kutu-dg span { font-size: 22px; } .b-saldir { width: 66px; height: 66px; } }
+  /* ordu paneli */
+  #ordu { max-height: 70vh; overflow-y: auto; }
+  .o-satir { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .o-cip { display: inline-flex; align-items: center; gap: 2px; background: rgba(255,255,255,.1); border-radius: 10px; padding: 2px 6px 2px 2px; font-weight: 700; font-size: 13px; }
+  .o-cip img { width: 28px; height: 28px; } .o-cip.q i { font-style: normal; opacity: .7; margin-left: 4px; }
+  #ordu-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 8px; }
+  .o-kart { position: relative; background: linear-gradient(#34506a, #22384c); border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; }
+  .o-kart img { width: 64px; height: 64px; } .o-kart b { font-size: 12.5px; line-height: 1.1; text-align: center; }
+  .o-kart .o-alt { font-size: 11px; opacity: .9; text-align: center; } .o-kart .o-yer { position: absolute; top: 4px; right: 6px; font-size: 11px; opacity: .8; }
+  .o-kart.kilitli { filter: grayscale(1); opacity: .55; }
+  /* saldırı ekranı */
+  body.savasta .ust, body.savasta .alt, body.savasta #etiketler { display: none !important; }
+  #saldiri { position: fixed; inset: 0; pointer-events: none; z-index: 15; }
+  .s-ust { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; gap: 8px; align-items: flex-start; }
+  .s-kutu { background: rgba(20,30,40,.75); border-radius: 14px; padding: 6px 10px; font-weight: 800; font-size: 14px; }
+  .s-kucuk { font-size: 12px; font-weight: 600; margin-top: 2px; } .s-sag { margin-left: auto; text-align: right; }
+  #s-yildiz i { font-style: normal; font-size: 24px; color: rgba(255,255,255,.25); margin-left: 2px; } #s-yildiz i.dolu { color: #ffd34d; text-shadow: 0 0 8px #ffb000; }
+  #s-yuzde { font-size: 20px; }
+  #s-inceleme { position: absolute; top: calc(env(safe-area-inset-top) + 96px); left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.6); padding: 6px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center; width: max-content; max-width: 90vw; }
+  .s-alt { position: absolute; left: 6px; right: 6px; bottom: calc(env(safe-area-inset-bottom) + 8px); display: flex; gap: 6px; align-items: flex-end; pointer-events: none; }
+  .s-alt button { pointer-events: auto; } .s-alt small { display: block; font-size: 10px; }
+  #s-askerler { flex: 1; display: flex; gap: 4px; overflow-x: auto; pointer-events: auto; padding-bottom: 2px; }
+  .s-asker { flex: none; width: 60px; height: 72px; border-radius: 12px; background: linear-gradient(#3a5670, #243a4e); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: 9px; font-weight: 700; padding-bottom: 3px; border: 2px solid transparent; }
+  .s-asker img { width: 46px; height: 46px; position: absolute; top: 4px; } .s-asker b { position: absolute; top: 2px; left: 4px; font-size: 13px; text-shadow: 0 1px 2px #000; }
+  .s-asker span { white-space: nowrap; overflow: hidden; max-width: 56px; text-overflow: ellipsis; }
+  .s-asker.sec { border-color: #ffd34d; background: linear-gradient(#5a7a96, #34506a); } .s-asker.bos { filter: grayscale(1); opacity: .5; }
+  .s-tekrar-yazi { pointer-events: none; background: rgba(0,0,0,.6); border-radius: 12px; padding: 10px; font-weight: 800; }
+  #s-sonuc { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 30; display: flex; align-items: center; justify-content: center; }
+  .s-sonuc-kart { background: rgba(22,32,44,.97); border-radius: 20px; padding: 18px 20px; text-align: center; width: min(92vw, 380px); box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .s-sonuc-kart h2 { margin: 0 0 4px; font-size: 26px; }
+  #s-sonuc-yildiz i { font-style: normal; font-size: 54px; color: rgba(255,255,255,.18); display: inline-block; }
+  #s-sonuc-yildiz i.dolu { color: #ffd34d; text-shadow: 0 0 14px #ffb000; animation: yildiz-gel .5s both; }
+  @keyframes yildiz-gel { from { transform: scale(2.4) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  #s-sonuc-bilgi { margin: 8px 0 12px; line-height: 1.6; }
   [hidden] { display: none !important; }
   small { opacity: .85; }
   .ipucu { font-size: 12px; opacity: .75; margin-top: 6px; }
@@ -102,6 +143,7 @@
   <div class="rozet"><span class="ikon i-altin"></span><span id="k-altin">0</span><b class="kap"><i id="c-altin"></i></b></div>
   <div class="rozet"><span class="ikon i-elektrik"></span><span id="k-elektrik">0</span><b class="kap"><i id="c-elektrik"></i></b></div>
   <div class="rozet"><span class="ikon i-petrol"></span><span id="k-petrol">0</span><b class="kap"><i id="c-petrol"></i></b></div>
+  <div class="rozet" id="kupa-rozet">🏆 <span id="kupa">0</span></div>
   <div class="rozet" style="cursor:pointer" title="İşçi al (Mağaza)"><span class="ikon i-isci"></span><span id="isci">0/2</span></div>
   <div class="bosluk"></div>
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
@@ -111,10 +153,12 @@
 <div id="bildirimler"></div>
 
 <div class="alt" id="alt">
-  <button class="buyuk b-kesfet" id="kesfet">🧭 Ada'yı Keşfet</button>
+  <button class="kutu-dg b-saldir" id="saldir-ac"><span>⚔️</span>Saldır</button>
+  <button class="kutu-dg b-ordu" id="ordu-ac"><span>🪖</span>Ordu</button>
   <div class="bosluk"></div>
-  <button class="buyuk b-magaza" id="magaza-ac">🛒 Mağaza</button>
-  <button class="buyuk b-insa" id="insa-ac">🔨 İnşa Et</button>
+  <button class="kutu-dg b-kesfet" id="kesfet"><span>🧭</span>Keşfet</button>
+  <button class="kutu-dg b-magaza" id="magaza-ac"><span>🛒</span>Mağaza</button>
+  <button class="kutu-dg b-insa" id="insa-ac"><span>🔨</span>İnşa</button>
 </div>
 
 <div class="panel" id="secim" hidden>
@@ -124,6 +168,7 @@
     <button id="tasi">↔ Taşı</button>
     <button class="ana" id="yukselt">⬆ Yükselt</button>
     <button class="ana" id="topla" hidden>Topla</button>
+    <button class="ana" id="egit" hidden>🪖 Asker Eğit</button>
     <button class="tehlike" id="kaldir" hidden>Kaldır</button>
   </div>
   <div class="ipucu">İpucu: seçili binaya tekrar dokun ya da sürükle → taşı.</div>
@@ -152,6 +197,36 @@
 <div class="panel" id="magaza" hidden>
   <div style="display:flex;align-items:center"><h3 style="flex:1">🛒 Mağaza</h3><button class="yuvarlak" id="magaza-kapat" style="width:36px;height:36px;font-size:16px">✕</button></div>
   <div id="magaza-liste"></div>
+</div>
+
+<div class="panel" id="ordu" hidden>
+  <div style="display:flex;align-items:center"><h3 style="flex:1">🪖 Ordu — Elektro Fabrika</h3><button class="yuvarlak" id="ordu-kapat" style="width:36px;height:36px;font-size:16px">✕</button></div>
+  <div id="ordu-durum"></div>
+  <div class="o-satir"><b>Hazır:</b> <span id="ordu-hazir"></span></div>
+  <div class="o-satir"><b>Eğitimde:</b> <span id="ordu-kuyruk"></span></div>
+  <div id="ordu-liste"></div>
+</div>
+
+<div id="saldiri" hidden>
+  <div class="s-ust">
+    <div class="s-kutu"><div id="s-ad"></div><div class="s-kucuk">Yağmalanabilir: <span id="s-yagma"></span></div><div class="s-kucuk">Kazanılan: <span id="s-kazanc"></span></div></div>
+    <div class="s-kutu s-sag"><div id="s-sure"></div><div id="s-yildiz"></div><div id="s-yuzde"></div></div>
+  </div>
+  <div id="s-inceleme">İnceleme süresi — köyü incele, sonra askerleri kırmızı alanın dışına bırak</div>
+  <div class="s-alt">
+    <button class="kutu-dg b-tehlike" id="s-bitir">Eve dön</button>
+    <div id="s-askerler"></div>
+    <button class="kutu-dg b-insa" id="s-sonraki">Sonraki ▶</button>
+    <button class="kutu-dg b-kesfet" id="s-hiz" hidden>1×</button>
+  </div>
+</div>
+<div id="s-sonuc" hidden>
+  <div class="s-sonuc-kart">
+    <h2 id="s-sonuc-baslik"></h2>
+    <div id="s-sonuc-yildiz"></div>
+    <div id="s-sonuc-bilgi"></div>
+    <div class="satir"><button id="s-sonuc-izle">▶ Tekrarı izle</button><button class="ana" id="s-sonuc-don">🏡 Eve dön</button></div>
+  </div>
 </div>
 
 <script type="module" src="oyun.js"></script>
