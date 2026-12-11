@@ -153,7 +153,7 @@
   .ust .grup { display: flex; gap: 5px; pointer-events: none; }
   .ust .sol { flex-direction: column; align-items: flex-start; } .ust .orta { flex: 1; justify-content: center; }
   .ust .sag { flex-direction: column; align-items: flex-end; } .ust .sag .rozet { min-width: 118px; justify-content: space-between; }
-  .yan { position: fixed; left: calc(env(safe-area-inset-left) + 8px); top: calc(env(safe-area-inset-top) + 128px); display: flex; flex-direction: column; gap: 8px; }
+  .yan { position: fixed; left: calc(env(safe-area-inset-left) + 48px); top: calc(env(safe-area-inset-top) + 128px); display: flex; flex-direction: column; gap: 8px; }
   .yan .yuvarlak { width: 42px; height: 42px; font-size: 20px; }
   .alt { left: calc(env(safe-area-inset-left) + 8px); right: calc(env(safe-area-inset-right) + 8px); }
   body.alcak .yan { top: calc(env(safe-area-inset-top) + 112px); gap: 6px; } body.alcak .yan .yuvarlak { width: 38px; height: 38px; font-size: 18px; }
@@ -164,6 +164,65 @@
   @keyframes cevir { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
   .test-kutu { margin: 10px 0; padding: 10px; border-radius: 12px; background: #2f3f2a; font-size: 13.5px; display: flex; flex-direction: column; gap: 8px; }
   .o-bitir { padding: 5px 10px; font-size: 13px; margin-left: 6px; }
+  /* ── sohbet (CoC gibi soldan açılır) ── */
+  #sohbet-ac { position: fixed; left: env(safe-area-inset-left); top: calc(var(--eh, 1vh) * 50 - 30px); width: 40px; height: 60px; border: 0; border-radius: 0 14px 14px 0; background: linear-gradient(#f3c24a, #d8962a); color: #3a2208; font-size: 22px; box-shadow: 2px 3px 8px rgba(0,0,0,.35); z-index: 20; padding: 0; }
+  #sohbet-ac.gizli { display: none; } #sohbet-ac .rozet-sayi { top: -6px; right: -8px; }
+  #sohbet { position: fixed; left: 0; top: 0; bottom: 0; width: min(390px, calc(var(--ew, 1vw) * 46)); background: rgba(24, 30, 40, .97); border-right: 3px solid #d8962a; transform: translateX(-105%); transition: transform .22s ease; z-index: 40; display: flex; flex-direction: column; box-shadow: 6px 0 24px rgba(0,0,0,.45); padding-left: env(safe-area-inset-left); }
+  body.donuk #sohbet, body.donuk #bld-bilgi { height: calc(var(--eh, 1vh) * 100); }
+  #sohbet.acik { transform: none; }
+  .sh-bas { display: flex; gap: 4px; padding: 6px; background: rgba(0,0,0,.25); }
+  .sh-bas button { flex: 1; border: 0; border-radius: 10px; padding: 8px 4px; background: #3a4454; color: #cfd8e3; font-weight: 800; font-size: 14px; }
+  .sh-bas button.secili { background: linear-gradient(#f3c24a, #d8962a); color: #3a2208; }
+  #sh-kapat { flex: 0 0 40px !important; }
+  #sh-govde { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #sh-liste { flex: 1; overflow-y: auto; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; -webkit-overflow-scrolling: touch; }
+  .sh-msj { background: #f4efe2; color: #2a2418; border-radius: 10px; padding: 5px 9px 6px; max-width: 92%; align-self: flex-start; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .sh-msj.ben { background: #d9f0c9; align-self: flex-end; }
+  .sh-ust { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; } .sh-ust b { color: #1d4f8a; } .sh-ust small { margin-left: auto; color: #8a8070; font-size: 11px; }
+  .sh-metin { font-size: 14px; line-height: 1.3; word-wrap: break-word; overflow-wrap: anywhere; }
+  .sh-rol { font-style: normal; font-size: 10.5px; padding: 1px 5px; border-radius: 6px; background: #c8c0ae; color: #3a3428; }
+  .r-baskan { background: #e8b830 !important; color: #3a2208 !important; } .r-yardimci { background: #8ec5ff !important; color: #0e2a4a !important; } .r-kidemli { background: #b7e39a !important; color: #1e3a10 !important; }
+  .sh-sistem { align-self: center; font-size: 12px; color: #c9d3de; background: rgba(255,255,255,.08); padding: 3px 10px; border-radius: 10px; text-align: center; }
+  .sh-sistem small { color: #8a96a3; }
+  #sh-yaz { display: flex; gap: 6px; padding: 6px 6px calc(env(safe-area-inset-bottom) + 6px); background: rgba(0,0,0,.25); }
+  #sh-girdi { flex: 1; min-width: 0; border: 0; border-radius: 10px; padding: 9px 10px; font-size: 16px; background: #fff; color: #222; }
+  #sh-gonder { border: 0; border-radius: 10px; width: 46px; background: linear-gradient(#7ad35a, #4a9a32); color: #fff; font-size: 18px; }
+  .sh-bos { padding: 18px 14px; text-align: center; color: #c9d3de; font-size: 14px; line-height: 1.45; }
+  .sh-link { display: inline-block; text-decoration: none; padding: 10px 16px; color: #3a2208 !important; background: linear-gradient(#f3c24a, #d8962a); border-radius: 12px; font-weight: 800; }
+  .sh-bld-bas, .sh-genel-bas { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: rgba(255,255,255,.06); border: 0; color: #fff; text-align: left; width: 100%; font-size: 14px; }
+  .sh-bld-bas span { display: flex; flex-direction: column; flex: 1; } .sh-bld-bas small { color: #b8c4d0; font-size: 11.5px; } .sh-bld-bas em { font-style: normal; }
+  .sh-istek { font-style: normal; color: #ffcf4a; font-weight: 700; }
+  .amblem { display: inline-flex; align-items: center; justify-content: center; border-radius: 30% 30% 45% 45%; border: 2px solid #f3d27a; box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); flex: none; }
+  .sh-bul { padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1; } .sh-bul p { margin: 0; color: #c9d3de; font-size: 13.5px; }
+  .sh-ara { display: flex; gap: 6px; } .sh-ara input { flex: 1; min-width: 0; border: 0; border-radius: 9px; padding: 8px 10px; font-size: 16px; } .sh-ara button { border: 0; border-radius: 9px; width: 44px; }
+  #sh-bld-liste { display: flex; flex-direction: column; gap: 6px; }
+  .sh-bld { display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,.07); border-radius: 10px; padding: 7px 8px; }
+  .sh-bld > div { flex: 1; display: flex; flex-direction: column; min-width: 0; } .sh-bld small { color: #b8c4d0; font-size: 11.5px; } .sh-bld small.ack { color: #e0e6ec; }
+  .sh-bld button { border: 0; border-radius: 9px; padding: 8px 10px; background: linear-gradient(#7ad35a, #4a9a32); color: #fff; font-weight: 800; }
+  .sh-bld button:disabled { background: #556; opacity: .7; }
+  .sh-kur { padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; } .sh-kur h4 { margin: 0; }
+  .sh-kur label, .bld-ayar label { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: #c9d3de; }
+  .sh-kur input, .sh-kur textarea, .sh-kur select, .bld-ayar textarea, .bld-ayar select, .bld-ayar input { border: 0; border-radius: 8px; padding: 7px 9px; font-size: 16px; font-family: inherit; }
+  .kur-amb { display: flex; gap: 8px; align-items: center; } .kur-amb button, .kur-alt button:not(.ana) { border: 0; border-radius: 8px; padding: 7px 10px; background: #3a4454; color: #fff; }
+  .kur-alt { display: flex; gap: 8px; } .kur-alt .ana { flex: 1; }
+  #bld-bilgi { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 10px; }
+  #bld-bilgi[hidden] { display: none; }
+  .bld-kart { position: relative; background: #202a38; border: 3px solid #d8962a; border-radius: 18px; width: min(560px, 100%); max-height: 100%; overflow-y: auto; padding: 14px; }
+  .bld-kart .kapat { position: absolute; right: 10px; top: 10px; border: 0; border-radius: 50%; width: 34px; height: 34px; background: #e8364f; color: #fff; font-weight: 900; }
+  .bld-ust { display: flex; gap: 12px; align-items: center; } .bld-ust h3 { margin: 0; } .bld-ust small { color: #b8c4d0; }
+  .bld-xp { height: 8px; background: #11161e; border-radius: 6px; overflow: hidden; margin: 5px 0 2px; } .bld-xp i { display: block; height: 100%; background: linear-gradient(90deg, #7ad35a, #e8d24a); }
+  .bld-ack { background: rgba(255,255,255,.06); border-radius: 10px; padding: 8px; font-size: 13.5px; }
+  .bld-kart h4 { margin: 12px 0 6px; }
+  .u-liste { display: flex; flex-direction: column; gap: 4px; }
+  .u-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: rgba(255,255,255,.06); border-radius: 9px; padding: 6px 8px; }
+  .u-satir.ben { background: rgba(122, 211, 90, .18); }
+  .u-no { width: 20px; color: #8a96a3; font-size: 12px; } .u-ev { font-size: 12px; } .u-ad { flex: 1; display: flex; flex-direction: column; min-width: 90px; } .u-ad small { font-size: 11px; padding: 0 5px; border-radius: 5px; align-self: flex-start; background: #556; }
+  .u-kupa { font-weight: 800; font-size: 13px; }
+  .u-islem { width: 100%; display: flex; flex-wrap: wrap; gap: 5px; } .u-islem button { border: 0; border-radius: 7px; padding: 5px 8px; font-size: 12px; background: #3a4454; color: #fff; }
+  .bld-ayar { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; } .bld-ayar summary { cursor: pointer; font-weight: 700; } .bld-ayar[open] { gap: 8px; }
+  .tehlike { margin-top: 12px; width: 100%; border: 0; border-radius: 10px; padding: 10px; background: #8a2a2a; color: #fff; font-weight: 800; }
+  body.savasta #sohbet-ac, body.savasta #sohbet { display: none; }
+  .ses-ayar { display: flex; gap: 14px; margin: 6px 0; font-size: 14px; } .ses-ayar label { display: flex; align-items: center; gap: 6px; }
 </style>
 </head>
 <body>
@@ -192,6 +251,13 @@
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
   <button class="yuvarlak" id="ayar-ac" title="Ayarlar">⚙️</button>
 </div>
+<button id="sohbet-ac" title="Sohbet ve Belediye">💬<b id="sohbet-sayi" class="rozet-sayi" hidden>0</b></button>
+<div id="sohbet">
+  <div class="sh-bas"><button id="sh-sekme-bld" class="secili">🏛️ Belediye</button><button id="sh-sekme-genel">🌍 Genel</button><button id="sh-kapat" title="Kapat">◀</button></div>
+  <div id="sh-govde"></div>
+  <div id="sh-yaz" hidden><input id="sh-girdi" maxlength="300" placeholder="Mesaj yaz…" autocomplete="off" enterkeyhint="send"><button id="sh-gonder">➤</button></div>
+</div>
+<div id="bld-bilgi" hidden></div>
 <div id="etiketler"></div>
 <div id="bildirimler"></div>
 
@@ -214,6 +280,7 @@
     <button class="ana" id="yukselt">⬆ Yükselt</button>
     <button class="ana" id="topla" hidden>Topla</button>
     <button class="ana" id="egit" hidden>🪖 Asker Eğit</button>
+    <button class="ana" id="bld-ac" hidden>🏛️ Belediye</button>
     <button class="tehlike" id="kaldir" hidden>Kaldır</button>
   </div>
   <div class="ipucu">İpucu: seçili binaya tekrar dokun ya da sürükle → taşı.</div>
@@ -233,6 +300,7 @@
 
 <div class="panel" id="ayar" hidden>
   <h3>Ayarlar</h3>
+  <div class="ses-ayar"><b>🔊 Ses:</b><label><input type="checkbox" id="ses-efekt"> Efektler</label><label><input type="checkbox" id="ses-muzik"> Müzik</label></div>
   <div>Ev görünümlerini incele: <b>Seviye <span id="ev-bak-deger">1</span></b></div>
   <input type="range" id="ev-bak" min="1" max="20" step="1" value="1">
   <div class="ipucu">Yalnız bakmak içindir — Ev'in gerçek seviyesi değişmez. Ev yalnız kaynak harcayarak yükselir. Bahçe şimdilik bu cihazda saklanır; hesapla eşitleme sonraki aşamada.</div>
