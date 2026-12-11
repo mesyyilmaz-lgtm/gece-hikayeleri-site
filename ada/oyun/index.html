@@ -54,6 +54,21 @@
   #ayar { top: calc(env(safe-area-inset-top) + 60px); bottom: auto; }
   #ayar input[type=range] { width: 100%; }
   #yukleniyor { position: fixed; inset: 0; display: grid; place-items: center; background: #1fa59a; font-size: 22px; font-weight: 800; }
+  .rozet { position: relative; overflow: hidden; }
+  .kap { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.15); }
+  .kap i { display: block; height: 100%; width: 0; background: #ffd34d; transition: width .3s; }
+  #c-elektrik { background: #39d5ff; } #c-petrol { background: #aaa; }
+  .rozet.dolu { box-shadow: 0 0 0 2px #ff6b4a inset; }
+  #etiketler { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .etiket { position: absolute; left: 0; top: 0; will-change: transform; }
+  .sayac { background: rgba(20,30,40,.85); border-radius: 9px; padding: 3px 8px 6px; font-size: 12px; font-weight: 800; min-width: 64px; text-align: center; }
+  .sayac i { position: absolute; left: 6px; bottom: 3px; height: 3px; border-radius: 2px; background: #4cff8a; max-width: calc(100% - 12px); }
+  .kabarcik { pointer-events: auto; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.35); animation: zipla 1.1s ease-in-out infinite; cursor: pointer; }
+  .kabarcik.tam { border-color: #ff6b4a; }
+  @keyframes zipla { 50% { margin-top: -6px; } }
+  .ucan { position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; transition: transform .8s cubic-bezier(.5,-.3,.7,1), opacity .8s; pointer-events: none; }
+  .artis { position: absolute; transform: translate(-50%, -100%); font-weight: 900; font-size: 18px; text-shadow: 0 2px 3px rgba(0,0,0,.6); animation: yuksel 1.2s ease-out forwards; }
+  @keyframes yuksel { to { margin-top: -50px; opacity: 0; } }
   [hidden] { display: none !important; }
   small { opacity: .85; }
   .ipucu { font-size: 12px; opacity: .75; margin-top: 6px; }
@@ -65,14 +80,15 @@
 
 <div class="ust">
   <div class="rozet"><span class="ikon i-ev"></span>Ev <span id="ev-sv">1</span></div>
-  <div class="rozet"><span class="ikon i-altin"></span><span id="k-altin">0</span></div>
-  <div class="rozet"><span class="ikon i-elektrik"></span><span id="k-elektrik">0</span></div>
-  <div class="rozet"><span class="ikon i-petrol"></span><span id="k-petrol">0</span></div>
+  <div class="rozet"><span class="ikon i-altin"></span><span id="k-altin">0</span><b class="kap"><i id="c-altin"></i></b></div>
+  <div class="rozet"><span class="ikon i-elektrik"></span><span id="k-elektrik">0</span><b class="kap"><i id="c-elektrik"></i></b></div>
+  <div class="rozet"><span class="ikon i-petrol"></span><span id="k-petrol">0</span><b class="kap"><i id="c-petrol"></i></b></div>
   <div class="rozet">👷 <span id="isci">0/2</span></div>
   <div class="bosluk"></div>
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
   <button class="yuvarlak" id="ayar-ac" title="Ayarlar">⚙️</button>
 </div>
+<div id="etiketler"></div>
 <div id="bildirimler"></div>
 
 <div class="alt" id="alt">
@@ -87,6 +103,7 @@
   <div class="satir">
     <button id="tasi">↔ Taşı</button>
     <button class="ana" id="yukselt">⬆ Yükselt</button>
+    <button class="ana" id="topla" hidden>Topla</button>
     <button class="tehlike" id="kaldir" hidden>Kaldır</button>
   </div>
   <div class="ipucu">İpucu: seçili binaya tekrar dokun ya da sürükle → taşı.</div>
@@ -108,8 +125,8 @@
   <h3>Test ayarları</h3>
   <div>Ev seviyesi (görünüm ve bina sınırlarını denemek için): <b id="ev-test-deger">1</b></div>
   <input type="range" id="ev-test" min="1" max="20" step="1" value="1">
-  <div class="ipucu">Bu bir test sürümüdür (Aşama 1). Bahçe yalnız bu cihazda saklanır; kaynak üretimi ve hesapla eşitleme sonraki aşamalarda gelecek.</div>
-  <div class="satir"><button class="tehlike" id="sifirla">Bahçeyi sıfırla</button><button id="ayar-kapat">Kapat</button></div>
+  <div class="ipucu">Bu bir test sürümüdür (Aşama 1). Bahçe yalnız bu cihazda saklanır; hesapla eşitleme sonraki aşamada gelecek. Ev kaydırıcısı yalnız test içindir.</div>
+  <div class="satir"><button id="test-kaynak">+ Test kaynağı</button><button class="tehlike" id="sifirla">Bahçeyi sıfırla</button><button id="ayar-kapat">Kapat</button></div>
 </div>
 
 <script type="module" src="oyun.js"></script>
