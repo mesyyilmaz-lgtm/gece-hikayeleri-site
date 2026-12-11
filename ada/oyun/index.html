@@ -107,7 +107,7 @@
   .o-kart .o-alt { font-size: 11px; opacity: .9; text-align: center; } .o-kart .o-yer { position: absolute; top: 4px; right: 6px; font-size: 11px; opacity: .8; }
   .o-kart.kilitli { filter: grayscale(1); opacity: .55; }
   /* saldırı ekranı */
-  body.savasta .ust, body.savasta .alt, body.savasta #etiketler { display: none !important; }
+  body.savasta .ust, body.savasta .alt, body.savasta .yan, body.savasta .panel, body.savasta #etiketler { display: none !important; }
   #saldiri { position: fixed; inset: 0; pointer-events: none; z-index: 15; }
   .s-ust { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; gap: 8px; align-items: flex-start; }
   .s-kutu { background: rgba(20,30,40,.75); border-radius: 14px; padding: 6px 10px; font-weight: 800; font-size: 14px; }
@@ -237,7 +237,9 @@
   <input type="range" id="ev-bak" min="1" max="20" step="1" value="1">
   <div class="ipucu">Yalnız bakmak içindir — Ev'in gerçek seviyesi değişmez. Ev yalnız kaynak harcayarak yükselir. Bahçe şimdilik bu cihazda saklanır; hesapla eşitleme sonraki aşamada.</div>
   <div class="test-kutu"><b>🧪 Test modu</b> — sınırsız Altın, Elektrik, Petrol ve Kristal. Kristalle her süreyi anında bitirebilirsin (inşaat, asker eğitimi, Ar-Ge).
-    <button class="ana" id="test-modu">Test modunu aç</button></div>
+    <button class="ana" id="test-modu">Test modunu aç</button>
+    <b>👑 Tam hesap</b> — Ev 20, bütün binalar en fazla sayıda ve en yüksek seviyede, bütün askerler 15. seviye, ordu dolu, 6 işçi, sınırsız kaynak. Şimdiki bahçen yedeklenir.
+    <button class="ana" id="tam-hesap">👑 Tam hesabı aç</button><button id="yedek-don" hidden>↩ Önceki bahçeme dön</button></div>
   <div class="satir"><button class="tehlike" id="sifirla">Bahçeyi sıfırla</button><button id="ayar-kapat">Kapat</button></div>
 </div>
 
