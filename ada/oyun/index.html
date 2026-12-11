@@ -15,9 +15,9 @@
   .ust { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; pointer-events: none; }
   .rozet { pointer-events: auto; background: rgba(20, 30, 40, .72); border-radius: 14px; padding: 5px 10px 5px 6px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
   .ikon { width: 20px; height: 20px; border-radius: 50%; display: inline-block; flex: none; border: 2px solid rgba(255,255,255,.6); }
-  .i-altin { background: radial-gradient(circle at 35% 35%, #fff3a6, #f2c230 55%, #b8860b); }
-  .i-elektrik { background: radial-gradient(circle at 35% 35%, #d9fbff, #39d5ff 55%, #0a7fa8); }
-  .i-petrol { background: radial-gradient(circle at 35% 35%, #8a8a95, #2b2b30 60%); }
+  .i-altin, .i-elektrik, .i-petrol, .i-isci { width: 30px; height: 30px; margin: -6px -2px -6px -4px; border: 0; border-radius: 0; background: center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .i-altin { background-image: url(ikon/altin.webp); } .i-elektrik { background-image: url(ikon/elektrik.webp); }
+  .i-petrol { background-image: url(ikon/petrol.webp); } .i-isci { background-image: url(ikon/isci.webp); }
   .i-ev { background: #1fa59a; border-radius: 6px; }
   .bosluk { flex: 1; }
   button { font: inherit; color: inherit; border: 0; cursor: pointer; }
@@ -40,8 +40,13 @@
   .kart.kapali { opacity: .45; }
   .kart .adet { font-size: 12px; opacity: .8; }
   .kart .fiyat { font-size: 13px; }
-  .m-altin::before, .m-elektrik::before, .m-petrol::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin: 0 3px -1px 0; }
-  .m-altin::before { background: #f2c230; } .m-elektrik::before { background: #39d5ff; } .m-petrol::before { background: #444; border: 1px solid #aaa; }
+  .m-altin::before, .m-elektrik::before, .m-petrol::before { content: ""; display: inline-block; width: 16px; height: 16px; margin: 0 2px -3px 0; background: center / contain no-repeat; }
+  .m-altin::before { background-image: url(ikon/altin.webp); } .m-elektrik::before { background-image: url(ikon/elektrik.webp); } .m-petrol::before { background-image: url(ikon/petrol.webp); }
+  #magaza .urun { display: grid; gap: 4px; text-align: left; } #magaza .urun button { margin-top: 4px; }
+  .b-magaza { background: linear-gradient(#b77cff, #7b45d6); }
+  .alt { gap: 8px; left: 8px; right: 8px; } .alt .buyuk { white-space: nowrap; padding: 12px 14px; }
+  @media (max-width: 420px) { .alt .buyuk { padding: 11px 11px; font-size: 14.5px; } .alt .bosluk { display: none; } .alt { justify-content: space-between; } }
+  .ust { gap: 5px; } .rozet { padding: 4px 8px 4px 5px; font-size: 13.5px; }
   #yerlestir { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; justify-content: center; align-items: center; gap: 14px; pointer-events: none; }
   #yerlestir > * { pointer-events: auto; }
   #yerlestir .ad { background: rgba(20,30,40,.75); padding: 8px 14px; border-radius: 12px; font-weight: 700; }
@@ -78,6 +83,11 @@
   #kesif .k-bilgi { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 10px); text-align: center; font-weight: 700; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,.7); pointer-events: none; }
   #kesif .k-kart { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 36px); background: rgba(20,30,40,.92); padding: 10px 16px; border-radius: 14px; text-align: center; font-size: 14px; min-width: 200px; }
   #kesif .k-isaret { position: absolute; left: 0; top: 0; width: 26px; height: 34px; pointer-events: none; background: radial-gradient(circle at 50% 36%, #fff 0 4px, #ff3b5c 5px 11px, transparent 12px), linear-gradient(transparent 60%, transparent); clip-path: polygon(50% 100%, 0 38%, 12% 10%, 50% 0, 88% 10%, 100% 38%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  .k-villa { position: absolute; pointer-events: none; }
+  .k-adlar { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .k-ad { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; font-weight: 700; color: #fff; background: rgba(15,25,35,.68); padding: 1px 6px; border-radius: 8px; }
+  .k-ad-sec { background: #e8364f; font-size: 13px; }
+  .k-ad-villa { background: linear-gradient(#ffe07a, #d49a12); color: #3a2500; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
   [hidden] { display: none !important; }
   small { opacity: .85; }
   .ipucu { font-size: 12px; opacity: .75; margin-top: 6px; }
@@ -92,7 +102,7 @@
   <div class="rozet"><span class="ikon i-altin"></span><span id="k-altin">0</span><b class="kap"><i id="c-altin"></i></b></div>
   <div class="rozet"><span class="ikon i-elektrik"></span><span id="k-elektrik">0</span><b class="kap"><i id="c-elektrik"></i></b></div>
   <div class="rozet"><span class="ikon i-petrol"></span><span id="k-petrol">0</span><b class="kap"><i id="c-petrol"></i></b></div>
-  <div class="rozet">👷 <span id="isci">0/2</span></div>
+  <div class="rozet" style="cursor:pointer" title="İşçi al (Mağaza)"><span class="ikon i-isci"></span><span id="isci">0/2</span></div>
   <div class="bosluk"></div>
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
   <button class="yuvarlak" id="ayar-ac" title="Ayarlar">⚙️</button>
@@ -103,6 +113,7 @@
 <div class="alt" id="alt">
   <button class="buyuk b-kesfet" id="kesfet">🧭 Ada'yı Keşfet</button>
   <div class="bosluk"></div>
+  <button class="buyuk b-magaza" id="magaza-ac">🛒 Mağaza</button>
   <button class="buyuk b-insa" id="insa-ac">🔨 İnşa Et</button>
 </div>
 
@@ -131,11 +142,16 @@
 </div>
 
 <div class="panel" id="ayar" hidden>
-  <h3>Test ayarları</h3>
-  <div>Ev seviyesi (görünüm ve bina sınırlarını denemek için): <b id="ev-test-deger">1</b></div>
-  <input type="range" id="ev-test" min="1" max="20" step="1" value="1">
-  <div class="ipucu">Bu bir test sürümüdür (Aşama 1). Bahçe yalnız bu cihazda saklanır; hesapla eşitleme sonraki aşamada gelecek. Ev kaydırıcısı yalnız test içindir.</div>
-  <div class="satir"><button id="test-kaynak">+ Test kaynağı</button><button class="tehlike" id="sifirla">Bahçeyi sıfırla</button><button id="ayar-kapat">Kapat</button></div>
+  <h3>Ayarlar</h3>
+  <div>Ev görünümlerini incele: <b>Seviye <span id="ev-bak-deger">1</span></b></div>
+  <input type="range" id="ev-bak" min="1" max="20" step="1" value="1">
+  <div class="ipucu">Yalnız bakmak içindir — Ev'in gerçek seviyesi değişmez. Ev yalnız kaynak harcayarak yükselir. Bahçe şimdilik bu cihazda saklanır; hesapla eşitleme sonraki aşamada.</div>
+  <div class="satir"><button class="tehlike" id="sifirla">Bahçeyi sıfırla</button><button id="ayar-kapat">Kapat</button></div>
+</div>
+
+<div class="panel" id="magaza" hidden>
+  <div style="display:flex;align-items:center"><h3 style="flex:1">🛒 Mağaza</h3><button class="yuvarlak" id="magaza-kapat" style="width:36px;height:36px;font-size:16px">✕</button></div>
+  <div id="magaza-liste"></div>
 </div>
 
 <script type="module" src="oyun.js"></script>
