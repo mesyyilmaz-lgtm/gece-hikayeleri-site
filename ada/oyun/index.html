@@ -162,6 +162,8 @@
   #cevir { display: none; position: fixed; inset: 0; z-index: 200; background: #13202c; color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
   #cevir div { font-size: 64px; animation: cevir 2s ease-in-out infinite; } #cevir small { opacity: .7; }
   @keyframes cevir { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+  .test-kutu { margin: 10px 0; padding: 10px; border-radius: 12px; background: #2f3f2a; font-size: 13.5px; display: flex; flex-direction: column; gap: 8px; }
+  .o-bitir { padding: 5px 10px; font-size: 13px; margin-left: 6px; }
 </style>
 </head>
 <body>
@@ -234,6 +236,8 @@
   <div>Ev görünümlerini incele: <b>Seviye <span id="ev-bak-deger">1</span></b></div>
   <input type="range" id="ev-bak" min="1" max="20" step="1" value="1">
   <div class="ipucu">Yalnız bakmak içindir — Ev'in gerçek seviyesi değişmez. Ev yalnız kaynak harcayarak yükselir. Bahçe şimdilik bu cihazda saklanır; hesapla eşitleme sonraki aşamada.</div>
+  <div class="test-kutu"><b>🧪 Test modu</b> — sınırsız Altın, Elektrik, Petrol ve Kristal. Kristalle her süreyi anında bitirebilirsin (inşaat, asker eğitimi, Ar-Ge).
+    <button class="ana" id="test-modu">Test modunu aç</button></div>
   <div class="satir"><button class="tehlike" id="sifirla">Bahçeyi sıfırla</button><button id="ayar-kapat">Kapat</button></div>
 </div>
 
