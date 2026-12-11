@@ -76,7 +76,9 @@
   .artis { position: absolute; transform: translate(-50%, -100%); font-weight: 900; font-size: 18px; text-shadow: 0 2px 3px rgba(0,0,0,.6); animation: yuksel 1.2s ease-out forwards; }
   @keyframes yuksel { to { margin-top: -50px; opacity: 0; } }
   #kesif { position: fixed; inset: 0; background: #1d4f6e; overflow: hidden; touch-action: none; z-index: 20; }
-  #kesif .k-sahne { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  #kesif .k-tuval { position: absolute; left: 0; top: 0; display: block; touch-action: none; }
+  .k-ad-is { background: rgba(90,50,10,.82); color: #ffe6b0; } .k-ad-koy { background: #b3122b; }
+  #kesif .k-kart .k-ziyaret { margin-top: 8px; padding: 9px 16px; font-size: 15px; background: #2e9d57; color: #fff; border: 0; border-radius: 12px; font-weight: 800; }
   #kesif img { display: block; image-rendering: auto; user-select: none; -webkit-user-drag: none; }
   #kesif .k-ust { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; gap: 8px; align-items: center; }
   #kesif .k-ust .buyuk { padding: 10px 14px; font-size: 15px; }
@@ -157,6 +159,27 @@
   .yan .yuvarlak { width: 42px; height: 42px; font-size: 20px; }
   .alt { left: calc(env(safe-area-inset-left) + 8px); right: calc(env(safe-area-inset-right) + 8px); }
   body.alcak .yan { top: calc(env(safe-area-inset-top) + 112px); gap: 6px; } body.alcak .yan .yuvarlak { width: 38px; height: 38px; font-size: 18px; }
+  /* telefon (alçak ekran): oyunu kapatmayan küçük, yarı saydam düğmeler */
+  body.alcak .kutu-dg { width: 48px; height: 48px; border-radius: 13px; font-size: 9.5px; opacity: .93; }
+  body.alcak .kutu-dg span { font-size: 19px; }
+  body.alcak .b-saldir { width: 58px; height: 58px; font-size: 11px; } body.alcak .b-saldir span { font-size: 24px; }
+  body.alcak .alt { gap: 5px; bottom: calc(env(safe-area-inset-bottom) + 5px); }
+  body.alcak .rozet { padding: 2px 7px 2px 4px; font-size: 11.5px; }
+  body.alcak .ust { top: calc(env(safe-area-inset-top) + 4px); }
+  body.alcak .ust .sag { gap: 3px; } body.alcak .ust .sag .rozet { min-width: 96px; } body.alcak .ust .sol { gap: 3px; }
+  body.alcak .ikon { width: 16px; height: 16px; }
+  body.alcak .yan { top: calc(env(safe-area-inset-top) + 76px); gap: 5px; } body.alcak .yan .yuvarlak { width: 32px; height: 32px; font-size: 15px; opacity: .9; }
+  body.alcak #sohbet-ac { transform: scale(.82); transform-origin: left center; }
+  body.alcak .s-asker { width: 48px; height: 56px; border-radius: 10px; font-size: 8px; } body.alcak .s-asker img { width: 34px; height: 34px; top: 3px; }
+  body.alcak .s-asker b { font-size: 11px; } body.alcak .s-asker span { max-width: 46px; }
+  body.alcak .s-kutu { padding: 4px 8px; font-size: 12px; } body.alcak .s-kucuk { font-size: 10.5px; }
+  body.alcak #s-yildiz i { font-size: 18px; } body.alcak #s-yuzde { font-size: 16px; }
+  body.alcak #s-inceleme { top: calc(env(safe-area-inset-top) + 70px); font-size: 11.5px; padding: 4px 10px; }
+  body.alcak .s-alt { bottom: calc(env(safe-area-inset-bottom) + 4px); gap: 4px; } body.alcak .s-alt .kutu-dg { width: 50px; height: 50px; }
+  #saldiri.ziyaret .s-kucuk, #saldiri.ziyaret .s-sag { display: none; }
+  .muzik-kapali { filter: grayscale(1); opacity: .6 !important; }
+  #s-sesler { position: absolute; right: calc(env(safe-area-inset-right) + 8px); top: 42%; display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
+  #s-muzik, #s-ses { width: 34px; height: 34px; font-size: 15px; opacity: .9; }
   body.alcak .panel { max-height: calc(var(--eh, 1vh) * 100 - 24px); overflow-y: auto; } body.alcak #basarim-liste, body.alcak #kayit-liste { max-height: none; }
   body.donuk { position: fixed; top: 0; left: 0; overflow: hidden; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); }
   #cevir { display: none; position: fixed; inset: 0; z-index: 200; background: #13202c; color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
@@ -227,8 +250,6 @@
   #ad-etiket b { display: block; font-size: 14px; } #ad-etiket small { display: block; font-size: 11.5px; color: #d8e0ea; }
   #ad-etiket::after { content: ''; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #f3c24a; }
   #ad-etiket[hidden] { display: none; }
-  #s-menzil { display: flex; flex-direction: column; align-items: center; font-size: 20px; line-height: 1; } #s-menzil small { font-size: 10px; margin-top: 2px; }
-  #s-menzil.kapali { filter: grayscale(1) brightness(.7); }
 </style>
 </head>
 <body>
@@ -256,6 +277,8 @@
   <button class="yuvarlak" id="basarim-ac" title="Başarımlar ve günlük ödül" style="position:relative">🏅<b id="basarim-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
   <button class="yuvarlak" id="ayar-ac" title="Ayarlar">⚙️</button>
+  <button class="yuvarlak" id="muzik-dg" title="Yalnız müziği aç/kapat">🎵</button>
+  <button class="yuvarlak" id="ses-dg" title="Bütün sesleri aç/kapat">🔊</button>
 </div>
 <button id="sohbet-ac" title="Sohbet ve Belediye">💬<b id="sohbet-sayi" class="rozet-sayi" hidden>0</b></button>
 <div id="sohbet">
@@ -340,10 +363,10 @@
     <div class="s-kutu s-sag"><div id="s-sure"></div><div id="s-yildiz"></div><div id="s-yuzde"></div></div>
   </div>
   <div id="s-inceleme">İnceleme süresi — köyü incele, sonra askerleri kırmızı alanın dışına bırak</div>
+  <div id="s-sesler"><button class="yuvarlak" id="s-muzik" title="Yalnız müziği aç/kapat">🎵</button><button class="yuvarlak" id="s-ses" title="Bütün sesleri aç/kapat">🔊</button></div>
   <div class="s-alt">
     <button class="kutu-dg b-tehlike" id="s-bitir">Eve dön</button>
     <div id="s-askerler"></div>
-    <button class="kutu-dg b-kesfet" id="s-menzil" title="Savunma menzillerini göster/gizle">🎯<small>Menzil</small></button>
     <button class="kutu-dg b-insa" id="s-sonraki">Sonraki ▶</button>
     <button class="kutu-dg b-kesfet" id="s-hiz" hidden>1×</button>
   </div>
