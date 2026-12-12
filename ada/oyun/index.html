@@ -71,6 +71,10 @@
   .rehber.zorunlu { background: linear-gradient(90deg, #b3122b, #e8364f) !important; border: 2px solid #ffd65a; }
   body:has(.panel:not([hidden])) .rehber, body:has(.modal:not([hidden])) .rehber { display: none; }
   .k-liste button { min-width: 46px; height: 40px; font-size: 20px; border: 0; border-radius: 10px; background: #2f6fd0; color: #fff; cursor: pointer; }
+  /* TABLET: arayüz ekrana oranla büyür */
+  body.genis .ust, body.genis .yan, body.genis #alt, body.genis #sohbet-ac, body.genis .rehber, body.genis .s-alt, body.genis .s-ust { zoom: 1.4; }
+  body.genis #el-isaret span { font-size: 62px; } body.genis #el-isaret b { font-size: 17px; top: 72px; }
+  body.genis .panel, body.genis .modal > *, body.genis #sohbet, body.genis #k-liste { zoom: 1.25; }
   /* tüm kutularda aynı kapatma: sağ üstte kırmızı yuvarlak ✕ */
   .panel .yuvarlak[id$="-kapat"], #sh-kapat { width: 34px !important; height: 34px !important; min-width: 34px; padding: 0 !important; border-radius: 50% !important; background: #c0392b !important; color: #fff !important; border: 2px solid rgba(255,255,255,.55) !important; font: 900 16px system-ui !important; line-height: 1; display: flex; align-items: center; justify-content: center; margin-left: auto; flex: 0 0 auto; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
   .panel > div:first-child:has(> .yuvarlak[id$="-kapat"]) { position: sticky; top: -1px; z-index: 6; background: inherit; }
