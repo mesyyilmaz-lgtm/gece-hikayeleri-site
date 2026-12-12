@@ -95,11 +95,18 @@
   #kart button.dugme { display:block; width:100%; margin-top:10px; padding:12px; border-radius:14px; border:0; background:#ffd65a; color:#201200; font-weight:900; font-size:15px; }
   #kart button.dugme.a { background:#2b7bff; color:#fff; } #kart button.dugme.b { background:#e23b3b; color:#fff; }
   #yukleniyor { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:20; background:#04263b; font-weight:900; font-size:18px; color:var(--altin); }
+  #samp-ac { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(128px + env(safe-area-inset-bottom)); z-index:25; background:linear-gradient(180deg,#ffd65a,#f0a020); color:#3a2500; font:900 13px system-ui; border:2px solid #fff; border-radius:14px; padding:7px 11px; box-shadow:0 4px 12px #0007; cursor:pointer; }
+  #samp { position:fixed; inset:0; z-index:60; background:#000a; display:none; align-items:center; justify-content:center; }
+  #samp .ic { position:relative; width:min(92vw,420px); max-height:80vh; overflow:auto; background:linear-gradient(180deg,#24124a,#120826); border:3px solid #ffd65a; border-radius:20px; padding:16px; color:#fff; font-family:system-ui; }
+  #samp h2 { margin:0 34px 4px 0; font:900 21px system-ui; color:#ffd65a; } #samp .alt2 { font-size:12px; opacity:.8; margin-bottom:10px; }
+  #samp .x { position:sticky; float:right; top:0; width:34px; height:34px; border-radius:50%; background:#e8364f; color:#fff; border:2px solid #fff; font:900 16px system-ui; cursor:pointer; }
+  #samp .sr { display:flex; align-items:center; gap:10px; background:#ffffff14; border-radius:14px; padding:9px 11px; margin:7px 0; }
+  #samp .sr .ik { font-size:28px; } #samp .sr b { display:block; font-size:12.5px; color:#ffd65a; } #samp .sr span { font-size:15px; font-weight:800; } #samp .sr i { margin-left:auto; font-style:normal; font-weight:900; color:#9fe3ff; }
   #oyna-buyuk { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(58px + env(safe-area-inset-bottom)); z-index:25; display:flex; align-items:center; gap:8px;
     font:900 18px system-ui,sans-serif; color:#fff; text-decoration:none; padding:13px 22px; border-radius:30px; border:3px solid #fff;
     background:linear-gradient(180deg,#ff5a3c,#c8231a); box-shadow:0 6px 0 #7a130d,0 10px 24px #0007; animation:oyna-nabiz 1.6s ease-in-out infinite; white-space:nowrap; }
   #oyna-buyuk small { display:block; font:700 11px system-ui; opacity:.9; }
-  #kart[style*="block"] ~ #oyna-buyuk, #panel[style*="block"] ~ #oyna-buyuk { display:none; }
+  #kart[style*="block"] ~ #oyna-buyuk, #panel[style*="block"] ~ #oyna-buyuk, #kart[style*="block"] ~ #samp-ac, #panel[style*="block"] ~ #samp-ac { display:none; }
   @keyframes oyna-nabiz { 0%,100% { transform:translateX(-50%) scale(1); } 50% { transform:translateX(-50%) scale(1.06); } }
 </style>
 </head>
@@ -123,6 +130,25 @@
 <div id="ipucu">👆 Kaydır · iki parmakla yakınlaştır · herkes işinin başında!</div>
 <div id="kart"></div>
 <div id="panel"></div>
+<button id="samp-ac">🏆 Şampiyonlarımız</button>
+<div id="samp"><div class="ic"><button class="x" id="samp-x">✕</button><h2>🏆 ŞAMPİYONLARIMIZ</h2><div class="alt2">Adamızın tüm oyunlarında birinci olan vatandaşlar</div><div id="samp-liste">Yükleniyor…</div></div></div>
+<script>
+(() => {
+  const AD = { strateji: ["⚔️", "Ada Savaşları (kupa)"], futbol: ["⚽", "Kafa Topu"], balik: ["🎣", "Balık Tutma"], hasat: ["🌾", "Büyük Hasat"], gokdelen: ["🏗️", "Gökdelen"], mutfak: ["🍳", "Mutfak Telaşı"], bilgi: ["🧠", "Ada Bilgi Yarışması"] };
+  const kutu = document.getElementById("samp"), liste = document.getElementById("samp-liste");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  document.getElementById("samp-x").onclick = () => kutu.style.display = "none";
+  kutu.onclick = (e) => { if (e.target === kutu) kutu.style.display = "none"; };
+  document.getElementById("samp-ac").onclick = async () => {
+    kutu.style.display = "flex"; liste.textContent = "Yükleniyor…";
+    try {
+      const { data, error } = await window.ADA_HESAP.sb.rpc("sampiyonlar"); if (error) throw error;
+      const sira = Object.keys(AD); (data || []).sort((a, b) => sira.indexOf(a.oyun) - sira.indexOf(b.oyun));
+      liste.innerHTML = (data || []).length ? data.map((r) => { const [ik, ad] = AD[r.oyun] || ["🏅", r.oyun]; return `<div class="sr"><div class="ik">${ik}</div><div><b>${esc(ad)}</b><span>👑 @${esc(r.ig)}</span></div><i>${r.skor}</i></div>`; }).join("") : "Henüz şampiyon yok — ilk sen ol!";
+    } catch { liste.textContent = "Liste alınamadı, biraz sonra tekrar dene."; }
+  };
+})();
+</script>
 <a id="oyna-buyuk" href="oyun/">⚔️ <span>OYUNU OYNA<small>Yalnız videoyu beğenen, “Takip ettim” yazan ve kayıt olanlar</small></span></a>
 <div id="yukleniyor">Ada yükleniyor… 🏝️</div>
 

@@ -61,7 +61,11 @@
     background: linear-gradient(rgba(30,40,60,.92), rgba(20,28,44,.92)); box-shadow: 0 0 0 2px #f2c230, 0 4px 10px rgba(0,0,0,.35); animation: gir .4s; }
   .rehber b { color: #ffd75a; } .rehber small { display: block; opacity: .8; font-size: 11px; }
   body.savasta .rehber { display: none; }
-  .kilitli { filter: grayscale(1) brightness(.6); position: relative; } .kilitli::after { content: '🔒'; position: absolute; top: -4px; right: -4px; font-size: 16px; }
+  .gorev-kilit { filter: grayscale(1) brightness(.6); position: relative; } .gorev-kilit::after { content: '🔒'; position: absolute; top: -4px; right: -4px; font-size: 16px; }
+  #el-isaret { position: fixed; z-index: 9000; pointer-events: none; transform: translate(-20%, 10%); }
+  #el-isaret span { display: block; font-size: 46px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); animation: el-dokun 0.9s ease-in-out infinite; transform-origin: 30% 0; }
+  #el-isaret b { position: absolute; left: 30px; top: 54px; white-space: nowrap; background: #ffd65a; color: #201200; font: 900 13px system-ui; padding: 4px 9px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.4); transform: translateX(-60%); }
+  @keyframes el-dokun { 0%, 100% { transform: translateY(8px) scale(1); } 45% { transform: translateY(-4px) scale(1.08); } 55% { transform: translateY(6px) scale(.92); } }
   .gorev-hedef { animation: gorev-nabiz 1s ease-in-out infinite; box-shadow: 0 0 0 4px #ffd65a, 0 0 22px #ffd65a !important; }
   @keyframes gorev-nabiz { 50% { transform: scale(1.1); } }
   .rehber.zorunlu { background: linear-gradient(90deg, #b3122b, #e8364f) !important; border: 2px solid #ffd65a; }
