@@ -44,6 +44,10 @@
   .m-altin::before, .m-elektrik::before, .m-petrol::before { content: ""; display: inline-block; width: 16px; height: 16px; margin: 0 2px -3px 0; background: center / contain no-repeat; }
   .m-altin::before { background-image: url(ikon/altin.webp); } .m-elektrik::before { background-image: url(ikon/elektrik.webp); } .m-petrol::before { background-image: url(ikon/petrol.webp); }
   #magaza .urun { display: grid; gap: 4px; text-align: left; } #magaza .urun button { margin-top: 4px; }
+  #magaza .m-baslik { margin: 12px 0 4px; font-size: 14px; opacity: .9; }
+  .b-saldir { position: relative; }
+  .gunluk-yildiz { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); display: flex; gap: 0; font-size: 12px; line-height: 1; white-space: nowrap; background: rgba(0,0,0,.55); padding: 2px 4px; border-radius: 8px; }
+  .gunluk-yildiz i { font-style: normal; color: #6b6b6b; } .gunluk-yildiz i.dolu { color: #ffd34d; text-shadow: 0 0 4px #ffb000; }
   .b-magaza { background: linear-gradient(#b77cff, #7b45d6); }
   .alt { gap: 8px; left: 8px; right: 8px; } .alt .buyuk { white-space: nowrap; padding: 12px 14px; }
   @media (max-width: 420px) { .alt .buyuk { padding: 11px 11px; font-size: 14.5px; } .alt .bosluk { display: none; } .alt { justify-content: space-between; } }
@@ -291,7 +295,7 @@
 <div id="bildirimler"></div>
 
 <div class="alt" id="alt">
-  <button class="kutu-dg b-saldir" id="saldir-ac"><span>⚔️</span>Saldır</button>
+  <button class="kutu-dg b-saldir" id="saldir-ac"><b id="gunluk-yildiz" class="gunluk-yildiz"></b><span>⚔️</span>Saldır</button>
   <button class="kutu-dg b-ordu" id="ordu-ac"><span>🪖</span>Ordu</button>
   <div class="bosluk"></div>
   <button class="kutu-dg b-kesfet" id="kesfet"><span>🧭</span>Keşfet</button>
