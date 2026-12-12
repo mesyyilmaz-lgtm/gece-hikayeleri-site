@@ -69,6 +69,9 @@
   .k-liste button { min-width: 46px; height: 40px; font-size: 20px; border: 0; border-radius: 10px; background: #2f6fd0; color: #fff; cursor: pointer; }
   .x-kapat { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: #c0392b; color: #fff; font: 900 16px system-ui; line-height: 1; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 0; }
   .panel, .s-sonuc-kart { position: relative; } .panel { position: fixed; } .panel > h3:first-child, .s-sonuc-kart > h2 { padding-right: 40px; }
+  /* ✕ her zaman görünür: kutu kaydırılsa da sağ üstte sabit kalır */
+  .panel > .x-kapat, .s-sonuc-kart > .x-kapat, .k-liste > .x-kapat { position: sticky; top: 0; float: right; margin: 0 0 4px 8px; }
+  .panel > div:first-child:has(> .yuvarlak[id$="-kapat"]) { position: sticky; top: -12px; z-index: 4; background: rgba(22, 32, 44, .97); margin: -12px -12px 6px; padding: 10px 12px 6px; border-radius: 18px 18px 0 0; }
   .ss-dugmeler { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; } .ss-dugmeler button { padding: 13px; font: 800 16px system-ui; border-radius: 12px; border: 0; color: #fff; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
   #ss-rastgele { background: #2e9d57; } #ss-saldiri { background: #c0392b; } #ss-herkes { background: #2f6fd0; }
   .k-liste .x-kapat { min-width: 0; width: 34px; height: 34px; border-radius: 50%; background: #c0392b; font-size: 16px; }
@@ -386,9 +389,7 @@
   <div class="ayar-blok" id="am-kutu-blok" hidden><h4>👑 Yönetim paneli (yalnız sen görürsün)</h4>
     <div class="satir"><button class="ana" id="yp-ozet-ac">📊 Oyun durumu</button><button class="ana" id="am-kutu-ac">📥 Gelen mesajlar</button></div>
     <div id="yp-ozet"></div><div id="am-kutu"></div></div>
-  <div>Ev görünümlerini incele: <b>Seviye <span id="ev-bak-deger">1</span></b></div>
-  <input type="range" id="ev-bak" min="1" max="20" step="1" value="1">
-  <div class="ipucu">Yalnız bakmak içindir — Ev'in gerçek seviyesi değişmez. Ev yalnız kaynak harcayarak yükselir. Bahçe şimdilik bu cihazda saklanır; hesapla eşitleme sonraki aşamada.</div>
+  <div hidden><span id="ev-bak-deger">1</span><input type="range" id="ev-bak" min="1" max="20" step="1" value="1"></div>
   <div class="test-kutu"><b>🧪 Test modu</b> — sınırsız Altın, Elektrik, Petrol ve Kristal. Kristalle her süreyi anında bitirebilirsin (inşaat, asker eğitimi, Ar-Ge).
     <button class="ana" id="test-modu">Test modunu aç</button>
     <b>👑 Tam hesap</b> — Ev 20, bütün binalar en fazla sayıda ve en yüksek seviyede, bütün askerler 15. seviye, ordu dolu, 6 işçi, sınırsız kaynak. Şimdiki bahçen yedeklenir.
