@@ -71,6 +71,17 @@
   .rehber.zorunlu { background: linear-gradient(90deg, #b3122b, #e8364f) !important; border: 2px solid #ffd65a; }
   body:has(.panel:not([hidden])) .rehber, body:has(.modal:not([hidden])) .rehber { display: none; }
   .k-liste button { min-width: 46px; height: 40px; font-size: 20px; border: 0; border-radius: 10px; background: #2f6fd0; color: #fff; cursor: pointer; }
+  /* oyun içi klavye (oyun yan çizilirken) */
+  #oyun-klavye { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9500; background: #1b2430f2; padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 14px rgba(0,0,0,.5); user-select: none; touch-action: none; }
+  #oyun-klavye .ok-sira { display: flex; gap: 4px; justify-content: center; margin: 4px 0; }
+  #oyun-klavye button { flex: 1 1 0; max-width: 64px; height: calc(var(--eh, 1vh) * 8.4); min-height: 30px; max-height: 52px; border: 0; border-radius: 8px; background: #3b4a5c; color: #fff; font: 800 clamp(13px, calc(var(--eh, 1vh) * 3.6), 20px) system-ui; box-shadow: 0 2px 0 #11161d; }
+  #oyun-klavye button.ok-ozel { background: #2a3644; max-width: 96px; flex-grow: 1.4; font-size: clamp(11px, calc(var(--eh, 1vh) * 3), 16px); }
+  #oyun-klavye button.ok-bos { max-width: 360px; flex-grow: 5; }
+  #oyun-klavye button[data-k="⏎"] { background: #2e9b55; } #oyun-klavye button.ok-acik { background: #f08a1c; } #oyun-klavye button.ok-bas { background: #6b7f96; transform: translateY(1px); }
+  body.klavye-acik #sohbet { height: calc(var(--eh, 1vh) * 100 - var(--klv, 0px)) !important; }
+  body.klavye-acik .panel:not([hidden]) { max-height: calc(var(--eh, 1vh) * 100 - var(--klv, 0px) - 10px) !important; top: 5px !important; bottom: auto !important; transform: translateX(-50%) !important; }
+  .sh-msj { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .sh-msj.basiliyor { background: rgba(255, 214, 90, .18); }
   /* TABLET: arayüz ekrana oranla büyür */
   body.genis .ust, body.genis .yan, body.genis #alt, body.genis #sohbet-ac, body.genis .rehber, body.genis .s-alt, body.genis .s-ust { zoom: 1.4; }
   body.genis #el-isaret span { font-size: 62px; } body.genis #el-isaret b { font-size: 17px; top: 72px; }
