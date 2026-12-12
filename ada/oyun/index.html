@@ -47,6 +47,8 @@
   #magaza .m-baslik { margin: 12px 0 4px; font-size: 14px; opacity: .9; }
   .b-saldir { position: relative; }
   .gunluk-yildiz { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); display: flex; gap: 0; font-size: 12px; line-height: 1; white-space: nowrap; background: rgba(0,0,0,.55); padding: 2px 4px; border-radius: 8px; }
+  .oyuncu-sv { gap: 6px; } .oyuncu-sv b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(#4aa8ff, #1f5fc0); font-size: 12px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.25); }
+  .o-bar { width: 54px; height: 7px; border-radius: 4px; background: rgba(0,0,0,.45); overflow: hidden; } .o-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6fd0ff, #3a8cff); transition: width .4s; }
   .gunluk-yildiz i { font-style: normal; color: #6b6b6b; } .gunluk-yildiz i.dolu { color: #ffd34d; text-shadow: 0 0 4px #ffb000; }
   .b-magaza { background: linear-gradient(#b77cff, #7b45d6); }
   .alt { gap: 8px; left: 8px; right: 8px; } .alt .buyuk { white-space: nowrap; padding: 12px 14px; }
@@ -262,6 +264,7 @@
 
 <div class="ust">
   <div class="grup sol">
+    <div class="rozet oyuncu-sv" title="Oyuncu seviyesi"><b id="o-sv">1</b><span class="o-bar"><i id="o-xp"></i></span></div>
     <div class="rozet"><span class="ikon i-ev"></span>Ev <span id="ev-sv">1</span></div>
     <div class="rozet" id="kupa-rozet">🏆 <span id="kupa">0</span></div>
     <div class="rozet" id="kalkan-rozet" title="Kalkan: saldırılamazsın" hidden>🛡️ <span id="kalkan"></span></div>
