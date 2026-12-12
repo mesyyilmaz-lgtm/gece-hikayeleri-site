@@ -333,7 +333,7 @@
   <button class="yuvarlak" id="kayit-ac" title="Savaş kayıtları" style="position:relative">📜<b id="kayit-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="basarim-ac" title="Başarımlar ve günlük ödül" style="position:relative">🏅<b id="basarim-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
-  <button class="yuvarlak" id="ayar-ac" title="Ayarlar">⚙️</button>
+  <button class="yuvarlak" id="ayar-ac" title="Ayarlar" style="position:relative">⚙️<b id="ayar-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="muzik-dg" title="Yalnız müziği aç/kapat" hidden>🎵</button>
   <button class="yuvarlak" id="ses-dg" title="Bütün sesleri aç/kapat" hidden>🔊</button>
 </div>
@@ -396,7 +396,7 @@
     <textarea id="am-metin" maxlength="1000" rows="4" placeholder="Örn: Yeni bir asker türü ekleyin, bir binada şu hata var…"></textarea>
     <div class="satir"><small id="am-say">0 / 1000</small><button class="ana" id="am-gonder">Gönder</button></div></div>
   <div class="ayar-blok" id="am-kutu-blok" hidden><h4>👑 Yönetim paneli (yalnız sen görürsün)</h4>
-    <div class="satir"><button class="ana" id="yp-ozet-ac">📊 Oyun durumu</button><button class="ana" id="am-kutu-ac">📥 Gelen mesajlar</button></div>
+    <div class="satir"><button class="ana" id="yp-ozet-ac">📊 Oyun durumu</button><button class="ana" id="am-kutu-ac" style="position:relative">📥 Gelen mesajlar<b id="am-sayi" class="rozet-sayi" hidden>0</b></button></div>
     <div id="yp-ozet"></div><div id="am-kutu"></div></div>
   <div hidden><span id="ev-bak-deger">1</span><input type="range" id="ev-bak" min="1" max="20" step="1" value="1"></div>
   <div class="test-kutu"><b>🧪 Test modu</b> — sınırsız Altın, Elektrik, Petrol ve Kristal. Kristalle her süreyi anında bitirebilirsin (inşaat, asker eğitimi, Ar-Ge).
