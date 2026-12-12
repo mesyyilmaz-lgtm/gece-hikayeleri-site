@@ -132,8 +132,8 @@
 <div id="ipucu">👆 Kaydır · iki parmakla yakınlaştır · herkes işinin başında!</div>
 <div id="kart"></div>
 <div id="panel"></div>
-<div id="alt-dugmeler"><button id="samp-ac">🏆 Şampiyonlarımız</button><button id="cik-ac">🚫 Banlananlar · Takipten Çıkanlar</button></div>
-<div id="cikk" class="samp-tip"><div class="ic"><button class="x" id="cik-x">✕</button><h2>🚫 BANLANANLAR · TAKİPTEN ÇIKANLAR</h2><div class="alt2">Takipten çıkanların evi ve oyun hesabı kapanır. Tekrar takip edenin evi geri gelir.</div><div id="cik-liste">Yükleniyor…</div></div></div>
+<div id="alt-dugmeler"><button id="samp-ac">🏆 Şampiyonlarımız</button><button id="cik-ac">🚫 Takipten Çıkanlar ve Banlananlar</button></div>
+<div id="cikk" class="samp-tip"><div class="ic"><button class="x" id="cik-x">✕</button><h2>🚫 TAKİPTEN ÇIKANLAR VE BANLANANLAR</h2><div id="cik-liste">Yükleniyor…</div></div></div>
 <div id="samp"><div class="ic"><button class="x" id="samp-x">✕</button><h2>🏆 ŞAMPİYONLARIMIZ</h2><div class="alt2">Adamızın tüm oyunlarında birinci olan vatandaşlar</div><div id="samp-liste">Yükleniyor…</div></div></div>
 <script>
 (() => {
@@ -150,9 +150,8 @@
     let ban = [];
     try { const { data } = await window.ADA_HESAP.sb.rpc("banlananlar_herkese"); ban = data || []; } catch {}
     const cik = (typeof V !== "undefined" && V && V.cikanlar) || [];
-    const satir = (a, z, ik) => `<div class="sr"><span>${ik} ${esc(a.startsWith("@") ? a : "@" + a)}</span><i>${esc(z || "")}</i></div>`;
-    cl.innerHTML = `<h3 style="margin:8px 0 4px;color:#ff8a8a">🚫 Banlananlar (${ban.length})</h3>` + (ban.length ? ban.map((b) => satir(b.ig, (b.zaman || "").slice(0, 10), "⛔")).join("") : "<div class='alt2'>Henüz banlanan yok.</div>")
-      + `<h3 style="margin:12px 0 4px;color:#ffd65a">👋 Takipten Çıkanlar (${cik.length})</h3>` + (cik.length ? cik.map((c) => satir(c.a, c.z, "🏚️")).join("") : "<div class='alt2'>Henüz takipten çıkan yok.</div>");
+    const adlar = [...new Set([...cik.map((c) => c.a), ...ban.map((b) => b.ig)].map((a) => (a.startsWith("@") ? a : "@" + a)))];
+    cl.innerHTML = adlar.length ? adlar.map((a) => `<div class="sr"><span>${esc(a)}</span></div>`).join("") : "<div class='alt2'>Liste şu an boş.</div>";
   };
   document.getElementById("samp-ac").onclick = async () => {
     kutu.style.display = "flex"; liste.textContent = "Yükleniyor…";
