@@ -63,6 +63,15 @@
   body.savasta .rehber { display: none; }
   body:has(.panel:not([hidden])) .rehber, body:has(.modal:not([hidden])) .rehber { display: none; }
   .k-liste button { min-width: 46px; height: 40px; font-size: 20px; border: 0; border-radius: 10px; background: #2f6fd0; color: #fff; cursor: pointer; }
+  .x-kapat { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: #c0392b; color: #fff; font: 900 16px system-ui; line-height: 1; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 0; }
+  .panel, .s-sonuc-kart { position: relative; } .panel { position: fixed; } .panel > h3:first-child, .s-sonuc-kart > h2 { padding-right: 40px; }
+  .ss-dugmeler { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; } .ss-dugmeler button { padding: 13px; font: 800 16px system-ui; border-radius: 12px; border: 0; color: #fff; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  #ss-rastgele { background: #2e9d57; } #ss-saldiri { background: #c0392b; } #ss-herkes { background: #2f6fd0; }
+  .k-liste .x-kapat { min-width: 0; width: 34px; height: 34px; border-radius: 50%; background: #c0392b; font-size: 16px; }
+  button.kirmizi { background: #c0392b !important; color: #fff; }
+  .k-sekme { display: flex; gap: 6px; margin: 8px 0 4px; } .k-sekme button { flex: 1; padding: 7px 4px; border: 0; border-radius: 9px; background: #2a3a52; color: #fff; font: 700 12.5px system-ui; cursor: pointer; } .k-sekme button.on { background: #ffd65a; color: #201200; }
+  .k-satir { display: flex; align-items: center; gap: 6px; margin-top: 7px; padding: 6px; border-radius: 10px; background: #1c2a40; } .k-satir.kur { background: #5a3a00; }
+  #k-liste { position: absolute; }
   .ayar-blok { background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 10px 10px; margin: 8px 0; } .ayar-blok h4 { margin: 0 0 6px; }
   .anahtar { display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; cursor: pointer; } .anahtar input { display: none; }
   .anahtar i { width: 42px; height: 24px; border-radius: 12px; background: #4a5260; position: relative; transition: background .2s; }
@@ -115,9 +124,9 @@
   #kesif .k-isaret { position: absolute; left: 0; top: 0; width: 26px; height: 34px; pointer-events: none; background: radial-gradient(circle at 50% 36%, #fff 0 4px, #ff3b5c 5px 11px, transparent 12px), linear-gradient(transparent 60%, transparent); clip-path: polygon(50% 100%, 0 38%, 12% 10%, 50% 0, 88% 10%, 100% 38%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
   .k-villa { position: absolute; pointer-events: none; }
   .k-adlar { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .k-ad { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; font-weight: 700; color: #fff; background: rgba(15,25,35,.68); padding: 1px 6px; border-radius: 8px; }
-  .k-ad-sec { background: #e8364f; font-size: 13px; }
-  .k-ad-villa { background: linear-gradient(#ffe07a, #d49a12); color: #3a2500; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .k-ad { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 9px; font-weight: 700; color: #fff; background: rgba(15,25,35,.68); padding: 0 4px; border-radius: 6px; }
+  .k-ad-sec { background: #e8364f; font-size: 11px; }
+  .k-ad-villa { background: linear-gradient(#ffe07a, #d49a12); color: #3a2500; font-size: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
   /* alt düğmeler: kare, ikon üstte */
   .alt { left: 6px; right: 6px; gap: 6px; }
   .kutu-dg { pointer-events: auto; width: 64px; height: 64px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.6); box-shadow: 0 3px 0 rgba(0,0,0,.3), 0 4px 10px rgba(0,0,0,.3); }
@@ -378,7 +387,7 @@
     <button class="ana" id="test-modu">Test modunu aç</button>
     <b>👑 Tam hesap</b> — Ev 20, bütün binalar en fazla sayıda ve en yüksek seviyede, bütün askerler 15. seviye, ordu dolu, 6 işçi, sınırsız kaynak. Şimdiki bahçen yedeklenir.
     <button class="ana" id="tam-hesap">👑 Tam hesabı aç</button><button id="yedek-don" hidden>↩ Önceki bahçeme dön</button></div>
-  <div class="satir"><button class="tehlike" id="sifirla">Bahçeyi sıfırla</button><button id="ayar-kapat">Kapat</button></div>
+  <div class="satir"><button class="tehlike" id="sifirla">Bahçeyi sıfırla</button><button id="ayar-kapat" hidden>Kapat</button></div>
 </div>
 
 <div class="panel" id="magaza" hidden>
@@ -423,6 +432,14 @@
 </div>
 <div id="yokken" class="modal" hidden><div class="s-sonuc-kart"><h2>Sen yokken…</h2><div id="yokken-bilgi"></div>
   <div class="satir"><button id="yokken-izle">📜 Kayıtlar</button><button class="ana" id="yokken-kapat">Tamam</button></div></div></div>
+<div id="saldir-sec" class="modal" hidden><div class="s-sonuc-kart" style="position:relative">
+  <button class="x-kapat" id="saldir-sec-kapat" title="Kapat">✕</button>
+  <h2>⚔️ Kime saldıracaksın?</h2>
+  <div class="ss-dugmeler">
+    <button class="ana" id="ss-rastgele">🎲 Rastgele rakip bul</button>
+    <button class="ana kirmizi" id="ss-saldiri">⚔️ Saldırabileceğim köyler</button>
+    <button id="ss-herkes">👥 Herkes (bütün köyler)</button>
+  </div></div></div>
 <div id="s-sonuc" hidden>
   <div class="s-sonuc-kart">
     <h2 id="s-sonuc-baslik"></h2>
