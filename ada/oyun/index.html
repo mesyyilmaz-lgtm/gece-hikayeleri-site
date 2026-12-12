@@ -57,6 +57,10 @@
   .sz-yol i.buyuk { background: rgba(80,120,200,.35); } .sz-yol i.hazir { background: linear-gradient(#ffd75a, #f0a020); color: #3a2400; animation: nabiz 1.2s infinite; } .sz-yol i.alindi { background: #3fae5a; color: #fff; }
   #sezon-al { line-height: 1.1; } #sezon-al small { font-size: 10px; font-weight: 600; }
   .terfi { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: linear-gradient(90deg, rgba(255,215,90,.25), rgba(255,215,90,.05)); animation: gir .5s; }
+  .rehber { position: fixed; left: 50%; transform: translateX(-50%); bottom: 92px; z-index: 5; max-width: min(92vw, 420px); border: 0; border-radius: 12px; padding: 7px 12px; font: inherit; color: #fff; text-align: left; cursor: pointer;
+    background: linear-gradient(rgba(30,40,60,.92), rgba(20,28,44,.92)); box-shadow: 0 0 0 2px #f2c230, 0 4px 10px rgba(0,0,0,.35); animation: gir .4s; }
+  .rehber b { color: #ffd75a; } .rehber small { display: block; opacity: .8; font-size: 11px; }
+  body.savasta .rehber { display: none; }
   .gunluk-yildiz i { font-style: normal; color: #6b6b6b; } .gunluk-yildiz i.dolu { color: #ffd34d; text-shadow: 0 0 4px #ffb000; }
   .b-magaza { background: linear-gradient(#b77cff, #7b45d6); }
   .alt { gap: 8px; left: 8px; right: 8px; } .alt .buyuk { white-space: nowrap; padding: 12px 14px; }
@@ -309,6 +313,7 @@
 <div id="etiketler"></div>
 <div id="bildirimler"></div>
 
+<button id="rehber" class="rehber" hidden></button>
 <div class="alt" id="alt">
   <button class="kutu-dg b-saldir" id="saldir-ac"><b id="gunluk-yildiz" class="gunluk-yildiz"></b><span>⚔️</span>Saldır</button>
   <button class="kutu-dg b-ordu" id="ordu-ac"><span>🪖</span>Ordu</button>
