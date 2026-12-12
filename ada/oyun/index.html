@@ -71,6 +71,12 @@
   .rehber.zorunlu { background: linear-gradient(90deg, #b3122b, #e8364f) !important; border: 2px solid #ffd65a; }
   body:has(.panel:not([hidden])) .rehber, body:has(.modal:not([hidden])) .rehber { display: none; }
   .k-liste button { min-width: 46px; height: 40px; font-size: 20px; border: 0; border-radius: 10px; background: #2f6fd0; color: #fff; cursor: pointer; }
+  #kisi-menu { position: fixed; inset: 0; z-index: 9400; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; }
+  #kisi-menu .km-kutu { position: relative; background: #1d2633; border: 2px solid #ffd65a; border-radius: 14px; padding: 14px 14px 10px; min-width: 230px; display: flex; flex-direction: column; gap: 8px; color: #fff; font: 700 14px system-ui; }
+  #kisi-menu .km-kutu > b { font-size: 16px; color: #ffd65a; padding-right: 34px; }
+  #kisi-menu button { border: 0; border-radius: 10px; padding: 10px 12px; background: #34465c; color: #fff; font: 800 14px system-ui; text-align: left; }
+  #kisi-menu button.km-ban { background: #b02a2a; }
+  #kisi-menu .km-x { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; background: #d23b3b; text-align: center; padding: 0; }
   /* oyun içi klavye (oyun yan çizilirken) */
   #oyun-klavye { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9500; background: #1b2430f2; padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 14px rgba(0,0,0,.5); user-select: none; touch-action: none; }
   #oyun-klavye .ok-sira { display: flex; gap: 4px; justify-content: center; margin: 4px 0; }
