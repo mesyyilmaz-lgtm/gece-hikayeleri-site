@@ -61,6 +61,13 @@
     background: linear-gradient(rgba(30,40,60,.92), rgba(20,28,44,.92)); box-shadow: 0 0 0 2px #f2c230, 0 4px 10px rgba(0,0,0,.35); animation: gir .4s; }
   .rehber b { color: #ffd75a; } .rehber small { display: block; opacity: .8; font-size: 11px; }
   body.savasta .rehber { display: none; }
+  .ayar-blok { background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 10px 10px; margin: 8px 0; } .ayar-blok h4 { margin: 0 0 6px; }
+  .anahtar { display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; cursor: pointer; } .anahtar input { display: none; }
+  .anahtar i { width: 42px; height: 24px; border-radius: 12px; background: #4a5260; position: relative; transition: background .2s; }
+  .anahtar i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
+  .anahtar input:checked + i { background: #2e9d57; } .anahtar input:checked + i::after { left: 21px; }
+  .am-tur { display: flex; gap: 6px; margin: 6px 0; } .am-sec { flex: 1; border: 0; border-radius: 9px; padding: 7px; background: #3a4454; color: #fff; font: inherit; font-weight: 700; cursor: pointer; } .am-sec.secili { background: #2f6fd0; }
+  #am-metin { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #556; background: #1b2230; color: #fff; padding: 8px; font: inherit; resize: vertical; }
   .gunluk-yildiz i { font-style: normal; color: #6b6b6b; } .gunluk-yildiz i.dolu { color: #ffd34d; text-shadow: 0 0 4px #ffb000; }
   .b-magaza { background: linear-gradient(#b77cff, #7b45d6); }
   .alt { gap: 8px; left: 8px; right: 8px; } .alt .buyuk { white-space: nowrap; padding: 12px 14px; }
@@ -300,8 +307,8 @@
   <button class="yuvarlak" id="basarim-ac" title="Başarımlar ve günlük ödül" style="position:relative">🏅<b id="basarim-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
   <button class="yuvarlak" id="ayar-ac" title="Ayarlar">⚙️</button>
-  <button class="yuvarlak" id="muzik-dg" title="Yalnız müziği aç/kapat">🎵</button>
-  <button class="yuvarlak" id="ses-dg" title="Bütün sesleri aç/kapat">🔊</button>
+  <button class="yuvarlak" id="muzik-dg" title="Yalnız müziği aç/kapat" hidden>🎵</button>
+  <button class="yuvarlak" id="ses-dg" title="Bütün sesleri aç/kapat" hidden>🔊</button>
 </div>
 <button id="sohbet-ac" title="Sohbet ve Belediye">💬<b id="sohbet-sayi" class="rozet-sayi" hidden>0</b></button>
 <div id="sohbet">
@@ -348,12 +355,20 @@
 <div id="yerlestir" hidden>
   <button class="kare" id="iptal">✕</button>
   <div class="ad" id="yerlestir-ad"></div>
+  <button class="kare" id="dondur" title="Yönünü çevir" hidden>↻</button>
   <button class="kare" id="onay">✓</button>
 </div>
 
 <div class="panel" id="ayar" hidden>
-  <h3>Ayarlar</h3>
-  <div class="ses-ayar"><b>🔊 Ses:</b><label><input type="checkbox" id="ses-efekt"> Efektler</label><label><input type="checkbox" id="ses-muzik"> Müzik</label></div>
+  <h3>⚙️ Ayarlar</h3>
+  <div class="ayar-blok"><h4>🔊 Ses ve müzik</h4>
+    <div class="ses-ayar"><label class="anahtar"><input type="checkbox" id="ses-efekt"><i></i> Ses efektleri</label><label class="anahtar"><input type="checkbox" id="ses-muzik"><i></i> Müzik</label></div></div>
+  <div class="ayar-blok"><h4>✉️ Admine mesaj</h4>
+    <div class="ipucu">Oyunu birlikte geliştiriyoruz! Bir fikrin mi var, bir sorun mu gördün? Doğrudan yöneticiye yaz.</div>
+    <div class="am-tur"><button class="am-sec secili" data-tur="oneri">💡 Geliştirme önerisi</button><button class="am-sec" data-tur="sorun">🐞 Sorun bildir</button></div>
+    <textarea id="am-metin" maxlength="1000" rows="4" placeholder="Örn: Yeni bir asker türü ekleyin, bir binada şu hata var…"></textarea>
+    <div class="satir"><small id="am-say">0 / 1000</small><button class="ana" id="am-gonder">Gönder</button></div></div>
+  <div class="ayar-blok" id="am-kutu-blok" hidden><h4>📥 Gelen mesajlar (yalnız sen görürsün)</h4><button class="ana" id="am-kutu-ac">Mesajları göster</button><div id="am-kutu"></div></div>
   <div>Ev görünümlerini incele: <b>Seviye <span id="ev-bak-deger">1</span></b></div>
   <input type="range" id="ev-bak" min="1" max="20" step="1" value="1">
   <div class="ipucu">Yalnız bakmak içindir — Ev'in gerçek seviyesi değişmez. Ev yalnız kaynak harcayarak yükselir. Bahçe şimdilik bu cihazda saklanır; hesapla eşitleme sonraki aşamada.</div>

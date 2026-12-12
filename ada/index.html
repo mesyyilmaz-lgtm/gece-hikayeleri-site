@@ -95,6 +95,12 @@
   #kart button.dugme { display:block; width:100%; margin-top:10px; padding:12px; border-radius:14px; border:0; background:#ffd65a; color:#201200; font-weight:900; font-size:15px; }
   #kart button.dugme.a { background:#2b7bff; color:#fff; } #kart button.dugme.b { background:#e23b3b; color:#fff; }
   #yukleniyor { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:20; background:#04263b; font-weight:900; font-size:18px; color:var(--altin); }
+  #oyna-buyuk { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(58px + env(safe-area-inset-bottom)); z-index:25; display:flex; align-items:center; gap:8px;
+    font:900 18px system-ui,sans-serif; color:#fff; text-decoration:none; padding:13px 22px; border-radius:30px; border:3px solid #fff;
+    background:linear-gradient(180deg,#ff5a3c,#c8231a); box-shadow:0 6px 0 #7a130d,0 10px 24px #0007; animation:oyna-nabiz 1.6s ease-in-out infinite; white-space:nowrap; }
+  #oyna-buyuk small { display:block; font:700 11px system-ui; opacity:.9; }
+  #kart[style*="block"] ~ #oyna-buyuk, #panel[style*="block"] ~ #oyna-buyuk { display:none; }
+  @keyframes oyna-nabiz { 0%,100% { transform:translateX(-50%) scale(1); } 50% { transform:translateX(-50%) scale(1.06); } }
 </style>
 </head>
 <body>
@@ -117,6 +123,7 @@
 <div id="ipucu">👆 Kaydır · iki parmakla yakınlaştır · herkes işinin başında!</div>
 <div id="kart"></div>
 <div id="panel"></div>
+<a id="oyna-buyuk" href="oyun/">⚔️ <span>OYUNU OYNA<small>Köyünü kur · ordunu eğit · vatandaşlara saldır</small></span></a>
 <div id="yukleniyor">Ada yükleniyor… 🏝️</div>
 
 <script>
@@ -694,6 +701,6 @@ fetch("veri.json?v=" + Date.now()).then(r => r.json()).then(d => {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="hesap.js?v=2"></script>
-<script src="oyunlar.js?v=14"></script>
+<script src="oyunlar.js?v=15"></script>
 </body>
 </html>
