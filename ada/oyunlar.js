@@ -34,6 +34,7 @@
   #oy .tus2 button:active { background:#ffd65acc; color:#201200; }
   #oy-dondur { display:none; }
   @media (orientation:landscape) and (max-height:520px) { #oy.oyunda .ust { padding-top:2px; padding-bottom:2px; } #oy.oyunda .ust b { font-size:13px; } #oy.oyunda .govde { padding-top:4px; } #oy.oyunda .uyari { padding:3px 8px !important; margin-bottom:4px; font-size:11px !important; } }
+  #oy.dik-izin #oy-dondur { display:none !important; }
   @media (orientation:portrait) { #oy.oyunda #oy-dondur { display:flex; position:absolute; inset:0; z-index:9; background:#06203af7; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; font-weight:900; font-size:22px; padding:24px; }
     #oy.oyunda #oy-dondur .tel { font-size:80px; animation:dondur 1.6s ease-in-out infinite; } }
   @keyframes dondur { 0%,20% { transform:rotate(0) } 60%,100% { transform:rotate(-90deg) } }
@@ -47,12 +48,17 @@
   #oy .sek { display:flex; gap:6px; margin:8px 0; } #oy .sek button { flex:1; padding:8px; border-radius:12px; border:1px solid #ffffff40; background:none; color:#fff; font-weight:800; }
   #oy .sek button.a { background:#ffd65a; color:#201200; }
   #oy .uyari { background:#5a3a10; border:1px solid #ffb020; padding:10px; border-radius:12px; font-weight:700; margin-bottom:12px; }
+  #oy .bil-ust { display:flex; justify-content:space-between; font-weight:900; font-size:16px; background:#0b1220; padding:8px 14px; border-radius:12px; }
+  #oy .bil-cub { height:8px; background:#ffffff22; border-radius:6px; overflow:hidden; margin:6px 0; } #oy .bil-cub i { display:block; height:100%; background:#3ddc97; transition:width 1s linear; }
+  @media (orientation:landscape) { #oy .sec { display:grid; grid-template-columns:1fr 1fr; gap:8px; } #oy .sec button { margin:0 !important; } #oy .soru { text-align:center; font-size:20px !important; } }
+  #oy .sec button:hover { border-color:#ffd65a !important; }
   #oy .soru { font-size:19px; font-weight:800; margin:10px 0; } #oy .sec button { display:block; width:100%; margin:8px 0; padding:14px; border-radius:14px; border:2px solid #ffffff30; background:#0b1220; color:#fff; font-size:16px; font-weight:800; text-align:left; }`;
   document.head.appendChild(st);
   const kap = document.createElement("div"); kap.id = "oy";
-  kap.innerHTML = `<div class="ust"><b id="oy-bas">🎮 OYUNLAR</b><span id="oy-puan" style="font-weight:800;font-size:13px"></span><button id="oy-kapat">✕</button></div><div class="govde" id="oy-g"></div><div id="oy-dondur"><div class="tel">📱</div>Oyunlar yalnız YATAY oynanır.<br>Telefonunu yan çevir!<small style="font-weight:700;opacity:.8">Oyun sen çevirene kadar duraklatıldı.</small></div>`;
+  kap.innerHTML = `<div class="ust"><b id="oy-bas">🎮 OYUNLAR</b><span id="oy-puan" style="font-weight:800;font-size:13px"></span><button id="oy-kapat">✕</button></div><div class="govde" id="oy-g"></div><div id="oy-dondur"><div class="tel">📱</div>Oyunlar yalnız YATAY oynanır.<br>Telefonunu yan çevir!<small style="font-weight:700;opacity:.8">Dönmüyorsa telefonunda <b>otomatik döndürme</b>yi aç (bildirim panelinden).</small><button id="oy-dik" style="margin-top:6px;padding:12px 18px;border-radius:14px;border:2px solid #fff;background:#f08a1c;color:#fff;font:900 16px system-ui">Dönmüyor — dik ekranda oyna</button></div>`;
   document.body.appendChild(kap);
   const G = kap.querySelector("#oy-g");
+  kap.querySelector("#oy-dik").onclick = () => { DIK_IZIN = true; kap.classList.add("dik-izin"); };
   let DUR = null;                                           // çalışan oyun durdurucu
   kap.querySelector("#oy-kapat").onclick = () => { if (DUR) DUR(); DUR = null; yatayBirak(); kap.style.display = "none"; };
 
@@ -387,7 +393,7 @@
     alan.appendChild(c); const x = c.getContext("2d"); x.scale(dpr, dpr);
     return { c, x, olc };
   }
-  let NETOYUN = false; const DIK = () => innerHeight > innerWidth;
+  let NETOYUN = false, DIK_IZIN = false; const DIK = () => !DIK_IZIN && innerHeight > innerWidth;
   function dongu(fn) { let son = performance.now(), on = true; const f = n => { if (!on) return; if (DIK() && !NETOYUN) { son = n; requestAnimationFrame(f); return; } const dt = Math.min(.05, (n - son) / 1000); son = n; fn(dt); requestAnimationFrame(f); }; requestAnimationFrame(f); return () => on = false; }
 
   // ---------- 1) KAFA TOPU — geniş stadyum (botla ya da arkadaşla canlı)
@@ -820,24 +826,54 @@
     ["Türk bayrağında hangi şekiller vardır?", ["Ay ve yıldız", "Güneş", "Kartal", "Çiçek"]],
     ["Bir saatte kaç dakika vardır?", ["60", "100", "30", "45"]],
     ["Hangi gaz olmadan ateş yanmaz?", ["Oksijen", "Azot", "Helyum", "Karbondioksit"]],
+    ["Ay'a ilk ayak basan insan kimdir?", ["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "Galileo"]],
+    ["Bir üçgenin iç açılarının toplamı kaç derecedir?", ["180", "90", "360", "270"]],
+    ["Hangi organ vücudumuzda kanı temizler?", ["Böbrek", "Mide", "Kalp", "Akciğer"]],
+    ["Türkiye kaç ile sahiptir?", ["81", "79", "80", "82"]],
+    ["Hangi gezegen 'Kızıl Gezegen' olarak bilinir?", ["Mars", "Venüs", "Merkür", "Jüpiter"]],
+    ["Dünya'nın en uzun nehri genelde hangisi kabul edilir?", ["Nil", "Fırat", "Tuna", "Ren"]],
+    ["Bir yılda kaç mevsim vardır?", ["4", "2", "3", "6"]],
+    ["Hangi hayvan yumurtlayan bir memelidir?", ["Ornitorenk", "Kedi", "At", "Yunus"]],
+    ["Suyun kimyasal formülü nedir?", ["H2O", "CO2", "O2", "NaCl"]],
+    ["Türkiye'nin en yüksek dağı hangisidir?", ["Ağrı Dağı", "Erciyes", "Uludağ", "Palandöken"]],
+    ["Bir düzine kaç tanedir?", ["12", "10", "6", "20"]],
+    ["Hangi renk ana renklerden biri değildir?", ["Yeşil", "Kırmızı", "Mavi", "Sarı"]],
+    ["İnsan vücudunda kaç kemik vardır (yetişkin)?", ["206", "106", "300", "150"]],
+    ["Hangi kıta en kalabalıktır?", ["Asya", "Avrupa", "Afrika", "Amerika"]],
+    ["Fotoğraf makinesinin icadında önemli adı olan bilim insanı?", ["İbn-i Heysem", "Newton", "Edison", "Tesla"]],
+    ["Ampulü yaygınlaştıran mucit kimdir?", ["Thomas Edison", "Graham Bell", "Marconi", "Watt"]],
+    ["Hangi hayvan çölde uzun süre susuz kalabilir?", ["Deve", "Fil", "Zürafa", "Aslan"]],
+    ["Kan grubu hangi organla ilgilidir?", ["Kan hücreleri", "Saç", "Tırnak", "Diş"]],
+    ["Bir kilometre kaç metredir?", ["1000", "100", "10", "10000"]],
+    ["Hangi spor dalında 'smaç' yapılır?", ["Voleybol", "Yüzme", "Atletizm", "Golf"]],
+    ["Deprem sonrası binadan çıkarken ne kullanılmaz?", ["Asansör", "Merdiven", "Kapı", "Koridor"]],
+    ["Yangında dumanlı ortamda nasıl ilerlenir?", ["Eğilerek / emekleyerek", "Koşarak", "Zıplayarak", "Dik yürüyerek"]],
+    ["Güneş hangi yönden doğar?", ["Doğu", "Batı", "Kuzey", "Güney"]],
+    ["Hangi alet depremleri ölçer?", ["Sismograf", "Termometre", "Barometre", "Pusula"]],
+    ["İstanbul'un fethi hangi yılda oldu?", ["1453", "1071", "1923", "1299"]],
+    ["Türkiye Cumhuriyeti hangi yıl kuruldu?", ["1923", "1920", "1938", "1919"]],
+    ["Hangi hayvan en hızlı koşan kara hayvanıdır?", ["Çita", "At", "Aslan", "Tavşan"]],
+    ["Gökyüzü neden mavi görünür?", ["Işığın saçılması", "Denizin yansıması", "Bulutlar", "Ozon rengi"]],
+    ["Ada Medeniyeti'nde yöneticiler hangi işaretle gösterilir?", ["👑 Taç", "⭐ Yıldız", "🔥 Ateş", "💎 Elmas"]],
+    ["Ada Medeniyeti'nde sorun olunca sohbete ne yazılır?", ["@adminhelp", "@yardim", "#sos", "!admin"]],
   ].filter(s => s.length === 2);
   function bilgi(alan, z, bitir) {
     const n = 10, sec = [...SORULAR].sort(() => Math.random() - .5).slice(0, n), sn = [0, 15, 12, 9, 7][z];
-    let i = 0, skor = 0, dogru = 0, kalan = sn, zam = null;
+    let i = 0, skor = 0, dogru = 0, kalan = sn, zam = null, seri = 0;
     const goster = () => {
       if (i >= n) { clearInterval(zam); DUR = null; return bitir(skor, `🧠 ${dogru}/${n} doğru`); }
       const [s, c] = sec[i], dk = c[0], kar = [...c].sort(() => Math.random() - .5);
       kalan = sn;
-      alan.innerHTML = `<p style="font-weight:800">Soru ${i + 1}/${n} · ⭐ ${skor} · ⏱ <span id="bz">${kalan}</span></p><div class="soru">${k(s)}</div><div class="sec">${kar.map(x => `<button>${k(x)}</button>`).join("")}</div>`;
+      alan.innerHTML = `<div class="bil-ust"><span>Soru ${i + 1}/${n}</span><span>⭐ ${skor}</span><span>${seri >= 2 ? "🔥 " + seri + " seri" : ""}</span><span>⏱ <b id="bz">${kalan}</b></span></div><div class="bil-cub"><i id="bcub" style="width:100%"></i></div><div class="soru">${k(s)}</div><div class="sec">${kar.map(x => `<button>${k(x)}</button>`).join("")}</div>`;
       alan.querySelectorAll(".sec button").forEach(b => b.onclick = () => {
         const ok = b.textContent === dk; b.style.background = ok ? "#1d8a4e" : "#a3263a";
-        if (ok) { dogru++; skor += 10 + Math.round(5 * kalan / sn); }
-        else alan.querySelectorAll(".sec button").forEach(x => { if (x.textContent === dk) x.style.background = "#1d8a4e"; });
+        if (ok) { dogru++; seri++; skor += 10 + Math.round(5 * kalan / sn); }
+        else { seri = 0; alan.querySelectorAll(".sec button").forEach(x => { if (x.textContent === dk) x.style.background = "#1d8a4e"; }); }
         alan.querySelectorAll(".sec button").forEach(x => x.disabled = true);
         i++; setTimeout(goster, 900);
       });
     };
-    zam = setInterval(() => { if (DIK()) return; kalan--; const e = alan.querySelector("#bz"); if (e) e.textContent = Math.max(0, kalan); if (kalan <= 0) { i++; goster(); } }, 1000);
+    zam = setInterval(() => { if (DIK()) return; kalan--; const e = alan.querySelector("#bz"); if (e) e.textContent = Math.max(0, kalan); const cb = alan.querySelector("#bcub"); if (cb) { cb.style.width = Math.max(0, kalan / sn * 100) + "%"; cb.style.background = kalan / sn > .4 ? "#3ddc97" : "#ff6b6b"; } if (kalan <= 0) { i++; goster(); } }, 1000);
     DUR = () => clearInterval(zam);
     goster();
   }

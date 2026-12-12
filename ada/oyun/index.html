@@ -71,6 +71,9 @@
   .rehber.zorunlu { background: linear-gradient(90deg, #b3122b, #e8364f) !important; border: 2px solid #ffd65a; }
   body:has(.panel:not([hidden])) .rehber, body:has(.modal:not([hidden])) .rehber { display: none; }
   .k-liste button { min-width: 46px; height: 40px; font-size: 20px; border: 0; border-radius: 10px; background: #2f6fd0; color: #fff; cursor: pointer; }
+  /* tüm kutularda aynı kapatma: sağ üstte kırmızı yuvarlak ✕ */
+  .panel .yuvarlak[id$="-kapat"], #sh-kapat { width: 34px !important; height: 34px !important; min-width: 34px; padding: 0 !important; border-radius: 50% !important; background: #c0392b !important; color: #fff !important; border: 2px solid rgba(255,255,255,.55) !important; font: 900 16px system-ui !important; line-height: 1; display: flex; align-items: center; justify-content: center; margin-left: auto; flex: 0 0 auto; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .panel > div:first-child:has(> .yuvarlak[id$="-kapat"]) { position: sticky; top: -1px; z-index: 6; background: inherit; }
   .x-kapat { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: #c0392b; color: #fff; font: 900 16px system-ui; line-height: 1; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 0; }
   .panel, .s-sonuc-kart { position: relative; } .panel { position: fixed; } .panel > h3:first-child, .s-sonuc-kart > h2 { padding-right: 40px; }
   /* ana düğmeler: kaynakların altında, sağda üst üste */
@@ -333,13 +336,14 @@
   <button class="yuvarlak" id="kayit-ac" title="Savaş kayıtları" style="position:relative">📜<b id="kayit-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="basarim-ac" title="Başarımlar ve günlük ödül" style="position:relative">🏅<b id="basarim-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="merkez" title="Ev'e dön">🏠</button>
+  <button class="yuvarlak" id="mesaj-ac" title="Sorunlar ve öneriler" style="position:relative" hidden>📥<b id="mesaj-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="ayar-ac" title="Ayarlar" style="position:relative">⚙️<b id="ayar-sayi" class="rozet-sayi" hidden>0</b></button>
   <button class="yuvarlak" id="muzik-dg" title="Yalnız müziği aç/kapat" hidden>🎵</button>
   <button class="yuvarlak" id="ses-dg" title="Bütün sesleri aç/kapat" hidden>🔊</button>
 </div>
 <button id="sohbet-ac" title="Sohbet ve Belediye">💬<b id="sohbet-sayi" class="rozet-sayi" hidden>0</b></button>
 <div id="sohbet">
-  <div class="sh-bas"><button id="sh-sekme-bld" class="secili">🏛️ Belediye</button><button id="sh-sekme-genel">🌍 Genel</button><button id="sh-kapat" title="Kapat">◀</button></div>
+  <div class="sh-bas"><button id="sh-sekme-bld" class="secili">🏛️ Belediye</button><button id="sh-sekme-genel">🌍 Genel</button><button id="sh-kapat" title="Kapat">✕</button></div>
   <div id="sh-govde"></div>
   <div id="sh-yaz" hidden><input id="sh-girdi" maxlength="300" placeholder="Mesaj yaz…" autocomplete="off" enterkeyhint="send"><button id="sh-gonder">➤</button></div>
 </div>
@@ -386,6 +390,10 @@
   <button class="kare" id="onay">✓</button>
 </div>
 
+<div class="panel" id="mesaj-panel" hidden>
+  <div style="display:flex;align-items:center"><h3 style="flex:1">📥 Sorunlar ve Öneriler</h3><button class="yuvarlak" id="mesaj-panel-kapat" style="width:36px;height:36px;font-size:16px">✕</button></div>
+  <div id="mp-liste"></div>
+</div>
 <div class="panel" id="ayar" hidden>
   <h3>⚙️ Ayarlar</h3>
   <div class="ayar-blok"><h4>🔊 Ses ve müzik</h4>
