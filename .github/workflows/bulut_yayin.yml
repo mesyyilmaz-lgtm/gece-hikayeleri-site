@@ -1,10 +1,10 @@
 # Ücretsiz bulut yayını. Bilgisayar kapalıyken de çalışır. Kod ve videolar özel depodadır (tools/bulut_yayin.py).
-# Yalnız saatle veya depo sahibince elle başlar. Saatler UTC (TR = UTC+3): 06:50'den 23:50'ye kadar her saat.
+# Yalnız saatle veya depo sahibince elle başlar. GitHub seyrek başlattığı için sık yazıldı; işi olmayan çalışma hemen biter.
 name: Bulut yayın
 on:
   schedule:
-    - cron: '50 3-20 * * *'
-    - cron: '10 9,14,18 * * *'
+    - cron: '17 2-20 * * *'
+    - cron: '43 2-20 * * *'
   workflow_dispatch:
     inputs:
       mod:
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   yayin:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 170
     steps:
       - name: Kodu al (yalnız gereken dosyalar)
         env:
@@ -44,7 +44,7 @@ jobs:
           kur() { sudo timeout -k 5 45 apt-get update -q >/dev/null; sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 timeout -k 5 120 apt-get install -y -q --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null; }
           kur || { sleep 5; kur; } || true
           if ! command -v ffprobe >/dev/null; then pip install -q static-ffmpeg && timeout 120 static_ffmpeg_paths && python -c "import static_ffmpeg.run as r,os;print(os.path.dirname(r.get_or_fetch_platform_executables_else_raise()[0]))" | tail -1 >> "$GITHUB_PATH"; fi
-      - name: Bir Tarih İzinde
+      - name: Yayın
         working-directory: depo
         env:
           PYTHONUTF8: '1'
@@ -53,20 +53,5 @@ jobs:
           YOUTUBE_BTI_JSON: ${{ secrets.YOUTUBE_BTI_JSON }}
           TIKTOK_BTI_JSON: ${{ secrets.TIKTOK_BTI_JSON }}
           INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
-        run: if [ "$MOD" = test ]; then python tools/bulut_yayin.py test; else python tools/bulut_yayin.py bti; fi
-      - name: Merak Atlası Instagram
-        if: ${{ !cancelled() && inputs.mod != 'test' }}
-        working-directory: depo
-        env:
-          PYTHONUTF8: '1'
-          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_MERAK_JSON }}
-          INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
-        run: python tools/bulut_yayin.py merak
-      - name: Ada Medeniyeti ve asker videoları Instagram
-        if: ${{ !cancelled() && inputs.mod != 'test' }}
-        working-directory: depo
-        env:
-          PYTHONUTF8: '1'
-          SITE_GH_TOKEN: ${{ github.token }}
-          INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
-        run: python tools/bulut_yayin.py ada
+          YOUTUBE_MERAK_JSON: ${{ secrets.YOUTUBE_MERAK_JSON }}
+        run: if [ "$MOD" = test ]; then python tools/bulut_yayin.py test; else python tools/bulut_yayin.py tur; fi
