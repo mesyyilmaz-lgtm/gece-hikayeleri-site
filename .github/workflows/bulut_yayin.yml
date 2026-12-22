@@ -1,0 +1,57 @@
+# Ücretsiz bulut yayını. Bilgisayar kapalıyken de çalışır. Kod ve videolar özel depodadır (tools/bulut_yayin.py).
+# Yalnız saatle veya depo sahibince elle başlar. Saatler UTC (TR = UTC+3): 06:50'den 23:50'ye kadar her saat.
+name: Bulut yayın
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: 'test = hiçbir şey paylaşmaz'
+        type: choice
+        options: [test, yayin]
+        default: test
+permissions:
+  contents: write
+concurrency:
+  group: bulut-yayin
+  cancel-in-progress: false
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Kodu al (yalnız gereken dosyalar)
+        env:
+          DEPO_KEY: ${{ secrets.DEPO_KEY }}
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$DEPO_KEY" > ~/.ssh/depo && chmod 600 ~/.ssh/depo
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/depo -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          echo "GIT_SSH_COMMAND=$GIT_SSH_COMMAND" >> "$GITHUB_ENV"
+          git clone -q --depth 1 --filter=blob:none --no-checkout git@github.com:mesyyilmaz-lgtm/korku-shorts.git depo
+          cd depo
+          git config user.name mesyyilmaz-lgtm
+          git config user.email 358489655+mesyyilmaz-lgtm@users.noreply.github.com
+          git sparse-checkout set --no-cone '/kahraman/**/*.py' '/kahraman/**/*.json' '/engine/*.py' '/merak/*.py' '/merak/gunler/*/*.json' '/tools/bulut_yayin.py'
+          git checkout -q main
+          du -sh . && df -h / | tail -1
+      - name: Araçlar
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q pillow numpy
+      - name: Bir Tarih İzinde
+        working-directory: depo
+        env:
+          PYTHONUTF8: '1'
+          MOD: ${{ inputs.mod || 'yayin' }}
+          SITE_GH_TOKEN: ${{ github.token }}
+          YOUTUBE_BTI_JSON: ${{ secrets.YOUTUBE_BTI_JSON }}
+          TIKTOK_BTI_JSON: ${{ secrets.TIKTOK_BTI_JSON }}
+          INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
+        run: if [ "$MOD" = test ]; then python tools/bulut_yayin.py test; else python tools/bulut_yayin.py bti; fi
+      - name: Merak Atlası Instagram
+        if: ${{ !cancelled() && inputs.mod != 'test' }}
+        working-directory: depo
+        env:
+          PYTHONUTF8: '1'
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_MERAK_JSON }}
+          INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
+        run: python tools/bulut_yayin.py merak
