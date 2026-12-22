@@ -2,6 +2,9 @@
 # Yalnız saatle veya depo sahibince elle başlar. Saatler UTC (TR = UTC+3): 06:50'den 23:50'ye kadar her saat.
 name: Bulut yayın
 on:
+  schedule:
+    - cron: '50 3-20 * * *'
+    - cron: '10 9,14,18 * * *'
   workflow_dispatch:
     inputs:
       mod:
