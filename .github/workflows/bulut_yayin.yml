@@ -33,7 +33,7 @@ jobs:
           cd depo
           git config user.name mesyyilmaz-lgtm
           git config user.email 358489655+mesyyilmaz-lgtm@users.noreply.github.com
-          git sparse-checkout set --no-cone '/kahraman/**/*.py' '/kahraman/**/*.json' '/engine/*.py' '/merak/*.py' '/merak/gunler/*/*.json' '/tools/bulut_yayin.py'
+          git sparse-checkout set --no-cone '/kahraman/**/*.py' '/kahraman/**/*.json' '/engine/*.py' '/merak/*.py' '/merak/gunler/*/*.json' '/ada/bulut_kuyruk/*.json' '/tools/bulut_yayin.py'
           git checkout -q main
           du -sh . && df -h / | tail -1
       - name: Araçlar
@@ -62,3 +62,11 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_MERAK_JSON }}
           INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
         run: python tools/bulut_yayin.py merak
+      - name: Ada Medeniyeti ve asker videoları Instagram
+        if: ${{ !cancelled() && inputs.mod != 'test' }}
+        working-directory: depo
+        env:
+          PYTHONUTF8: '1'
+          SITE_GH_TOKEN: ${{ github.token }}
+          INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
+        run: python tools/bulut_yayin.py ada
