@@ -29,3 +29,4 @@ canvas#cv,canvas#ust{position:fixed;inset:0;width:100%;height:100%;display:block
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
 .modlu #anlat{top:48px}
+@media (max-height:420px){#menuler{width:auto;flex-wrap:nowrap}#anlat{top:52px;left:calc(var(--sol) + 226px);right:calc(var(--sag) + 104px);width:auto;max-width:none;margin:0;transform:none;font-size:13px;line-height:1.25;padding:8px 44px 8px 44px;min-height:44px}#bildirim{max-width:230px;font-size:12px}#gorevk{width:200px}#menu button{white-space:nowrap}}
