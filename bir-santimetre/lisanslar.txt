@@ -1,0 +1,18 @@
+# Lisans ve varlık listesi
+| Varlık | Kaynak | Lisans | Atıf |
+|---|---|---|---|
+| Karakter, karınca, mantar, çim, alet modelleri | Bu proje (blender/*.py) | Özgün | – |
+| brown_mud_leaves_01, mossy_rock, bark_brown_02 dokuları; meadow_2 HDRI | polyhaven.com | CC0 | Zorunlu değil |
+| three.js 0.187 | npm | MIT | Lisans metni dağıtımla |
+| PeerJS 1.5.5 | npm | MIT | Lisans metni dağıtımla |
+
+## Oyuna eklenenler (23.12.2026)
+| Varlık | Kaynak | Lisans | Not |
+|---|---|---|---|
+| Baloo 2 yazı tipi (web/f) | github.com/EkType/Baloo2 (Google Fonts) | SIL OFL 1.1 | Oyunla dağıtılabilir; tek başına satılamaz. Metin: web/f/OFL.txt |
+| three.js, meshopt çözücü | github.com/mrdoob/three.js | MIT | oyun.js içinde |
+| PeerJS | github.com/peers/peerjs | MIT | oyun.js içinde; ücretsiz genel eşleştirme sunucusu |
+| Bütün sesler ve müzik | src/istemci/ses.ts (kodla üretilir) | Bize ait | Dış ses dosyası yok |
+| orgu_n, deri_n, su_n dokuları | kodla üretildi | Bize ait | |
+| toprak, tas_n, kabuk_n dokuları | Poly Haven | CC0 | Atıf gerekmez |
+| Menüdeki emoji simgeleri | Cihazın kendi yazı tipi | Dağıtılmıyor | |
