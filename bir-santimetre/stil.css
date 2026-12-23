@@ -116,3 +116,8 @@ body.yerde::after{content:"";position:fixed;inset:0;pointer-events:none;box-shad
 #tuslar .komut{width:50px;height:50px;right:216px;bottom:6px;font-size:22px}
 #nokta{display:none;position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.45);pointer-events:none}
 body.goz #nokta{display:block}
+
+.lot{display:flex;flex-wrap:wrap;gap:8px}
+.lot>*{width:92px;min-height:92px;background:#fff6df;border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,.18);display:grid;justify-items:center;align-content:center;color:inherit;font:inherit;text-align:center;padding:4px}
+.lot b{font-size:13px;line-height:1.1}.lot small{font-size:12px;opacity:.75}.lot i{font-style:normal;font-size:26px}.lot img{width:44px;height:44px}
+.bar.can i{background:#6cbf4a}
