@@ -121,3 +121,10 @@ body.goz #nokta{display:block}
 .lot>*{width:92px;min-height:92px;background:#fff6df;border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,.18);display:grid;justify-items:center;align-content:center;color:inherit;font:inherit;text-align:center;padding:4px}
 .lot b{font-size:13px;line-height:1.1}.lot small{font-size:12px;opacity:.75}.lot i{font-style:normal;font-size:26px}.lot img{width:44px;height:44px}
 .bar.can i{background:#6cbf4a}
+
+#kasak{position:absolute;left:50%;top:38%;transform:translateX(-50%);background:rgba(24,34,18,.82);color:#fff;border-radius:16px;padding:8px 18px;text-align:center}
+#kasak[hidden]{display:none}#kasak u{display:block;width:180px;height:10px;border-radius:6px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}#kasak i{display:block;height:100%;width:0;background:#ffcf4a}
+.kolb{height:9px;border-radius:6px;background:rgba(0,0,0,.14);overflow:hidden;margin:4px 0 2px}.kolb i{display:block;height:100%}
+
+#panel nav{overflow-y:auto;scrollbar-width:none}
+#panel nav button{padding-top:2px;padding-bottom:2px;min-height:0;flex:1 1 0}
