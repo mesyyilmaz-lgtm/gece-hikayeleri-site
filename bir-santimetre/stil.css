@@ -100,3 +100,19 @@ body.kursu #hud,body.kursu #panel,body.kursu #anlat{visibility:hidden}body.kursu
 #yerde b{font-size:17px}#yerde u,#sirtta u{display:block;width:200px;height:8px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}#yerde i,#sirtta i{display:block;height:100%;width:0;background:#7ddc5f;transition:width .12s linear}
 body.yerde::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px 30px rgba(170,20,10,.5);z-index:1}body.yerde #tuslar,body.yerde #hizli{visibility:hidden}
 #yerde{bottom:10px;grid-template-columns:auto auto;align-items:center;column-gap:14px;row-gap:4px;padding:7px 12px;justify-items:start}#yerde button{grid-row:1/3;grid-column:2}
+
+#komutk{position:absolute;left:50%;top:50%;transform:translate(-50%,-38%);display:grid;gap:8px;justify-items:center;pointer-events:auto;z-index:4}
+#komutk[hidden]{display:none}
+#komutk>div{display:flex;gap:6px}
+#komutk button{background:rgba(246,236,212,.95);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,.32);display:grid;justify-items:center;align-content:center;position:relative;color:#2c2a1c}
+#komutk button.se{background:#ffcf6a}
+#komutk button:disabled{opacity:.55}
+#komutk .kmd button{min-width:50px;height:46px;font-size:21px;line-height:1;padding:2px 8px}
+#komutk .kmd small{font-size:11px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#komutk .kmk button{width:66px;height:66px}
+#komutk .kmk i{font-style:normal;font-size:27px;line-height:1.1}
+#komutk .kmk b{font-size:12px;line-height:1.1;text-align:center}
+#komutk kbd{position:absolute;right:4px;top:3px;font:700 10px Baloo;opacity:.6}
+#tuslar .komut{width:50px;height:50px;right:216px;bottom:6px;font-size:22px}
+#nokta{display:none;position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.45);pointer-events:none}
+body.goz #nokta{display:block}
