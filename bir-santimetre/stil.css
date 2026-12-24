@@ -115,7 +115,7 @@ body.yerde::after{content:"";position:fixed;inset:0;pointer-events:none;box-shad
 #komutk kbd{position:absolute;right:4px;top:3px;font:700 10px Baloo;opacity:.6}
 #tuslar .komut{width:50px;height:50px;right:216px;bottom:6px;font-size:22px}
 #nokta{display:none;position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.45);pointer-events:none}
-body.goz #nokta{display:block}
+body.gozm #nokta{display:block}
 
 .lot{display:flex;flex-wrap:wrap;gap:8px}
 .lot>*{width:92px;min-height:92px;background:#fff6df;border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,.18);display:grid;justify-items:center;align-content:center;color:inherit;font:inherit;text-align:center;padding:4px}
@@ -128,3 +128,14 @@ body.goz #nokta{display:block}
 
 #panel nav{overflow-y:auto;scrollbar-width:none}
 #panel nav button{padding-top:2px;padding-bottom:2px;min-height:0;flex:1 1 0}
+
+#tekrar{position:fixed;inset:0;z-index:60;touch-action:none;color:#fff;user-select:none;-webkit-user-select:none}#tekrar[hidden]{display:none}
+#tekrar .ub{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + 14px) 18px calc(env(safe-area-inset-left,0px) + 18px);background:linear-gradient(rgba(0,0,0,.6),transparent);font-size:18px}
+#tekrar button{background:rgba(255,248,226,.94);color:#3a2a12;border-radius:14px;min-width:46px;height:44px;padding:0 12px;font-weight:800;font-size:16px;white-space:nowrap}
+#tekrar p{position:absolute;left:50%;bottom:82px;transform:translateX(-50%);margin:0;width:80vw;text-align:center;font-weight:700;font-size:clamp(17px,2.6vw,24px);text-shadow:0 2px 6px #000,0 0 14px rgba(0,0,0,.8)}
+#tekrar .alt{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:18px calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 12px) calc(env(safe-area-inset-left,0px) + 14px);background:linear-gradient(transparent,rgba(0,0,0,.65))}
+#tekrar .cz{position:relative;flex:1;height:44px;cursor:pointer}#tekrar .cz::before,#tekrar .cz i{content:'';position:absolute;left:0;top:18px;height:8px;border-radius:5px;width:100%;background:rgba(255,255,255,.35)}#tekrar .cz i{background:#ffc83d;width:0}
+#tekrar .cz u{position:absolute;top:11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}#tekrar .cz s{position:absolute;top:14px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#ff9f45}#tekrar .cz s.yk{background:#ff4a3a}#tekrar .cz s.dr{background:#7ee06a}#tekrar small{font-weight:700;font-size:13px;min-width:74px;text-align:center}
+
+.yld{color:#e08a00;letter-spacing:1px;font-size:.95em}.kart.gls{margin-top:8px;background:#fff3cf}
+#tuslar img{width:74%;height:74%;object-fit:contain;pointer-events:none}
