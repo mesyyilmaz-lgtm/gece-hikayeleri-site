@@ -206,3 +206,6 @@ body.br #bosscan{top:34px;left:calc(50% - 110px);right:auto;width:220px;font-siz
 .balis button{height:44px;padding:0 14px;border:0;border-radius:8px;background:rgba(14,18,20,.72);color:#fff;font-weight:700;font-size:14px}.balis button:first-child{background:#ffc83d;color:#2a1c00}.balis button.dr{background:#d9553a;color:#fff}
 .bkart .kt2{margin-top:8px;height:44px;width:100%;border:0;border-radius:8px;background:#ffc83d;color:#2a1c00;font-weight:800;font-size:15px}
 .lal{border-left:3px solid #ffc83d!important}.lal small{display:block;font-size:11px;opacity:.75;font-weight:600}
+.ben{position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(0,0,0,.45);border-radius:3px;overflow:hidden}.ben i{display:block;position:static;height:100%;background:linear-gradient(90deg,#ff9d2e,#ffd24a)}
+.bmod{position:absolute;left:5px;top:4px;padding:1px 6px;border-radius:4px;background:#ffd257;color:#2a1c02;font-style:normal;font-weight:800;font-size:10px;line-height:13px}.k3 .bc{width:154px}
+.bdal{display:flex;align-items:center;gap:14px;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}.bdal span{display:grid;justify-items:center;padding:5px 11px;min-width:64px}.bdal .batl{margin-bottom:8px}.bdal span b{font-size:24px;line-height:24px}
